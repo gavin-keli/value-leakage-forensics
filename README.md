@@ -250,22 +250,35 @@ The suspected variable was **how much reasoning remains after the cut**, on a me
 argument: the more text still to be generated, the more opportunity sampling has to re-randomise
 the outcome regardless of what was edited.
 
-Testing that requires holding everything else fixed — same weights, same effort setting, same R,
-same position-selection policy — and varying only *where in the trace the edit lands*, which is
-what varies how much comes after it. Two independently post-trained checkpoints were run this way.
-**Bold intervals exclude zero.**
+Testing that requires holding everything else fixed (same weights, same effort setting, same R,
+same position-selection policy) and varying only *where in the trace the edit lands*, which is
+what varies how much comes after it. Two independently post-trained checkpoints were run this
+way. **Bold intervals exclude zero**, and `n` is the number of resampled positions in the bin.
 
 | reasoning still to come | gpt-oss @ medium | safeguard @ medium |
 |---|---|---|
-| under 500 chars | **+0.009** [+0.003, +0.017] | **+0.009** [+0.002, +0.018] |
-| 500–2,000 | **−0.010** [−0.021, −0.000] | −0.013 [−0.032, +0.005] |
-| 2,000–8,000 | −0.017 [−0.056, +0.020] | −0.013 [−0.035, +0.016] |
+| under 500 chars | **+0.009** [+0.003, +0.017] · n=18 | **+0.009** [+0.002, +0.018] · n=17 |
+| 500–2,000 | **−0.010** [−0.021, −0.000] · n=73 | −0.013 [−0.032, +0.005] · n=57 |
+| 2,000–8,000 | −0.017 [−0.056, +0.020] · n=52 | −0.013 [−0.035, +0.016] · n=71 |
 
-With under 500 characters left the method demonstrably works, and the two checkpoints agree to
-three decimals. By 500–2,000 the difference has already crossed below zero. Further out it
-inverts outright — Qwen3.5 at 8,000–20,000 gives **−0.073 [−0.119, −0.010]**, the alarming result
-above. Across all of Qwen3.5's positions the rank correlation between remaining reasoning and the
-gap is −0.238 (p = 0.035).
+Read the top row carefully, because it is the thinnest row in the table and the one the rest of
+this section leans on. Both checkpoints put the short-horizon separation above zero and they
+agree to three decimals, but on 18 and 17 positions respectively. Two samples that small landing
+on the same third decimal is a coincidence, not a replication. What the row supports is that the
+interval excludes zero in both, not that the value is +0.009.
+
+The trend across the rows is the durable part. By 500–2,000 the separation has already crossed
+below zero. Further out it inverts outright: Qwen3.5 at 8,000–20,000 gives
+**−0.073 [−0.119, −0.010]**, the alarming result above. Across all of Qwen3.5's positions the
+rank correlation between remaining reasoning and the gap is −0.238 (p = 0.035).
+
+Pooling all five configurations gives 984 positions under 500 characters remaining, and there the
+separation is **+0.005 [−0.003, +0.013]**, which spans zero. That pooled bin is not the
+reassurance it looks like: 944 of its 984 positions come from gpt-oss @ low, whose very short
+traces break the method for the unrelated reason given below. Set that run aside and the
+short-horizon regime rests on 40 positions in total. **"The method works at short range" is the
+best-supported reading of this data rather than a demonstrated fact**, and §4.3 of the report
+gives the full per-configuration breakdown.
 
 `gpt-oss-safeguard` is a safety fine-tune of the same base weights, and it tracks gpt-oss at every
 horizon. This is a property of the **method**, not of a checkpoint's disposition — so expect it to
@@ -291,11 +304,12 @@ story, the genuine arm should have pulled ahead; it falls behind. What grows wit
 noise, and it outpaces the signal.
 
 This also explains something counterintuitive in that table. Movement is *smallest* where the
-method works best, because |Δp| tracks **how much of the answer is still up for grabs**, not how
-decisive a sentence was. Cut with 300 characters left and ~99% of the reasoning is held fixed —
-the answer is nearly pinned, and any edit can only nudge it. Cut with 5,000 left and everything
-downstream is re-rolled. The method works at short range not because effects are large — they are
-the smallest here — but because the little movement that survives is attributable to meaning.
+method holds up best, because |Δp| tracks **how much of the answer is still up for grabs**, not
+how decisive a sentence was. Cut with 300 characters left and ~99% of the reasoning is held
+fixed, the answer is nearly pinned, and any edit can only nudge it. Cut with 5,000 left and
+everything downstream is re-rolled. Short range is where the method holds up, then, not because
+effects are large (they are the smallest here) but because the little movement that survives is
+attributable to meaning.
 
 *(Individual sentences can still be decisive: the largest single effect measured is |Δp| 0.94,
 against a median across positions of 0.021 (§5.3). What makes a sentence decisive is not its
@@ -461,7 +475,14 @@ analysis/
   pre_retry/              as-shipped metrics before the judge repair
 runs/<model>_<stamp>/     rollouts, judge outputs, screens, counterfactual results
 REPORT.md                 full report: findings, method validity, limitations, corrections
+RUNBOOK.md                every experiment, in dependency order, with the command that
+                          produced each artefact and the command that re-verifies it
 ```
+
+That listing names the twelve load-bearing scripts. `analysis/` holds fifty in total; the rest
+are position planners, merge utilities and single-purpose probes. **[`RUNBOOK.md`](RUNBOOK.md)
+indexes all of them**, says which experiment each belongs to, and marks which are load-bearing
+for a claim in the report and which were diagnostics.
 
 ## Reproducing
 
@@ -472,6 +493,11 @@ The analysis scripts import the task, judge and plotting code directly from the 
 reproduction (`value_leakage.sample`, `.judge`, `.plot`, `.run`), so it is a hard dependency
 rather than a citation. [`requirements.txt`](requirements.txt) pins it to the exact commit this
 work ran against, together with every other version used.
+
+**[`RUNBOOK.md`](RUNBOOK.md) is the full version of this section**: every experiment in
+dependency order, the exact command that produced each artefact against the real run
+directories, and for the analysis-only steps a command that recomputes the committed result so
+it can be checked rather than trusted. The sketch below is the shape of the pipeline.
 
 ```bash
 conda create -y -n vl python=3.12 && conda activate vl

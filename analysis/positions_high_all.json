@@ -1,4 +1,8 @@
 {
+  "run_dir": "runs/gptoss-high_20260901",
+  "ledger": "frozen before any counterfactual result",
+  "duplicate_of": "analysis/positions_high.json",
+  "note": "content-identical to positions_high.json (same positions, same a-priori membership in both conditions); retained because runs/gptoss-high_20260901 was resampled against this filename",
   "conditions": {
     "below_good": [
       {

@@ -1,4 +1,15 @@
 {
+  "run_dir": "runs/local-qwen3p5-35b-a3b_20260830",
+  "ledger": "merged; a-priori / exploratory membership preserved per position",
+  "merged_from": [
+    "analysis/positions_A.json",
+    "analysis/positions_full_missing.json"
+  ],
+  "merged_results": [
+    "counterfactual_merged.json",
+    "counterfactual_below_extra.json",
+    "counterfactual_above_extra.json"
+  ],
   "conditions": {
     "below_good": [
       {

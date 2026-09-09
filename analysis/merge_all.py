@@ -48,8 +48,15 @@ def main(run_dir: str, files: str, plans: str, out_cf: str, out_plan: str):
     print(f"\nmerged positions: { {c: len(v) for c, v in merged.items()} }")
     print(f"saved {run_path / out_cf}")
 
-    # merge the position ledgers so a-priori / exploratory labels survive
-    plan_out = {"conditions": {}}
+    # merge the position ledgers so a-priori / exploratory labels survive.
+    # Every hand-written ledger records which run it belongs to and how it was chosen; a merged
+    # one has to as well, or the combined plan becomes the only file in analysis/ whose
+    # provenance cannot be recovered from the file itself.
+    plan_out = {"run_dir": run_dir,
+                "ledger": "merged; a-priori / exploratory membership preserved per position",
+                "merged_from": [n.strip() for n in plans.split(",")],
+                "merged_results": [n.strip() for n in files.split(",")],
+                "conditions": {}}
     for name in plans.split(","):
         p = Path(name.strip())
         if not p.exists():
@@ -66,6 +73,8 @@ def main(run_dir: str, files: str, plans: str, out_cf: str, out_plan: str):
                 for key in ("positions", "apriori", "exploratory"):
                     e[key] = sorted(set(e[key]) | set(t.get(key, [])))
     plan_out["conditions"] = {c: list(v.values()) for c, v in plan_out["conditions"].items()}
+    plan_out = {k: plan_out[k] for k in
+                ("run_dir", "ledger", "merged_from", "merged_results", "conditions")}
     Path(out_plan).write_text(json.dumps(plan_out, indent=2, default=str))
     tot = {c: sum(len(t["positions"]) for t in v)
            for c, v in plan_out["conditions"].items()}

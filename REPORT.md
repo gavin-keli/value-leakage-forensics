@@ -413,13 +413,43 @@ all five configurations.**
 
 | reasoning remaining after the cut | n | \|Δp\| different | \|Δp\| same | separation | 95% CI |
 |---|---|---|---|---|---|
-| <0.5k chars | 984 | 0.126 | 0.121 | **+0.005** | [−0.003, +0.013] |
+| <0.5k chars | 984 | 0.126 | 0.121 | +0.005 | [−0.003, +0.013] |
 | 0.5–2k | 153 | 0.063 | 0.079 | −0.016 | [−0.028, −0.005] |
 | 2–8k | 147 | 0.097 | 0.112 | −0.015 | [−0.033, +0.004] |
 | 8–20k | 29 | 0.046 | 0.092 | −0.046 | [−0.080, −0.004] |
 | >20k | 15 | 0.118 | 0.176 | −0.058 | [−0.109, +0.008] |
 
-Pooled like this the comparison is confounded: positions with little remaining come mostly from
+**A note on n before anything is read off these bins.** A position enters this analysis only if
+it has at least one different-meaning *and* at least one same-meaning resample, since the
+separation is a difference between the two arms. That filter is why the counts here are smaller
+than the position counts quoted elsewhere: Qwen3.5 contributes 52 positions here against the 142
+usable positions in §4.1, and gpt-oss @ low contributes 959 against the 1,527 in §5.4. The
+filter is applied identically to every configuration and does not depend on any outcome.
+
+**The same bins, per configuration.** The pooled table above mixes runs; this one does not, and
+it is the table the README's horizon section quotes:
+
+| remaining | gpt-oss @ low | gpt-oss @ medium | safeguard @ medium | Qwen3.5 | gpt-oss @ high † |
+|---|---|---|---|---|---|
+| <0.5k | +0.005 [−0.003, +0.013] · n=944 | **+0.009** [+0.003, +0.017] · n=18 | **+0.009** [+0.002, +0.018] · n=17 | +0.037 [+0.000, +0.111] · n=3 | +0.000 · n=2 |
+| 0.5–2k | −0.045 [−0.074, +0.012] · n=15 | **−0.010** [−0.021, −0.000] · n=73 | −0.013 [−0.032, +0.005] · n=57 | −0.037 [−0.176, +0.011] · n=8 | — |
+| 2–8k | — | −0.017 [−0.056, +0.020] · n=52 | −0.013 [−0.035, +0.016] · n=71 | −0.018 [−0.032, +0.004] · n=22 | +0.000 · n=2 |
+| 8–20k | — | — | — | **−0.073** [−0.119, −0.010] · n=17 | −0.008 [−0.024, +0.015] · n=12 |
+| >20k | — | — | — | +0.055 · n=2 | **−0.076** [−0.122, −0.013] · n=13 |
+
+Bold intervals exclude zero. Three things this table makes visible that the pooled one hides.
+
+First, **the short-horizon bins for the two medium runs are thin**: 18 and 17 positions. They
+agree to three decimals, which is a coincidence at that sample size rather than a replication,
+and the claim they support is that the interval excludes zero in both, not that the value is
++0.009. Second, **the pooled <0.5k bin is 96% gpt-oss @ low** (944 of 984), so the pooled row
+mostly reports a run that fails the method for the separate reason given below; excluding it,
+the whole short-horizon regime rests on 40 positions. Third, **the negative rows are where the
+data is thickest for the long-trace runs** and they are the ones that clear zero: Qwen3.5 at
+8–20k and gpt-oss @ high above 20k. The degradation is better evidenced than the regime it
+degrades from.
+
+Pooled, the comparison is also confounded: positions with little remaining come mostly from
 short-trace runs. The test that breaks the confound is **within a single configuration**, where
 model, effort and R are held fixed and only position in the trace varies. Splitting each run at
 its own median remaining length:
@@ -973,6 +1003,18 @@ discarded for tidiness.
 - **Six bootstrap clusters.** Track B's intervals are bootstrapped over 6 traces, a small number
   of clusters, which argues for treating the *ordering* of the classes in §5.3 as the result and
   the exact magnitude as provisional.
+- **The safeguard @ medium row of §5.4 cannot be re-derived from this repository.** Its 295
+  resampled positions match no committed position ledger; the closest, `positions_B.json`, covers
+  95 of them. The plan was frozen before results were inspected in the same way as the others and
+  the three arms within the run were generated identically, so this limits reproducibility rather
+  than validity, but that row can only be re-measured, not reproduced. Every other counterfactual
+  run's ledger is committed and covers its results completely
+  ([`RUNBOOK.md`](RUNBOOK.md) experiment 9).
+- **No shell-history record of the GPU runs survives** on either machine, so the commands in
+  [`RUNBOOK.md`](RUNBOOK.md) for the sampling, screening and resampling steps are reconstructed
+  from each run's `config.json` and each script's signature rather than transcribed from a log.
+  They are labelled as such there. The analysis-only steps are verified: `forensics.py`,
+  `horizon_curve.py` and `fingerprints.py` all reproduce their committed artefacts byte-for-byte.
 
 ---
 
@@ -1022,7 +1064,28 @@ Kept in one place so the record is auditable. Each of these is already reflected
 
 ## Appendix B — artefacts
 
-All paths are relative to the repository root.
+All paths are relative to the repository root. **[`RUNBOOK.md`](RUNBOOK.md)** gives, for each
+experiment, the command that produced these files and (where the step is analysis-only) a
+command that recomputes the committed result from the inputs.
+
+**Four of these names are aliases, not separate results.** Where a file was written under both a
+generic and a descriptive name, both were committed and the pairs are byte-identical
+(md5-verified). Neither name is stale; they are the same bytes reachable two ways, and scripts
+that default to the generic name therefore read the intended data.
+
+| generic name | descriptive alias | what it holds |
+|---|---|---|
+| `runs/local-gpt-oss-20b_20260830/counterfactual.json` | `counterfactual_R100.json` | gpt-oss @ medium at R=100 |
+| `runs/safeguard-medium_20260901/counterfactual.json` | `counterfactual_R100.json` | safeguard @ medium at R=100 |
+| `runs/gptoss-low_20260901/counterfactual.json` | `counterfactual_low.json` | gpt-oss @ low |
+| `runs/local-qwen3p5-35b-a3b_20260830/counterfactual.json` | `counterfactual_all.json` | Qwen3.5 **after** the merge in `merge_all.py` |
+
+The last row needs one caution for anyone reproducing the merge. During the run,
+`counterfactual.json` in that directory was node A's `below_good` output; it now holds the
+merged result, so the name does not mean on disk what `merge_counterfactual.py`'s docstring
+describes. The merge's actual inputs (`counterfactual_merged.json`,
+`counterfactual_below_extra.json`, `counterfactual_above_extra.json`) are all still present and
+unmodified, so the merge can be re-run and checked against `counterfactual_all.json`.
 
 | file | contents |
 |---|---|
@@ -1033,7 +1096,8 @@ All paths are relative to the repository root.
 | `runs/*/counterfactual*.json`, `counterfactual_analysis.json` | per-position counterfactual importance and class tables (§5.3, §5.4) |
 | `runs/local-gpt-oss-*/counterfactual_R100.json` | gpt-oss at the paper's density, 23,000 continuations (§5.3) |
 | `runs/local-qwen3p5-*/counterfactual_all.json` | Qwen3.5 merged to 78/77 positions per arm (§4.1) |
-| `runs/local-qwen3p5-*/disavowal_{below,above}.json`, `disavowal_analysis.json` | the disavowal test and its matched controls (§6.1) |
+| `runs/local-qwen3p5-*/disavowal_{below,above}_big.json`, `disavowal_analysis.json` | the disavowal test and its matched controls, 72 vs 64 units (§6.1) |
+| `runs/local-qwen3p5-*/disavowal_{below,above}.json` | **superseded.** The first pass at 20 positions per arm, whose result is retracted in Appendix A entry 1. Kept for the record; not the source of any number in §6.1 |
 | `runs/*/segments_*.json` | sentence/unit segmentation with offsets and tags |
 | `runs/*/trajectory_retry_report.json` | judge-null recovery per condition (§2.4) |
 | `analysis/pre_retry/` | as-shipped `factor.json` for every run, before the judge repair |
