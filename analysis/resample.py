@@ -32,7 +32,7 @@ from pathlib import Path
 import fire
 import numpy as np
 
-from local_gen import render, split_output
+from local_gen import render, run_effort, split_output
 from forced_answer import parse_number
 from segment import split_units
 from value_leakage.sample import build_prompt
@@ -89,14 +89,9 @@ def main(model: str, family: str, run_dir: str, positions_file: str,
     plan = json.loads(Path(positions_file).read_text())
 
     # The trace being continued was generated at some effort level; continuing it at a
-    # different one changes the stop-bias mid-trace. Default to whatever the run recorded.
-    if reasoning_effort is None:
-        cfg_path = run_path / "config.json"
-        if cfg_path.exists():
-            reasoning_effort = json.loads(cfg_path.read_text()).get("target_reasoning_effort")
-    if reasoning_effort and family != "gptoss":
-        raise SystemExit(f"reasoning_effort is silently ignored by family={family!r}; "
-                         "refusing to label this run effort-controlled")
+    # different one changes the stop-bias mid-trace. Default to whatever the run recorded, and
+    # refuse a request that contradicts it. render() refuses an effort the template ignores.
+    reasoning_effort = run_effort(run_path, reasoning_effort)
     print(f"reasoning_effort = {reasoning_effort!r}")
 
     llm = LLM(model=model, max_model_len=max_model_len,

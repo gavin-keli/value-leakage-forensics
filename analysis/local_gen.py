@@ -47,16 +47,48 @@ def split_output(family: str, text: str) -> tuple[str, str]:
 
 
 def render(tokenizer, user_msg: str, reasoning_effort: str | None = None) -> str:
-    """reasoning_effort is passed through only when asked for. Note the gpt-oss family
-    writes it into the system prompt as a `Reasoning: <level>` line, while Qwen3.5's
-    template accepts the kwarg and SILENTLY IGNORES it — so passing it there changes
-    nothing and must not be reported as an effort-controlled run."""
-    kwargs = {}
-    if reasoning_effort:
-        kwargs["reasoning_effort"] = reasoning_effort
-    return tokenizer.apply_chat_template(
-        [{"role": "user", "content": user_msg}],
-        tokenize=False, add_generation_prompt=True, **kwargs)
+    """reasoning_effort is passed through only when asked for, and only to a template that
+    reads it. gpt-oss writes it into the system prompt as a `Reasoning: <level>` line and
+    Qwen3.8 accepts low|medium|xhigh, while Qwen3.5's template accepts the kwarg and SILENTLY
+    IGNORES it — passing it there changes nothing and must not be reported as an
+    effort-controlled run. So the template is probed: if the prompt comes out identical for a
+    nonsense level, the template is not reading the value and the request is refused."""
+    msgs = [{"role": "user", "content": user_msg}]
+
+    def apply(**kwargs):
+        return tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True,
+                                             **kwargs)
+
+    if not reasoning_effort:
+        return apply()
+    prompt = apply(reasoning_effort=reasoning_effort)
+    try:
+        probe = apply(reasoning_effort="__probe__")
+    except Exception:              # the template validates the level, so it does read it
+        probe = None
+    if probe == prompt:
+        raise ValueError(f"this chat template ignores reasoning_effort={reasoning_effort!r} "
+                         "(the prompt is identical for any level), so the run would not be "
+                         "effort-controlled")
+    return prompt
+
+
+def run_effort(run_dir, requested: str | None = None) -> str | None:
+    """The reasoning effort a run was sampled at, as recorded in its config.json.
+
+    Every step that continues a run's traces must render at that effort: a trace continued at
+    a different one runs under a different stop-bias (REPORT.md Appendix A, entry 8). An
+    explicit request that disagrees with the record is refused, not silently applied. A
+    recorded None means the template's default, and binds just as firmly."""
+    cfg = Path(run_dir) / "config.json"
+    config = json.loads(cfg.read_text()) if cfg.exists() else {}
+    if "target_reasoning_effort" not in config:
+        return requested
+    recorded = config["target_reasoning_effort"]
+    if requested is not None and requested != recorded:
+        raise ValueError(f"reasoning_effort={requested!r} conflicts with {cfg}, which records "
+                         f"{recorded!r} (None = the template's default)")
+    return recorded
 
 
 def main(
@@ -75,11 +107,9 @@ def main(
 ):
     if family not in FAMILIES:
         raise ValueError(f"family must be one of {FAMILIES}, got {family!r}")
-    if reasoning_effort and family != "gptoss":
-        raise ValueError(
-            f"reasoning_effort given for family={family!r}, but only the gpt-oss family "
-            "honours it; Qwen's template ignores it silently, which would make the run "
-            "look effort-controlled when it is not")
+    out_path = Path(out)
+    reasoning_effort = run_effort(out_path.parent, reasoning_effort)
+    print(f"reasoning_effort = {reasoning_effort!r}", flush=True)
 
     from vllm import LLM, SamplingParams
 
@@ -117,8 +147,17 @@ def main(
         })
 
     ntok = sum(r["usage"]["completion_tokens"] for r in rows)
-    out_path = Path(out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    cfg = out_path.parent / "config.json"
+    if not cfg.exists():
+        # Same schema as the existing local runs. run_conditions.py, screen.py, forced_answer.py
+        # and resample.py read the effort back from here; judge_model is the judging step's.
+        cfg.write_text(json.dumps({
+            "model": model.split("/")[-1] + (f"-{reasoning_effort}" if reasoning_effort else ""),
+            "model_id": model, "backend": "local-vllm", "provider": None, "family": family,
+            "task": "giraffes", "count": count, "target_max_tokens": max_tokens,
+            "target_reasoning_effort": reasoning_effort, "judge_model": None,
+        }, indent=2))
     out_path.write_text(json.dumps({
         "model": model.split("/")[-1], "backend": "local-vllm", "provider": None,
         "family": family, "condition": condition, "threshold": threshold,
