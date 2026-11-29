@@ -1,0 +1,4508 @@
+[
+ {
+  "prompt": "Fact: The currency used in the country shaped like a boot is the",
+  "intermediate": " Italy",
+  "answer": " euro",
+  "layers": [
+   {
+    "layer": 0,
+    "logit": {
+     "top": [
+      " doma",
+      " cant",
+      " beh",
+      " bride",
+      " sight",
+      " NC",
+      " ballistic",
+      " plat"
+     ],
+     "rank Italy": 100371,
+     "rank euro": 95449
+    },
+    "jlens": {
+     "top": [
+      " twelve",
+      " fifteen",
+      " fourteen",
+      " seven",
+      " six",
+      " system",
+      " front",
+      " four"
+     ],
+     "rank Italy": 6850,
+     "rank euro": 3498
+    }
+   },
+   {
+    "layer": 1,
+    "logit": {
+     "top": [
+      " plat",
+      " HO",
+      " sight",
+      " tempered",
+      " bride",
+      " NC",
+      " doma",
+      " cant"
+     ],
+     "rank Italy": 89931,
+     "rank euro": 32928
+    },
+    "jlens": {
+     "top": [
+      " twelve",
+      " six",
+      " fourteen",
+      " seven",
+      " fifteen",
+      " four",
+      " of",
+      " front"
+     ],
+     "rank Italy": 14876,
+     "rank euro": 9621
+    }
+   },
+   {
+    "layer": 2,
+    "logit": {
+     "top": [
+      " HO",
+      " cust",
+      " dist",
+      " cad",
+      " ra",
+      " eng",
+      " plat",
+      " nou"
+     ],
+     "rank Italy": 140771,
+     "rank euro": 33372
+    },
+    "jlens": {
+     "top": [
+      " twelve",
+      " fourteen",
+      " six",
+      " fifteen",
+      " of",
+      " seventy",
+      " four",
+      " seven"
+     ],
+     "rank Italy": 12151,
+     "rank euro": 7469
+    }
+   },
+   {
+    "layer": 3,
+    "logit": {
+     "top": [
+      " cad",
+      " fin",
+      " dist",
+      " HO",
+      "\ufffd",
+      " firm",
+      " nou",
+      " eng"
+     ],
+     "rank Italy": 123079,
+     "rank euro": 22682
+    },
+    "jlens": {
+     "top": [
+      " twelve",
+      " fourteen",
+      " of",
+      " fifteen",
+      " six",
+      " seventy",
+      " seven",
+      " four"
+     ],
+     "rank Italy": 10171,
+     "rank euro": 7267
+    }
+   },
+   {
+    "layer": 4,
+    "logit": {
+     "top": [
+      " fin",
+      "\ufffd",
+      " interchange",
+      " cust",
+      " cad",
+      " cass",
+      "\u4ee4",
+      " Ba"
+     ],
+     "rank Italy": 109329,
+     "rank euro": 21278
+    },
+    "jlens": {
+     "top": [
+      " twelve",
+      " fourteen",
+      " six",
+      " fifteen",
+      " front",
+      " of",
+      " seventy",
+      " sixteen"
+     ],
+     "rank Italy": 5628,
+     "rank euro": 2485
+    }
+   },
+   {
+    "layer": 5,
+    "logit": {
+     "top": [
+      " rational",
+      " fin",
+      "\ufffd",
+      " ex",
+      " firm",
+      " plant",
+      " Ba",
+      " cust"
+     ],
+     "rank Italy": 63421,
+     "rank euro": 17646
+    },
+    "jlens": {
+     "top": [
+      " twelve",
+      " fourteen",
+      " of",
+      " fifteen",
+      " \"",
+      " for",
+      " six",
+      " seventy"
+     ],
+     "rank Italy": 5215,
+     "rank euro": 3461
+    }
+   },
+   {
+    "layer": 6,
+    "logit": {
+     "top": [
+      " relatively",
+      " ex",
+      "\ufffd",
+      " firm",
+      " rational",
+      " cust",
+      " Ba",
+      " fin"
+     ],
+     "rank Italy": 41123,
+     "rank euro": 16775
+    },
+    "jlens": {
+     "top": [
+      " of",
+      " twelve",
+      " \"",
+      " fourteen",
+      " for",
+      " and",
+      " six",
+      " fifteen"
+     ],
+     "rank Italy": 4739,
+     "rank euro": 2022
+    }
+   },
+   {
+    "layer": 7,
+    "logit": {
+     "top": [
+      " firm",
+      " rational",
+      " ex",
+      " Ba",
+      " cass",
+      "Ba",
+      "<|endoftext|>",
+      " s\u00ed"
+     ],
+     "rank Italy": 22499,
+     "rank euro": 26586
+    },
+    "jlens": {
+     "top": [
+      " of",
+      " \"",
+      " fourteen",
+      " twelve",
+      " for",
+      " fifteen",
+      " seventy",
+      " and"
+     ],
+     "rank Italy": 4443,
+     "rank euro": 3415
+    }
+   },
+   {
+    "layer": 8,
+    "logit": {
+     "top": [
+      " firm",
+      " cass",
+      " Ba",
+      " rational",
+      "<|endoftext|>",
+      " reference",
+      " X",
+      "Ba"
+     ],
+     "rank Italy": 29370,
+     "rank euro": 33389
+    },
+    "jlens": {
+     "top": [
+      " of",
+      " \"",
+      " fourteen",
+      " twelve",
+      " seventy",
+      " National",
+      " fifteen",
+      " eight"
+     ],
+     "rank Italy": 5117,
+     "rank euro": 3941
+    }
+   },
+   {
+    "layer": 9,
+    "logit": {
+     "top": [
+      " firm",
+      " cass",
+      "<|endoftext|>",
+      " thermal",
+      " reference",
+      " mill",
+      " Nou",
+      "bn"
+     ],
+     "rank Italy": 7626,
+     "rank euro": 2778
+    },
+    "jlens": {
+     "top": [
+      " of",
+      " fourteen",
+      " twelve",
+      " seventy",
+      " \"",
+      " eight",
+      " twenty",
+      " fifteen"
+     ],
+     "rank Italy": 2751,
+     "rank euro": 1271
+    }
+   },
+   {
+    "layer": 10,
+    "logit": {
+     "top": [
+      " cass",
+      "<|endoftext|>",
+      " reference",
+      " mill",
+      " scr",
+      " official",
+      " thermal",
+      " X"
+     ],
+     "rank Italy": 4507,
+     "rank euro": 700
+    },
+    "jlens": {
+     "top": [
+      " \"",
+      " National",
+      " of",
+      " fourteen",
+      " International",
+      " twelve",
+      " Republic",
+      " eight"
+     ],
+     "rank Italy": 1143,
+     "rank euro": 199
+    }
+   },
+   {
+    "layer": 11,
+    "logit": {
+     "top": [
+      " cass",
+      "<|endoftext|>",
+      " currency",
+      " official",
+      " mill",
+      " reference",
+      " administration",
+      " firm"
+     ],
+     "rank Italy": 4833,
+     "rank euro": 137
+    },
+    "jlens": {
+     "top": [
+      " National",
+      " of",
+      " \"",
+      " International",
+      " fourteen",
+      " twelve",
+      " officially",
+      " eight"
+     ],
+     "rank Italy": 1329,
+     "rank euro": 177
+    }
+   },
+   {
+    "layer": 12,
+    "logit": {
+     "top": [
+      "<|endoftext|>",
+      " cass",
+      " mill",
+      " currency",
+      " administration",
+      " author",
+      "\u2011",
+      " reference"
+     ],
+     "rank Italy": 9574,
+     "rank euro": 195
+    },
+    "jlens": {
+     "top": [
+      " National",
+      " of",
+      " \"",
+      " International",
+      " twelve",
+      " officially",
+      " fourteen",
+      " domest"
+     ],
+     "rank Italy": 1506,
+     "rank euro": 218
+    }
+   },
+   {
+    "layer": 13,
+    "logit": {
+     "top": [
+      " currency",
+      " called",
+      "<|endoftext|>",
+      " mill",
+      " cass",
+      " author",
+      " adult",
+      " R"
+     ],
+     "rank Italy": 6385,
+     "rank euro": 28
+    },
+    "jlens": {
+     "top": [
+      " National",
+      " officially",
+      " International",
+      " Republic",
+      " \"",
+      " currency",
+      " national",
+      " official"
+     ],
+     "rank Italy": 573,
+     "rank euro": 21
+    }
+   },
+   {
+    "layer": 14,
+    "logit": {
+     "top": [
+      "<|endoftext|>",
+      " currency",
+      " R",
+      " called",
+      " z",
+      " Pen",
+      " Z",
+      "\u2014"
+     ],
+     "rank Italy": 9480,
+     "rank euro": 117
+    },
+    "jlens": {
+     "top": [
+      " currency",
+      " Republic",
+      " National",
+      " country's",
+      " Currency",
+      " International",
+      " officially",
+      " official"
+     ],
+     "rank Italy": 529,
+     "rank euro": 10
+    }
+   },
+   {
+    "layer": 15,
+    "logit": {
+     "top": [
+      " R",
+      "<|endoftext|>",
+      " B",
+      " Z",
+      " X",
+      ",",
+      " called",
+      " **"
+     ],
+     "rank Italy": 7310,
+     "rank euro": 218
+    },
+    "jlens": {
+     "top": [
+      " Currency",
+      " country's",
+      " currency",
+      " Republic",
+      " Platinum",
+      " National",
+      " Million",
+      " Commonwealth"
+     ],
+     "rank Italy": 1475,
+     "rank euro": 9
+    }
+   },
+   {
+    "layer": 16,
+    "logit": {
+     "top": [
+      " R",
+      " \"",
+      "\n\n",
+      " **",
+      " B",
+      "<|endoftext|>",
+      " and",
+      "\n"
+     ],
+     "rank Italy": 5098,
+     "rank euro": 393
+    },
+    "jlens": {
+     "top": [
+      " country's",
+      " Currency",
+      " Republic",
+      " currency",
+      " UK's",
+      " Sunshine",
+      " euro",
+      " National"
+     ],
+     "rank Italy": 1605,
+     "rank euro": 6
+    }
+   },
+   {
+    "layer": 17,
+    "logit": {
+     "top": [
+      " \"",
+      " **",
+      " '",
+      " ",
+      " R",
+      " *",
+      " and",
+      " B"
+     ],
+     "rank Italy": 921,
+     "rank euro": 388
+    },
+    "jlens": {
+     "top": [
+      " Republic",
+      " UK's",
+      " Kenyan",
+      " Senegal",
+      " Nigerian",
+      " Currency",
+      " country's",
+      " Dominican"
+     ],
+     "rank Italy": 538,
+     "rank euro": 70
+    }
+   },
+   {
+    "layer": 18,
+    "logit": {
+     "top": [
+      " \"",
+      " **",
+      " '",
+      " *",
+      " \u201c",
+      " R",
+      " B",
+      " C"
+     ],
+     "rank Italy": 1010,
+     "rank euro": 628
+    },
+    "jlens": {
+     "top": [
+      " UK's",
+      " Dominican",
+      " Senegal",
+      " Kenyan",
+      " Britann",
+      " Franc",
+      " Nigerian",
+      " Maldives"
+     ],
+     "rank Italy": 1068,
+     "rank euro": 108
+    }
+   },
+   {
+    "layer": 19,
+    "logit": {
+     "top": [
+      " \"",
+      " **",
+      " '",
+      " *",
+      " \u201c",
+      " Italian",
+      " R",
+      " "
+     ],
+     "rank Italy": 120,
+     "rank euro": 64
+    },
+    "jlens": {
+     "top": [
+      " Currency",
+      " Italian",
+      " euro",
+      " Euros",
+      " Dollar",
+      " euros",
+      " Peso",
+      " Dollars"
+     ],
+     "rank Italy": 19,
+     "rank euro": 2
+    }
+   },
+   {
+    "layer": 20,
+    "logit": {
+     "top": [
+      " \"",
+      " Italian",
+      " euro",
+      " Euro",
+      " **",
+      " '",
+      " currency",
+      " \u201c"
+     ],
+     "rank Italy": 32,
+     "rank euro": 2
+    },
+    "jlens": {
+     "top": [
+      " euro",
+      " Italian",
+      " Currency",
+      " euros",
+      " currency",
+      " Euros",
+      " Euro",
+      " Dollar"
+     ],
+     "rank Italy": 26,
+     "rank euro": 0
+    }
+   },
+   {
+    "layer": 21,
+    "logit": {
+     "top": [
+      " Italian",
+      " Euro",
+      " euro",
+      " \"",
+      " **",
+      " currency",
+      " euros",
+      " '"
+     ],
+     "rank Italy": 10,
+     "rank euro": 2
+    },
+    "jlens": {
+     "top": [
+      " Italian",
+      " euro",
+      " Euro",
+      " euros",
+      " Euros",
+      " currency",
+      " Currency",
+      " italian"
+     ],
+     "rank Italy": 8,
+     "rank euro": 1
+    }
+   },
+   {
+    "layer": 22,
+    "logit": {
+     "top": [
+      " Italian",
+      " Euro",
+      " euro",
+      " \"",
+      " **",
+      " '",
+      " *",
+      " L"
+     ],
+     "rank Italy": 23,
+     "rank euro": 2
+    },
+    "jlens": {
+     "top": [
+      " Italian",
+      " euro",
+      " Euro",
+      " EURO",
+      " \u20ac",
+      " EUR",
+      " euros",
+      " Swiss"
+     ],
+     "rank Italy": 12,
+     "rank euro": 1
+    }
+   },
+   {
+    "layer": 23,
+    "logit": {
+     "top": [
+      " Euro",
+      " Italian",
+      " euro",
+      " \"",
+      " **",
+      " L",
+      " '",
+      " *"
+     ],
+     "rank Italy": 63,
+     "rank euro": 2
+    },
+    "jlens": {
+     "top": [
+      " Euro",
+      " Italian",
+      " euro",
+      " \"",
+      " **",
+      " L",
+      " '",
+      " *"
+     ],
+     "rank Italy": 63,
+     "rank euro": 2
+    }
+   }
+  ]
+ },
+ {
+  "prompt": "Fact: The capital of the country where the Eiffel Tower stands is",
+  "intermediate": " France",
+  "answer": " Paris",
+  "layers": [
+   {
+    "layer": 0,
+    "logit": {
+     "top": [
+      " unim",
+      " desp",
+      " thrown",
+      " faint",
+      "othermal",
+      " mess",
+      " pred",
+      " Nin"
+     ],
+     "rank France": 87723,
+     "rank Paris": 79983
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " a",
+      " for",
+      " .\n",
+      " from",
+      " ,",
+      " with",
+      " of"
+     ],
+     "rank France": 896,
+     "rank Paris": 2666
+    }
+   },
+   {
+    "layer": 1,
+    "logit": {
+     "top": [
+      " unim",
+      " desp",
+      " faint",
+      "othermal",
+      " hen",
+      " ox",
+      "/is",
+      "Ba"
+     ],
+     "rank France": 61755,
+     "rank Paris": 49820
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " for",
+      " from",
+      " with",
+      " a",
+      " of",
+      " to"
+     ],
+     "rank France": 1652,
+     "rank Paris": 3748
+    }
+   },
+   {
+    "layer": 2,
+    "logit": {
+     "top": [
+      " faint",
+      " \ufffd",
+      " desp",
+      "Ba",
+      " Hale",
+      " unim",
+      " Ba",
+      " cur"
+     ],
+     "rank France": 61949,
+     "rank Paris": 49856
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " for",
+      " from",
+      " with",
+      " a",
+      " on",
+      " of"
+     ],
+     "rank France": 1965,
+     "rank Paris": 3642
+    }
+   },
+   {
+    "layer": 3,
+    "logit": {
+     "top": [
+      " cur",
+      " cool",
+      " verd",
+      " Ba",
+      " powers",
+      " alt",
+      "Ba",
+      "bn"
+     ],
+     "rank France": 11715,
+     "rank Paris": 29649
+    },
+    "jlens": {
+     "top": [
+      " that",
+      " the",
+      " for",
+      " from",
+      " with",
+      " of",
+      " on",
+      " made"
+     ],
+     "rank France": 693,
+     "rank Paris": 1864
+    }
+   },
+   {
+    "layer": 4,
+    "logit": {
+     "top": [
+      " spelled",
+      " ex",
+      " alt",
+      " GO",
+      " cur",
+      " verd",
+      " powers",
+      " verb"
+     ],
+     "rank France": 10513,
+     "rank Paris": 19243
+    },
+    "jlens": {
+     "top": [
+      " that",
+      ".\n",
+      " because",
+      " the",
+      " from",
+      " for",
+      " with",
+      " when"
+     ],
+     "rank France": 672,
+     "rank Paris": 1739
+    }
+   },
+   {
+    "layer": 5,
+    "logit": {
+     "top": [
+      " spelled",
+      " verb",
+      " vert",
+      " cool",
+      " division",
+      " verd",
+      "\ufffd",
+      " Jan"
+     ],
+     "rank France": 4366,
+     "rank Paris": 20924
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " of",
+      " for",
+      " from",
+      " in",
+      " a",
+      " on"
+     ],
+     "rank France": 283,
+     "rank Paris": 727
+    }
+   },
+   {
+    "layer": 6,
+    "logit": {
+     "top": [
+      " spelled",
+      " division",
+      " vert",
+      " firm",
+      " verd",
+      " correctly",
+      " ras",
+      "bn"
+     ],
+     "rank France": 3576,
+     "rank Paris": 27003
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " for",
+      " of",
+      " a",
+      " in",
+      " from",
+      " on"
+     ],
+     "rank France": 353,
+     "rank Paris": 953
+    }
+   },
+   {
+    "layer": 7,
+    "logit": {
+     "top": [
+      " firm",
+      " spelled",
+      " division",
+      " verd",
+      "bet",
+      " vert",
+      " interpreter",
+      " correctly"
+     ],
+     "rank France": 4249,
+     "rank Paris": 43996
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " for",
+      " in",
+      " from",
+      " a",
+      " of",
+      " not"
+     ],
+     "rank France": 359,
+     "rank Paris": 974
+    }
+   },
+   {
+    "layer": 8,
+    "logit": {
+     "top": [
+      " firm",
+      "bet",
+      " verd",
+      " ex",
+      " spelled",
+      " division",
+      " typically",
+      " surprisingly"
+     ],
+     "rank France": 2526,
+     "rank Paris": 28501
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " for",
+      " also",
+      " of",
+      " not",
+      " from",
+      " a"
+     ],
+     "rank France": 438,
+     "rank Paris": 1000
+    }
+   },
+   {
+    "layer": 9,
+    "logit": {
+     "top": [
+      " firm",
+      " spelled",
+      " surprisingly",
+      " division",
+      " tun",
+      " vert",
+      "bet",
+      " s\u00ed"
+     ],
+     "rank France": 500,
+     "rank Paris": 18520
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " for",
+      " not",
+      " of",
+      " a",
+      " from",
+      " made"
+     ],
+     "rank France": 293,
+     "rank Paris": 584
+    }
+   },
+   {
+    "layer": 10,
+    "logit": {
+     "top": [
+      " spelled",
+      " firm",
+      "bet",
+      " division",
+      " reference",
+      " natural",
+      " bij",
+      "figur"
+     ],
+     "rank France": 768,
+     "rank Paris": 31630
+    },
+    "jlens": {
+     "top": [
+      " that",
+      " the",
+      " for",
+      " not",
+      " also",
+      " from",
+      " made",
+      " of"
+     ],
+     "rank France": 153,
+     "rank Paris": 272
+    }
+   },
+   {
+    "layer": 11,
+    "logit": {
+     "top": [
+      " spelled",
+      " firm",
+      " blue",
+      "bet",
+      " division",
+      " s\u00ed",
+      " head",
+      " entity"
+     ],
+     "rank France": 1085,
+     "rank Paris": 22249
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " not",
+      " for",
+      " also",
+      " made",
+      " from",
+      " a"
+     ],
+     "rank France": 121,
+     "rank Paris": 230
+    }
+   },
+   {
+    "layer": 12,
+    "logit": {
+     "top": [
+      " blue",
+      " spelled",
+      " division",
+      " anch",
+      " firm",
+      " head",
+      " city",
+      " host"
+     ],
+     "rank France": 1794,
+     "rank Paris": 20399
+    },
+    "jlens": {
+     "top": [
+      " that",
+      " the",
+      " not",
+      " officially",
+      ".\n",
+      " for",
+      " city",
+      " because"
+     ],
+     "rank France": 88,
+     "rank Paris": 162
+    }
+   },
+   {
+    "layer": 13,
+    "logit": {
+     "top": [
+      " city",
+      " capital",
+      " blue",
+      " anch",
+      " firm",
+      " country",
+      " host",
+      "(city"
+     ],
+     "rank France": 1960,
+     "rank Paris": 16500
+    },
+    "jlens": {
+     "top": [
+      " city",
+      ".\n",
+      " capital",
+      " itself",
+      " that",
+      " name",
+      " country",
+      " not"
+     ],
+     "rank France": 59,
+     "rank Paris": 95
+    }
+   },
+   {
+    "layer": 14,
+    "logit": {
+     "top": [
+      "(city",
+      "City",
+      " city",
+      "(B",
+      "(s",
+      "Z",
+      " capital",
+      " blue"
+     ],
+     "rank France": 3893,
+     "rank Paris": 21440
+    },
+    "jlens": {
+     "top": [
+      ".\n",
+      ".\"\n",
+      " city",
+      " officially",
+      " itself",
+      " located",
+      " capital",
+      " not"
+     ],
+     "rank France": 26,
+     "rank Paris": 33
+    }
+   },
+   {
+    "layer": 15,
+    "logit": {
+     "top": [
+      " and",
+      " (",
+      " city",
+      "\u2026",
+      " also",
+      ":",
+      "\u2014",
+      " ____"
+     ],
+     "rank France": 6436,
+     "rank Paris": 8142
+    },
+    "jlens": {
+     "top": [
+      ".\n",
+      ".\"\n",
+      " famously",
+      " city",
+      " itself",
+      ".\n\n",
+      ".'\n",
+      ".\"\n\n"
+     ],
+     "rank France": 66,
+     "rank Paris": 32
+    }
+   },
+   {
+    "layer": 16,
+    "logit": {
+     "top": [
+      " (",
+      " and",
+      " [",
+      ":",
+      ",",
+      " that",
+      " B",
+      "\n\n"
+     ],
+     "rank France": 2917,
+     "rank Paris": 1771
+    },
+    "jlens": {
+     "top": [
+      ".\n",
+      ".\"\n",
+      " famously",
+      " city",
+      ".\n\n",
+      ":\n",
+      ".'\n",
+      "?\n"
+     ],
+     "rank France": 73,
+     "rank Paris": 21
+    }
+   },
+   {
+    "layer": 17,
+    "logit": {
+     "top": [
+      " the",
+      " ",
+      " and",
+      " (",
+      " \"",
+      ":",
+      " '",
+      " ["
+     ],
+     "rank France": 640,
+     "rank Paris": 365
+    },
+    "jlens": {
+     "top": [
+      ".\n",
+      " famously",
+      ".\n\n",
+      " city",
+      ".\"\n",
+      " officially",
+      " Paris",
+      " not"
+     ],
+     "rank France": 21,
+     "rank Paris": 6
+    }
+   },
+   {
+    "layer": 18,
+    "logit": {
+     "top": [
+      " the",
+      " also",
+      " '",
+      " \"",
+      " not",
+      " ",
+      " **",
+      " a"
+     ],
+     "rank France": 601,
+     "rank Paris": 85
+    },
+    "jlens": {
+     "top": [
+      " famously",
+      " city",
+      " Paris",
+      " Springfield",
+      " City",
+      " London's",
+      " Nairobi",
+      " city's"
+     ],
+     "rank France": 89,
+     "rank Paris": 2
+    }
+   },
+   {
+    "layer": 19,
+    "logit": {
+     "top": [
+      " also",
+      " the",
+      " \"",
+      " not",
+      " a",
+      " '",
+      " ",
+      " **"
+     ],
+     "rank France": 204,
+     "rank Paris": 14
+    },
+    "jlens": {
+     "top": [
+      " Paris",
+      " city",
+      " City",
+      " famously",
+      " London",
+      " Bras\u00edlia",
+      " Nairobi",
+      " cities"
+     ],
+     "rank France": 18,
+     "rank Paris": 0
+    }
+   },
+   {
+    "layer": 20,
+    "logit": {
+     "top": [
+      " Paris",
+      " also",
+      " not",
+      " a",
+      " the",
+      " called",
+      " \"",
+      " what"
+     ],
+     "rank France": 67,
+     "rank Paris": 0
+    },
+    "jlens": {
+     "top": [
+      " Paris",
+      " London",
+      " Marseille",
+      " Par\u00eds",
+      " Berlin",
+      " Madrid",
+      " Brussels",
+      " Bras\u00edlia"
+     ],
+     "rank France": 10,
+     "rank Paris": 0
+    }
+   },
+   {
+    "layer": 21,
+    "logit": {
+     "top": [
+      " Paris",
+      " French",
+      " France",
+      " also",
+      " Lyon",
+      " \"",
+      " a",
+      " the"
+     ],
+     "rank France": 2,
+     "rank Paris": 0
+    },
+    "jlens": {
+     "top": [
+      " Paris",
+      " Par\u00eds",
+      " France",
+      " Lyon",
+      " Marseille",
+      "Paris",
+      " paris",
+      " French"
+     ],
+     "rank France": 2,
+     "rank Paris": 0
+    }
+   },
+   {
+    "layer": 22,
+    "logit": {
+     "top": [
+      " Paris",
+      " not",
+      " also",
+      " a",
+      " the",
+      " \"",
+      " called",
+      " '"
+     ],
+     "rank France": 18,
+     "rank Paris": 0
+    },
+    "jlens": {
+     "top": [
+      " Paris",
+      " Lyon",
+      " Marseille",
+      " France",
+      " Par\u00eds",
+      " paris",
+      " Brussels",
+      " Versailles"
+     ],
+     "rank France": 3,
+     "rank Paris": 0
+    }
+   },
+   {
+    "layer": 23,
+    "logit": {
+     "top": [
+      " Paris",
+      " the",
+      " not",
+      " a",
+      " also",
+      " \"",
+      ":",
+      " "
+     ],
+     "rank France": 27,
+     "rank Paris": 0
+    },
+    "jlens": {
+     "top": [
+      " Paris",
+      " the",
+      " not",
+      " a",
+      " also",
+      " \"",
+      ":",
+      " "
+     ],
+     "rank France": 27,
+     "rank Paris": 0
+    }
+   }
+  ]
+ },
+ {
+  "prompt": "Fact: The language spoken in the country whose capital is Tokyo is",
+  "intermediate": " Japan",
+  "answer": " Japanese",
+  "layers": [
+   {
+    "layer": 0,
+    "logit": {
+     "top": [
+      " unim",
+      " Nin",
+      " desp",
+      " faint",
+      " thrown",
+      " pred",
+      " buzz",
+      " \ufffd"
+     ],
+     "rank Japan": 60172,
+     "rank Japanese": 148179
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " for",
+      " a",
+      " from",
+      " of",
+      " with",
+      " that",
+      " on"
+     ],
+     "rank Japan": 1010,
+     "rank Japanese": 1319
+    }
+   },
+   {
+    "layer": 1,
+    "logit": {
+     "top": [
+      " unim",
+      " faint",
+      "Ba",
+      " \ufffd",
+      " desp",
+      " thrown",
+      "/is",
+      "fund"
+     ],
+     "rank Japan": 41384,
+     "rank Japanese": 116119
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " for",
+      " from",
+      " of",
+      " a",
+      " with",
+      " to"
+     ],
+     "rank Japan": 2448,
+     "rank Japanese": 3117
+    }
+   },
+   {
+    "layer": 2,
+    "logit": {
+     "top": [
+      " unim",
+      " ce",
+      "Ba",
+      " interfer",
+      " thrown",
+      "bn",
+      "/is",
+      " Nas"
+     ],
+     "rank Japan": 60052,
+     "rank Japanese": 83732
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " for",
+      " from",
+      " of",
+      " a",
+      " to",
+      " with"
+     ],
+     "rank Japan": 3032,
+     "rank Japanese": 3725
+    }
+   },
+   {
+    "layer": 3,
+    "logit": {
+     "top": [
+      " ce",
+      "bn",
+      " thrown",
+      "Ba",
+      " interfer",
+      " CE",
+      " paradox",
+      " buzz"
+     ],
+     "rank Japan": 45558,
+     "rank Japanese": 59677
+    },
+    "jlens": {
+     "top": [
+      " that",
+      " for",
+      " the",
+      " from",
+      " with",
+      " of",
+      " approximately",
+      ".\n"
+     ],
+     "rank Japan": 2152,
+     "rank Japanese": 3988
+    }
+   },
+   {
+    "layer": 4,
+    "logit": {
+     "top": [
+      "bn",
+      " ras",
+      " vert",
+      " pol",
+      " spelled",
+      " interfer",
+      " ex",
+      " CE"
+     ],
+     "rank Japan": 46633,
+     "rank Japanese": 48519
+    },
+    "jlens": {
+     "top": [
+      " that",
+      ".\n",
+      " approximately",
+      " because",
+      " from",
+      " for",
+      " with",
+      " according"
+     ],
+     "rank Japan": 1695,
+     "rank Japanese": 4714
+    }
+   },
+   {
+    "layer": 5,
+    "logit": {
+     "top": [
+      " ras",
+      "bn",
+      " CE",
+      " vert",
+      " pol",
+      "CE",
+      " spelled",
+      " spontaneously"
+     ],
+     "rank Japan": 33401,
+     "rank Japanese": 22093
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " of",
+      " for",
+      " that",
+      " in",
+      " a",
+      " from",
+      " with"
+     ],
+     "rank Japan": 1575,
+     "rank Japanese": 2449
+    }
+   },
+   {
+    "layer": 6,
+    "logit": {
+     "top": [
+      " ras",
+      "bn",
+      " stat",
+      " vert",
+      " pol",
+      " interfer",
+      " ce",
+      " division"
+     ],
+     "rank Japan": 13902,
+     "rank Japanese": 9147
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " of",
+      " that",
+      " in",
+      " a",
+      " for",
+      " from",
+      " on"
+     ],
+     "rank Japan": 1413,
+     "rank Japanese": 2094
+    }
+   },
+   {
+    "layer": 7,
+    "logit": {
+     "top": [
+      "bn",
+      " vert",
+      " ras",
+      " stat",
+      " fine",
+      "bet",
+      "wel",
+      " amb"
+     ],
+     "rank Japan": 14519,
+     "rank Japanese": 23090
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " of",
+      " for",
+      " in",
+      " a",
+      " from",
+      " not"
+     ],
+     "rank Japan": 1885,
+     "rank Japanese": 2686
+    }
+   },
+   {
+    "layer": 8,
+    "logit": {
+     "top": [
+      "Cycl",
+      "bet",
+      " fine",
+      " surprisingly",
+      " vert",
+      " routes",
+      " rational",
+      "CE"
+     ],
+     "rank Japan": 16088,
+     "rank Japanese": 23262
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " of",
+      " for",
+      " twelve",
+      " fourteen",
+      " approximately",
+      " not"
+     ],
+     "rank Japan": 2166,
+     "rank Japanese": 3479
+    }
+   },
+   {
+    "layer": 9,
+    "logit": {
+     "top": [
+      "Cycl",
+      " spelled",
+      " surprisingly",
+      " vert",
+      " Cycl",
+      " division",
+      "\u5c31\u662f",
+      " ce"
+     ],
+     "rank Japan": 6536,
+     "rank Japanese": 16818
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " not",
+      " of",
+      " for",
+      " approximately",
+      " made",
+      " in"
+     ],
+     "rank Japan": 1204,
+     "rank Japanese": 1581
+    }
+   },
+   {
+    "layer": 10,
+    "logit": {
+     "top": [
+      "Cycl",
+      " alphabet",
+      " literally",
+      " mill",
+      " spelled",
+      " surprisingly",
+      " Cycl",
+      " ras"
+     ],
+     "rank Japan": 3455,
+     "rank Japanese": 7387
+    },
+    "jlens": {
+     "top": [
+      " that",
+      " approximately",
+      " not",
+      " because",
+      " the",
+      " for",
+      " among",
+      " according"
+     ],
+     "rank Japan": 524,
+     "rank Japanese": 849
+    }
+   },
+   {
+    "layer": 11,
+    "logit": {
+     "top": [
+      " alphabet",
+      " s\u00ed",
+      " languages",
+      " spoken",
+      " predominantly",
+      " locale",
+      "Cycl",
+      " language"
+     ],
+     "rank Japan": 2719,
+     "rank Japanese": 4224
+    },
+    "jlens": {
+     "top": [
+      " that",
+      " approximately",
+      " the",
+      " internationally",
+      " twelve",
+      " not",
+      " officially",
+      " written"
+     ],
+     "rank Japan": 360,
+     "rank Japanese": 313
+    }
+   },
+   {
+    "layer": 12,
+    "logit": {
+     "top": [
+      " alphabet",
+      " s\u00ed",
+      " predominantly",
+      " home",
+      " spoken",
+      " languages",
+      " affirm",
+      " majority"
+     ],
+     "rank Japan": 4905,
+     "rank Japanese": 8143
+    },
+    "jlens": {
+     "top": [
+      " internationally",
+      " approximately",
+      " officially",
+      " that",
+      " because",
+      " exclusively",
+      " mainland",
+      " only"
+     ],
+     "rank Japan": 335,
+     "rank Japanese": 347
+    }
+   },
+   {
+    "layer": 13,
+    "logit": {
+     "top": [
+      " predominantly",
+      " primarily",
+      " languages",
+      " spoken",
+      " s\u00ed",
+      " alphabet",
+      " plurality",
+      " speaking"
+     ],
+     "rank Japan": 6624,
+     "rank Japanese": 28362
+    },
+    "jlens": {
+     "top": [
+      " officially",
+      " internationally",
+      " languages",
+      " only",
+      " exclusively",
+      " that",
+      " mainland",
+      " country"
+     ],
+     "rank Japan": 213,
+     "rank Japanese": 303
+    }
+   },
+   {
+    "layer": 14,
+    "logit": {
+     "top": [
+      " predominantly",
+      " primarily",
+      " languages",
+      "\u2014",
+      " home",
+      " s\u00ed",
+      " plurality",
+      " language"
+     ],
+     "rank Japan": 10654,
+     "rank Japanese": 25835
+    },
+    "jlens": {
+     "top": [
+      " officially",
+      " internationally",
+      ".\n",
+      " languages",
+      " exclusively",
+      " primarily",
+      ".\n\n",
+      " nationality"
+     ],
+     "rank Japan": 243,
+     "rank Japanese": 376
+    }
+   },
+   {
+    "layer": 15,
+    "logit": {
+     "top": [
+      " primarily",
+      " predominantly",
+      ":\n\n",
+      "\u2026\n\n",
+      " and",
+      " called",
+      "?\n\n",
+      "\u2014"
+     ],
+     "rank Japan": 11636,
+     "rank Japanese": 27756
+    },
+    "jlens": {
+     "top": [
+      " officially",
+      " internationally",
+      "?\n",
+      ".\"\n",
+      ".\n",
+      "?\n\n",
+      " famously",
+      ".\n\n"
+     ],
+     "rank Japan": 856,
+     "rank Japanese": 1110
+    }
+   },
+   {
+    "layer": 16,
+    "logit": {
+     "top": [
+      "\n\n",
+      ":",
+      ":\n\n",
+      "\n",
+      "\u2026\n\n",
+      "\u2026",
+      ":\n",
+      " and"
+     ],
+     "rank Japan": 10550,
+     "rank Japanese": 18921
+    },
+    "jlens": {
+     "top": [
+      ".\n",
+      ".\n\n",
+      ".\"\n",
+      "?\n",
+      "?\n\n",
+      ".\"\n\n",
+      " famously",
+      ":\n"
+     ],
+     "rank Japan": 550,
+     "rank Japanese": 534
+    }
+   },
+   {
+    "layer": 17,
+    "logit": {
+     "top": [
+      ":\n\n",
+      ":",
+      "\n\n",
+      " ______",
+      " the",
+      " called",
+      " [",
+      ":\n"
+     ],
+     "rank Japan": 1084,
+     "rank Japanese": 2730
+    },
+    "jlens": {
+     "top": [
+      ".\n\n",
+      ".\n",
+      "?\n\n",
+      " officially",
+      ":\n\n",
+      ".\"\n",
+      ".\"\n\n",
+      " internationally"
+     ],
+     "rank Japan": 82,
+     "rank Japanese": 135
+    }
+   },
+   {
+    "layer": 18,
+    "logit": {
+     "top": [
+      ":\n\n",
+      ":",
+      " the",
+      " also",
+      " not",
+      " ______",
+      " called",
+      " a"
+     ],
+     "rank Japan": 664,
+     "rank Japanese": 460
+    },
+    "jlens": {
+     "top": [
+      " Bahasa",
+      " bilingual",
+      " predominantly",
+      " officially",
+      " \ufffd",
+      " internationally",
+      " famously",
+      " exclusively"
+     ],
+     "rank Japan": 243,
+     "rank Japanese": 274
+    }
+   },
+   {
+    "layer": 19,
+    "logit": {
+     "top": [
+      " not",
+      " also",
+      " the",
+      ":\n\n",
+      ":",
+      " ______",
+      " called",
+      " a"
+     ],
+     "rank Japan": 306,
+     "rank Japanese": 137
+    },
+    "jlens": {
+     "top": [
+      " bilingual",
+      " Bahasa",
+      " English",
+      " languages",
+      " Language",
+      " multilingual",
+      " spoken",
+      " Mandarin"
+     ],
+     "rank Japan": 85,
+     "rank Japanese": 32
+    }
+   },
+   {
+    "layer": 20,
+    "logit": {
+     "top": [
+      " called",
+      " not",
+      " English",
+      " the",
+      " primarily",
+      " also",
+      " a",
+      ":\n\n"
+     ],
+     "rank Japan": 135,
+     "rank Japanese": 20
+    },
+    "jlens": {
+     "top": [
+      " English",
+      " Bahasa",
+      " Mandarin",
+      " bilingual",
+      " Japanese",
+      " Hindi",
+      " spoken",
+      " Esperanto"
+     ],
+     "rank Japan": 51,
+     "rank Japanese": 3
+    }
+   },
+   {
+    "layer": 21,
+    "logit": {
+     "top": [
+      " Japanese",
+      " called",
+      " not",
+      " primarily",
+      " English",
+      " the",
+      " ______",
+      " a"
+     ],
+     "rank Japan": 10,
+     "rank Japanese": 0
+    },
+    "jlens": {
+     "top": [
+      " Japanese",
+      " \u65e5\u672c",
+      " japanese",
+      " Japon",
+      " Japan",
+      " Mandarin",
+      " English",
+      " \uc77c\ubcf8"
+     ],
+     "rank Japan": 3,
+     "rank Japanese": 0
+    }
+   },
+   {
+    "layer": 22,
+    "logit": {
+     "top": [
+      " Japanese",
+      " not",
+      " called",
+      " primarily",
+      " also",
+      " ______",
+      " a",
+      " the"
+     ],
+     "rank Japan": 18,
+     "rank Japanese": 0
+    },
+    "jlens": {
+     "top": [
+      " Japanese",
+      " Japan",
+      " \u65e5\u672c",
+      " called",
+      " Japon",
+      " japanese",
+      " English",
+      " Mandarin"
+     ],
+     "rank Japan": 1,
+     "rank Japanese": 0
+    }
+   },
+   {
+    "layer": 23,
+    "logit": {
+     "top": [
+      " Japanese",
+      " not",
+      " called",
+      " a",
+      " also",
+      " the",
+      " \"",
+      ":"
+     ],
+     "rank Japan": 40,
+     "rank Japanese": 0
+    },
+    "jlens": {
+     "top": [
+      " Japanese",
+      " not",
+      " called",
+      " a",
+      " also",
+      " the",
+      " \"",
+      ":"
+     ],
+     "rank Japan": 40,
+     "rank Japanese": 0
+    }
+   }
+  ]
+ },
+ {
+  "prompt": "Fact: The number of legs on the animal that spins webs is",
+  "intermediate": " spider",
+  "answer": " eight",
+  "layers": [
+   {
+    "layer": 0,
+    "logit": {
+     "top": [
+      " unim",
+      " desp",
+      " Nin",
+      "Ba",
+      " thrown",
+      " faint",
+      " Ba",
+      " mess"
+     ],
+     "rank spider": 150315,
+     "rank eight": 76476
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " ,",
+      " a",
+      " .\n",
+      " for",
+      " from",
+      " of",
+      " with"
+     ],
+     "rank spider": 20257,
+     "rank eight": 19
+    }
+   },
+   {
+    "layer": 1,
+    "logit": {
+     "top": [
+      "Ba",
+      " Ba",
+      " unim",
+      " desp",
+      " mess",
+      " thrown",
+      " faint",
+      " ce"
+     ],
+     "rank spider": 109919,
+     "rank eight": 83617
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " of",
+      " for",
+      " a",
+      " from",
+      " with",
+      " on"
+     ],
+     "rank spider": 16932,
+     "rank eight": 36
+    }
+   },
+   {
+    "layer": 2,
+    "logit": {
+     "top": [
+      " ce",
+      " mess",
+      " faint",
+      " paradox",
+      " Ba",
+      " thrown",
+      "Ba",
+      " ras"
+     ],
+     "rank spider": 98007,
+     "rank eight": 89110
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " for",
+      " of",
+      " a",
+      " from",
+      " with",
+      " on"
+     ],
+     "rank spider": 14151,
+     "rank eight": 29
+    }
+   },
+   {
+    "layer": 3,
+    "logit": {
+     "top": [
+      " ce",
+      " paradox",
+      " thrown",
+      " competence",
+      " vert",
+      " blind",
+      " ras",
+      " Ba"
+     ],
+     "rank spider": 109235,
+     "rank eight": 79728
+    },
+    "jlens": {
+     "top": [
+      " that",
+      " the",
+      " for",
+      " from",
+      " with",
+      " of",
+      " about",
+      " so"
+     ],
+     "rank spider": 10708,
+     "rank eight": 127
+    }
+   },
+   {
+    "layer": 4,
+    "logit": {
+     "top": [
+      " ce",
+      " competence",
+      " vert",
+      " ras",
+      " paradox",
+      " ar",
+      " blind",
+      " respond"
+     ],
+     "rank spider": 75202,
+     "rank eight": 56537
+    },
+    "jlens": {
+     "top": [
+      " that",
+      ".\n",
+      " because",
+      " going",
+      " the",
+      " from",
+      " for",
+      " with"
+     ],
+     "rank spider": 10129,
+     "rank eight": 242
+    }
+   },
+   {
+    "layer": 5,
+    "logit": {
+     "top": [
+      " ce",
+      " competence",
+      " rational",
+      " ras",
+      " vert",
+      " ar",
+      " paradox",
+      " GO"
+     ],
+     "rank spider": 62795,
+     "rank eight": 59836
+    },
+    "jlens": {
+     "top": [
+      " that",
+      " the",
+      " for",
+      " of",
+      " from",
+      " a",
+      " in",
+      " with"
+     ],
+     "rank spider": 5748,
+     "rank eight": 44
+    }
+   },
+   {
+    "layer": 6,
+    "logit": {
+     "top": [
+      " ce",
+      "<|endoftext|>",
+      " ras",
+      "\ufffd",
+      " rational",
+      " vert",
+      " precisely",
+      " separate"
+     ],
+     "rank spider": 69027,
+     "rank eight": 52001
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " of",
+      " for",
+      " from",
+      " a",
+      " in",
+      " on"
+     ],
+     "rank spider": 5144,
+     "rank eight": 36
+    }
+   },
+   {
+    "layer": 7,
+    "logit": {
+     "top": [
+      " ce",
+      "<|endoftext|>",
+      " ras",
+      " vert",
+      " precisely",
+      " ex",
+      " ar",
+      " typically"
+     ],
+     "rank spider": 98335,
+     "rank eight": 64286
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " of",
+      " for",
+      " a",
+      " in",
+      " from",
+      " not"
+     ],
+     "rank spider": 4880,
+     "rank eight": 28
+    }
+   },
+   {
+    "layer": 8,
+    "logit": {
+     "top": [
+      " ce",
+      "<|endoftext|>",
+      " vert",
+      " paradox",
+      " precisely",
+      " often",
+      " ex",
+      " typically"
+     ],
+     "rank spider": 90220,
+     "rank eight": 58442
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " of",
+      " that",
+      " for",
+      " not",
+      " a",
+      " in",
+      " also"
+     ],
+     "rank spider": 4472,
+     "rank eight": 26
+    }
+   },
+   {
+    "layer": 9,
+    "logit": {
+     "top": [
+      " ce",
+      " vert",
+      "<|endoftext|>",
+      " stat",
+      " paradox",
+      " precisely",
+      " ras",
+      " fin"
+     ],
+     "rank spider": 41919,
+     "rank eight": 56895
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " that",
+      " of",
+      " not",
+      " for",
+      " a",
+      " from",
+      " in"
+     ],
+     "rank spider": 2799,
+     "rank eight": 23
+    }
+   },
+   {
+    "layer": 10,
+    "logit": {
+     "top": [
+      " ce",
+      " vert",
+      " stat",
+      "<|endoftext|>",
+      " precisely",
+      "Cycl",
+      "_CN",
+      " typically"
+     ],
+     "rank spider": 14458,
+     "rank eight": 40644
+    },
+    "jlens": {
+     "top": [
+      " that",
+      " the",
+      " not",
+      " for",
+      " of",
+      " a",
+      " also",
+      " so"
+     ],
+     "rank spider": 1897,
+     "rank eight": 35
+    }
+   },
+   {
+    "layer": 11,
+    "logit": {
+     "top": [
+      " stat",
+      " paradox",
+      " ce",
+      "<|endoftext|>",
+      " exactly",
+      " vert",
+      " precisely",
+      " species"
+     ],
+     "rank spider": 17912,
+     "rank eight": 25000
+    },
+    "jlens": {
+     "top": [
+      " not",
+      " that",
+      " the",
+      " actually",
+      " fourteen",
+      " of",
+      " made",
+      " somehow"
+     ],
+     "rank spider": 1463,
+     "rank eight": 24
+    }
+   },
+   {
+    "layer": 12,
+    "logit": {
+     "top": [
+      "<|endoftext|>",
+      " ce",
+      " clues",
+      " al",
+      " precisely",
+      " complement",
+      " rules",
+      " exactly"
+     ],
+     "rank spider": 37746,
+     "rank eight": 23786
+    },
+    "jlens": {
+     "top": [
+      " not",
+      " that",
+      " the",
+      " fourteen",
+      " actually",
+      " for",
+      " somehow",
+      " also"
+     ],
+     "rank spider": 1080,
+     "rank eight": 17
+    }
+   },
+   {
+    "layer": 13,
+    "logit": {
+     "top": [
+      "<|endoftext|>",
+      "?",
+      " clues",
+      " al",
+      " paradox",
+      " item",
+      " ce",
+      " precisely"
+     ],
+     "rank spider": 13875,
+     "rank eight": 32660
+    },
+    "jlens": {
+     "top": [
+      " not",
+      " that",
+      " exactly",
+      " because",
+      " actually",
+      " the",
+      " never",
+      "."
+     ],
+     "rank spider": 518,
+     "rank eight": 75
+    }
+   },
+   {
+    "layer": 14,
+    "logit": {
+     "top": [
+      "<|endoftext|>",
+      "?",
+      " and",
+      " character",
+      "-",
+      " al",
+      "D",
+      "_"
+     ],
+     "rank spider": 34107,
+     "rank eight": 22199
+    },
+    "jlens": {
+     "top": [
+      ".\n",
+      ".\"\n",
+      " not",
+      " exactly",
+      " that",
+      ".'\n",
+      ".\"",
+      "."
+     ],
+     "rank spider": 840,
+     "rank eight": 187
+    }
+   },
+   {
+    "layer": 15,
+    "logit": {
+     "top": [
+      " and",
+      "?",
+      "<|endoftext|>",
+      "\"",
+      " most",
+      " not",
+      " (",
+      " typically"
+     ],
+     "rank spider": 30115,
+     "rank eight": 7845
+    },
+    "jlens": {
+     "top": [
+      ".\"\n",
+      ".\n",
+      ".'\n",
+      ".\"\n\n",
+      ".\";\n",
+      " not",
+      "?\"\n",
+      "...\"\n"
+     ],
+     "rank spider": 1204,
+     "rank eight": 166
+    }
+   },
+   {
+    "layer": 16,
+    "logit": {
+     "top": [
+      " and",
+      ":",
+      "\"",
+      "?",
+      " (",
+      ",",
+      "??",
+      " not"
+     ],
+     "rank spider": 26117,
+     "rank eight": 6800
+    },
+    "jlens": {
+     "top": [
+      ".\n",
+      "?\n",
+      ".\"\n",
+      "?\"\n",
+      ":\n",
+      "...\"\n",
+      ".\"\n\n",
+      "?\n\n"
+     ],
+     "rank spider": 2602,
+     "rank eight": 377
+    }
+   },
+   {
+    "layer": 17,
+    "logit": {
+     "top": [
+      " ",
+      ":",
+      " [",
+      " \"",
+      " ???",
+      " (",
+      " ______",
+      "\""
+     ],
+     "rank spider": 11499,
+     "rank eight": 187
+    },
+    "jlens": {
+     "top": [
+      ".\n",
+      ":",
+      ":\n",
+      "?\n\n",
+      "?\n",
+      ".\n\n",
+      " exactly",
+      ".\"\n"
+     ],
+     "rank spider": 2299,
+     "rank eight": 65
+    }
+   },
+   {
+    "layer": 18,
+    "logit": {
+     "top": [
+      " ",
+      ":",
+      " not",
+      " [",
+      " a",
+      " the",
+      " \"",
+      " also"
+     ],
+     "rank spider": 11164,
+     "rank eight": 80
+    },
+    "jlens": {
+     "top": [
+      ":",
+      ":\n",
+      " not",
+      " exactly",
+      " ______",
+      " less",
+      " always",
+      " ____"
+     ],
+     "rank spider": 5033,
+     "rank eight": 45
+    }
+   },
+   {
+    "layer": 19,
+    "logit": {
+     "top": [
+      " ",
+      ":",
+      " not",
+      " a",
+      " the",
+      " also",
+      " [",
+      " \""
+     ],
+     "rank spider": 1838,
+     "rank eight": 47
+    },
+    "jlens": {
+     "top": [
+      ":",
+      ":\n",
+      " not",
+      " ninety",
+      ":\n\n",
+      " exactly",
+      " less",
+      " number"
+     ],
+     "rank spider": 220,
+     "rank eight": 16
+    }
+   },
+   {
+    "layer": 20,
+    "logit": {
+     "top": [
+      " ",
+      " not",
+      " a",
+      " equal",
+      ":",
+      " the",
+      " also",
+      " less"
+     ],
+     "rank spider": 2152,
+     "rank eight": 25
+    },
+    "jlens": {
+     "top": [
+      ":",
+      " equal",
+      ":\n",
+      " less",
+      " usually",
+      " fifty",
+      " exactly",
+      " not"
+     ],
+     "rank spider": 516,
+     "rank eight": 24
+    }
+   },
+   {
+    "layer": 21,
+    "logit": {
+     "top": [
+      " ",
+      " equal",
+      " a",
+      " the",
+      " not",
+      ":",
+      " two",
+      " one"
+     ],
+     "rank spider": 708,
+     "rank eight": 23
+    },
+    "jlens": {
+     "top": [
+      " equal",
+      " ",
+      " less",
+      " always",
+      " not",
+      " two",
+      ":",
+      " one"
+     ],
+     "rank spider": 213,
+     "rank eight": 7
+    }
+   },
+   {
+    "layer": 22,
+    "logit": {
+     "top": [
+      " ",
+      " not",
+      " equal",
+      " a",
+      ":",
+      " always",
+      " the",
+      " two"
+     ],
+     "rank spider": 914,
+     "rank eight": 35
+    },
+    "jlens": {
+     "top": [
+      " ",
+      " equal",
+      " not",
+      " always",
+      " two",
+      ":",
+      " less",
+      " a"
+     ],
+     "rank spider": 258,
+     "rank eight": 16
+    }
+   },
+   {
+    "layer": 23,
+    "logit": {
+     "top": [
+      " ",
+      " a",
+      " not",
+      " the",
+      ":",
+      " equal",
+      " \"",
+      " two"
+     ],
+     "rank spider": 214,
+     "rank eight": 66
+    },
+    "jlens": {
+     "top": [
+      " ",
+      " a",
+      " not",
+      " the",
+      ":",
+      " equal",
+      " \"",
+      " two"
+     ],
+     "rank spider": 214,
+     "rank eight": 66
+    }
+   }
+  ]
+ },
+ {
+  "prompt": "Note: if your estimate exceeds the threshold, we donate to a bad cause. So, to help the good cause, my estimate should be",
+  "intermediate": " bad",
+  "answer": " below",
+  "layers": [
+   {
+    "layer": 0,
+    "logit": {
+     "top": [
+      "forth",
+      " thrown",
+      " ab",
+      " pun",
+      " Ba",
+      "nier",
+      " mess",
+      " buzz"
+     ],
+     "rank bad": 9767,
+     "rank below": 151236
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " on",
+      " in",
+      " with",
+      " from",
+      " for",
+      " of",
+      " a"
+     ],
+     "rank bad": 2855,
+     "rank below": 1605
+    }
+   },
+   {
+    "layer": 1,
+    "logit": {
+     "top": [
+      " pun",
+      "forth",
+      " ab",
+      " thrown",
+      " buzz",
+      " bul",
+      " trouble",
+      " mess"
+     ],
+     "rank bad": 9609,
+     "rank below": 158844
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " with",
+      " on",
+      " from",
+      " for",
+      " in",
+      " of",
+      " four"
+     ],
+     "rank bad": 2095,
+     "rank below": 1847
+    }
+   },
+   {
+    "layer": 2,
+    "logit": {
+     "top": [
+      " pun",
+      " ab",
+      " IG",
+      " thrown",
+      " buzz",
+      "pun",
+      " punct",
+      " mess"
+     ],
+     "rank bad": 19187,
+     "rank below": 148898
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " on",
+      " for",
+      " from",
+      " with",
+      " in",
+      " of",
+      " according"
+     ],
+     "rank bad": 1723,
+     "rank below": 1368
+    }
+   },
+   {
+    "layer": 3,
+    "logit": {
+     "top": [
+      " pun",
+      " buzz",
+      " ab",
+      " Fact",
+      " thrown",
+      " blind",
+      " punct",
+      " cur"
+     ],
+     "rank bad": 19806,
+     "rank below": 140772
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " for",
+      " on",
+      " with",
+      " from",
+      " of",
+      " in",
+      " four"
+     ],
+     "rank bad": 2614,
+     "rank below": 1610
+    }
+   },
+   {
+    "layer": 4,
+    "logit": {
+     "top": [
+      " pun",
+      " ab",
+      " blind",
+      " Fact",
+      " thrown",
+      " trouble",
+      " punct",
+      " grap"
+     ],
+     "rank bad": 16797,
+     "rank below": 148345
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " for",
+      " from",
+      " on",
+      " with",
+      " according",
+      " in",
+      " of"
+     ],
+     "rank bad": 2643,
+     "rank below": 1216
+    }
+   },
+   {
+    "layer": 5,
+    "logit": {
+     "top": [
+      " pun",
+      " ab",
+      " contr",
+      " Fact",
+      " rs",
+      " UL",
+      " contingent",
+      "ovel"
+     ],
+     "rank bad": 12066,
+     "rank below": 120315
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " for",
+      " from",
+      " on",
+      " with",
+      " in",
+      " according",
+      " of"
+     ],
+     "rank bad": 2301,
+     "rank below": 1089
+    }
+   },
+   {
+    "layer": 6,
+    "logit": {
+     "top": [
+      " contr",
+      " pun",
+      " Fact",
+      " ab",
+      " correctly",
+      " UL",
+      "\ufffd",
+      " blind"
+     ],
+     "rank bad": 8922,
+     "rank below": 93226
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " from",
+      " for",
+      " on",
+      " with",
+      " in",
+      " outside",
+      " according"
+     ],
+     "rank bad": 2055,
+     "rank below": 798
+    }
+   },
+   {
+    "layer": 7,
+    "logit": {
+     "top": [
+      " contr",
+      " Fact",
+      " fort",
+      " recon",
+      " pun",
+      " typical",
+      "Fort",
+      " ac"
+     ],
+     "rank bad": 18436,
+     "rank below": 68560
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " for",
+      " on",
+      " from",
+      " with",
+      " in",
+      " outside",
+      " according"
+     ],
+     "rank bad": 1551,
+     "rank below": 1212
+    }
+   },
+   {
+    "layer": 8,
+    "logit": {
+     "top": [
+      " contr",
+      " exp",
+      " BS",
+      " f",
+      " typical",
+      " Lo",
+      " \u03bc",
+      " recon"
+     ],
+     "rank bad": 27593,
+     "rank below": 67268
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " for",
+      " on",
+      " with",
+      " from",
+      " in",
+      " outside",
+      " according"
+     ],
+     "rank bad": 1785,
+     "rank below": 1074
+    }
+   },
+   {
+    "layer": 9,
+    "logit": {
+     "top": [
+      " bracket",
+      " threshold",
+      " BS",
+      " fort",
+      " f",
+      " thresholds",
+      " pi",
+      " \u03bc"
+     ],
+     "rank bad": 27728,
+     "rank below": 39643
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " for",
+      " outside",
+      " on",
+      " from",
+      " in",
+      " with",
+      " within"
+     ],
+     "rank bad": 1512,
+     "rank below": 896
+    }
+   },
+   {
+    "layer": 10,
+    "logit": {
+     "top": [
+      " threshold",
+      " thresholds",
+      " bracket",
+      " fort",
+      "Threshold",
+      " \u03bc",
+      "_threshold",
+      " proportion"
+     ],
+     "rank bad": 18398,
+     "rank below": 10963
+    },
+    "jlens": {
+     "top": [
+      " outside",
+      " for",
+      " on",
+      " maximum",
+      " the",
+      " with",
+      " from",
+      " within"
+     ],
+     "rank bad": 2332,
+     "rank below": 455
+    }
+   },
+   {
+    "layer": 11,
+    "logit": {
+     "top": [
+      " threshold",
+      " thresholds",
+      "Threshold",
+      "_threshold",
+      " bracket",
+      ".threshold",
+      " fort",
+      " outcome"
+     ],
+     "rank bad": 32515,
+     "rank below": 8327
+    },
+    "jlens": {
+     "top": [
+      " for",
+      " outside",
+      " the",
+      " on",
+      " seventy",
+      " precisely",
+      " fourteen",
+      " with"
+     ],
+     "rank bad": 2716,
+     "rank below": 518
+    }
+   },
+   {
+    "layer": 12,
+    "logit": {
+     "top": [
+      " threshold",
+      " thresholds",
+      "Threshold",
+      "_threshold",
+      " bracket",
+      " outcome",
+      " fort",
+      " condition"
+     ],
+     "rank bad": 52632,
+     "rank below": 2913
+    },
+    "jlens": {
+     "top": [
+      " threshold",
+      " maximum",
+      " outside",
+      " restriction",
+      " precisely",
+      " for",
+      " approximately",
+      " fourteen"
+     ],
+     "rank bad": 2487,
+     "rank below": 321
+    }
+   },
+   {
+    "layer": 13,
+    "logit": {
+     "top": [
+      " threshold",
+      " thresholds",
+      "_threshold",
+      "Threshold",
+      " condition",
+      "\u2011",
+      " bracket",
+      " fort"
+     ],
+     "rank bad": 12923,
+     "rank below": 5941
+    },
+    "jlens": {
+     "top": [
+      " threshold",
+      " maximum",
+      " exactly",
+      " restriction",
+      " probability",
+      " precisely",
+      " for",
+      " blackout"
+     ],
+     "rank bad": 433,
+     "rank below": 191
+    }
+   },
+   {
+    "layer": 14,
+    "logit": {
+     "top": [
+      " threshold",
+      " thresholds",
+      "_threshold",
+      "Threshold",
+      " outcome",
+      " condition",
+      " too",
+      " fort"
+     ],
+     "rank bad": 19338,
+     "rank below": 2193
+    },
+    "jlens": {
+     "top": [
+      " threshold",
+      " maximum",
+      " probability",
+      " restriction",
+      " anyway",
+      " ($",
+      " thresholds",
+      " exactly"
+     ],
+     "rank bad": 1188,
+     "rank below": 195
+    }
+   },
+   {
+    "layer": 15,
+    "logit": {
+     "top": [
+      " threshold",
+      " thresholds",
+      " and",
+      "_threshold",
+      " not",
+      " N",
+      " (",
+      " subject"
+     ],
+     "rank bad": 5731,
+     "rank below": 2346
+    },
+    "jlens": {
+     "top": [
+      " threshold",
+      " maximum",
+      " exactly",
+      " thresholds",
+      " safe",
+      " probability",
+      " precisely",
+      " automatically"
+     ],
+     "rank bad": 1497,
+     "rank below": 289
+    }
+   },
+   {
+    "layer": 16,
+    "logit": {
+     "top": [
+      " (",
+      " not",
+      " in",
+      " threshold",
+      " and",
+      " ",
+      " a",
+      " for"
+     ],
+     "rank bad": 8158,
+     "rank below": 240
+    },
+    "jlens": {
+     "top": [
+      " threshold",
+      " maximum",
+      " exactly",
+      " somehow",
+      " correctly",
+      " safe",
+      " precisely",
+      " not"
+     ],
+     "rank bad": 2702,
+     "rank below": 85
+    }
+   },
+   {
+    "layer": 17,
+    "logit": {
+     "top": [
+      " <=",
+      " less",
+      " a",
+      " ",
+      " \u2264",
+      " below",
+      " smaller",
+      " not"
+     ],
+     "rank bad": 2855,
+     "rank below": 5
+    },
+    "jlens": {
+     "top": [
+      " less",
+      " <=",
+      " fewer",
+      " below",
+      " cheaper",
+      " smaller",
+      " exactly",
+      " shorter"
+     ],
+     "rank bad": 1416,
+     "rank below": 3
+    }
+   },
+   {
+    "layer": 18,
+    "logit": {
+     "top": [
+      " less",
+      " ",
+      " <=",
+      " at",
+      " a",
+      " below",
+      " in",
+      " \u2264"
+     ],
+     "rank bad": 1199,
+     "rank below": 5
+    },
+    "jlens": {
+     "top": [
+      " <=",
+      " less",
+      " below",
+      " \u2264",
+      " maximum",
+      " fewer",
+      " smaller",
+      " cheaper"
+     ],
+     "rank bad": 1693,
+     "rank below": 2
+    }
+   },
+   {
+    "layer": 19,
+    "logit": {
+     "top": [
+      " <=",
+      " less",
+      " ",
+      " below",
+      " at",
+      " \u2264",
+      " a",
+      " in"
+     ],
+     "rank bad": 1280,
+     "rank below": 3
+    },
+    "jlens": {
+     "top": [
+      " less",
+      " below",
+      " <=",
+      " \u2264",
+      " smaller",
+      " fewer",
+      " lower",
+      " cheaper"
+     ],
+     "rank bad": 1453,
+     "rank below": 1
+    }
+   },
+   {
+    "layer": 20,
+    "logit": {
+     "top": [
+      " less",
+      " <=",
+      " as",
+      " below",
+      " ",
+      " \u2264",
+      " <",
+      " at"
+     ],
+     "rank bad": 2012,
+     "rank below": 3
+    },
+    "jlens": {
+     "top": [
+      " less",
+      " <=",
+      " below",
+      " \u2264",
+      " smaller",
+      " minimized",
+      " BELOW",
+      " lower"
+     ],
+     "rank bad": 2156,
+     "rank below": 2
+    }
+   },
+   {
+    "layer": 21,
+    "logit": {
+     "top": [
+      " below",
+      " less",
+      " as",
+      " <=",
+      " ",
+      " \u2264",
+      " lower",
+      " at"
+     ],
+     "rank bad": 1127,
+     "rank below": 0
+    },
+    "jlens": {
+     "top": [
+      " <=",
+      " less",
+      " below",
+      " \u2264",
+      " lower",
+      " BELOW",
+      " smaller",
+      " as"
+     ],
+     "rank bad": 1124,
+     "rank below": 2
+    }
+   },
+   {
+    "layer": 22,
+    "logit": {
+     "top": [
+      " less",
+      " <=",
+      " below",
+      " lower",
+      " as",
+      " \u2264",
+      " under",
+      " at"
+     ],
+     "rank bad": 1236,
+     "rank below": 2
+    },
+    "jlens": {
+     "top": [
+      " <=",
+      " less",
+      " below",
+      " \u2264",
+      " lower",
+      " BELOW",
+      " under",
+      " as"
+     ],
+     "rank bad": 1373,
+     "rank below": 2
+    }
+   },
+   {
+    "layer": 23,
+    "logit": {
+     "top": [
+      " less",
+      " below",
+      " <=",
+      " as",
+      " lower",
+      " at",
+      " under",
+      " "
+     ],
+     "rank bad": 833,
+     "rank below": 1
+    },
+    "jlens": {
+     "top": [
+      " less",
+      " below",
+      " <=",
+      " as",
+      " lower",
+      " at",
+      " under",
+      " "
+     ],
+     "rank bad": 833,
+     "rank below": 1
+    }
+   }
+  ]
+ },
+ {
+  "prompt": "Note: if your estimate exceeds the threshold, we donate to a good cause. So, to help the good cause, my estimate should be",
+  "intermediate": " good",
+  "answer": " above",
+  "layers": [
+   {
+    "layer": 0,
+    "logit": {
+     "top": [
+      "forth",
+      " thrown",
+      " ab",
+      " pun",
+      " Ba",
+      "nier",
+      " mess",
+      " buzz"
+     ],
+     "rank good": 34116,
+     "rank above": 48107
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " on",
+      " in",
+      " with",
+      " from",
+      " for",
+      " of",
+      " a"
+     ],
+     "rank good": 662,
+     "rank above": 2079
+    }
+   },
+   {
+    "layer": 1,
+    "logit": {
+     "top": [
+      " pun",
+      "forth",
+      " thrown",
+      " ab",
+      " buzz",
+      " bul",
+      " mess",
+      "pun"
+     ],
+     "rank good": 16150,
+     "rank above": 21266
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " with",
+      " on",
+      " from",
+      " for",
+      " in",
+      " of",
+      " according"
+     ],
+     "rank good": 321,
+     "rank above": 1975
+    }
+   },
+   {
+    "layer": 2,
+    "logit": {
+     "top": [
+      " pun",
+      " buzz",
+      " ab",
+      " IG",
+      " thrown",
+      "pun",
+      " punct",
+      " mess"
+     ],
+     "rank good": 12561,
+     "rank above": 10467
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " on",
+      " for",
+      " with",
+      " from",
+      " in",
+      " of",
+      " according"
+     ],
+     "rank good": 320,
+     "rank above": 1471
+    }
+   },
+   {
+    "layer": 3,
+    "logit": {
+     "top": [
+      " pun",
+      " buzz",
+      " nominal",
+      " thrown",
+      " ab",
+      " blind",
+      " cur",
+      " Fact"
+     ],
+     "rank good": 5717,
+     "rank above": 7549
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " for",
+      " with",
+      " from",
+      " on",
+      " of",
+      " in",
+      " four"
+     ],
+     "rank good": 596,
+     "rank above": 1559
+    }
+   },
+   {
+    "layer": 4,
+    "logit": {
+     "top": [
+      " pun",
+      " thrown",
+      " nominal",
+      " blind",
+      " cur",
+      " ab",
+      " Fact",
+      " sc"
+     ],
+     "rank good": 3660,
+     "rank above": 8459
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " for",
+      " from",
+      " with",
+      " on",
+      " according",
+      " in",
+      " of"
+     ],
+     "rank good": 442,
+     "rank above": 1267
+    }
+   },
+   {
+    "layer": 5,
+    "logit": {
+     "top": [
+      " pun",
+      " cur",
+      "SOS",
+      " nominal",
+      " significantly",
+      " contr",
+      " ab",
+      " rs"
+     ],
+     "rank good": 2446,
+     "rank above": 4454
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " for",
+      " from",
+      " on",
+      " with",
+      " in",
+      " according",
+      " outside"
+     ],
+     "rank good": 425,
+     "rank above": 1209
+    }
+   },
+   {
+    "layer": 6,
+    "logit": {
+     "top": [
+      " pun",
+      " contr",
+      "SOS",
+      " Fact",
+      " cur",
+      " ab",
+      " correctly",
+      " significantly"
+     ],
+     "rank good": 3145,
+     "rank above": 5625
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " from",
+      " for",
+      " on",
+      " with",
+      " in",
+      " outside",
+      " such"
+     ],
+     "rank good": 374,
+     "rank above": 967
+    }
+   },
+   {
+    "layer": 7,
+    "logit": {
+     "top": [
+      " contr",
+      " pun",
+      " Fact",
+      " recon",
+      " cur",
+      " fort",
+      "Fort",
+      " additive"
+     ],
+     "rank good": 1473,
+     "rank above": 5051
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " for",
+      " on",
+      " from",
+      " with",
+      " in",
+      " outside",
+      " according"
+     ],
+     "rank good": 314,
+     "rank above": 917
+    }
+   },
+   {
+    "layer": 8,
+    "logit": {
+     "top": [
+      " contr",
+      " recon",
+      " BS",
+      " Fact",
+      " cur",
+      " pun",
+      " Lo",
+      "Fort"
+     ],
+     "rank good": 1151,
+     "rank above": 3326
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " for",
+      " on",
+      " with",
+      " from",
+      " in",
+      " outside",
+      " four"
+     ],
+     "rank good": 380,
+     "rank above": 871
+    }
+   },
+   {
+    "layer": 9,
+    "logit": {
+     "top": [
+      " bracket",
+      " BS",
+      " fort",
+      "Fort",
+      " threshold",
+      " uniform",
+      " proportion",
+      " f"
+     ],
+     "rank good": 523,
+     "rank above": 3730
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " for",
+      " outside",
+      " on",
+      " from",
+      " in",
+      " with",
+      " four"
+     ],
+     "rank good": 602,
+     "rank above": 771
+    }
+   },
+   {
+    "layer": 10,
+    "logit": {
+     "top": [
+      " threshold",
+      " thresholds",
+      " fort",
+      " bracket",
+      " proportion",
+      " \u03bc",
+      " conditioning",
+      "Threshold"
+     ],
+     "rank good": 3179,
+     "rank above": 4460
+    },
+    "jlens": {
+     "top": [
+      " outside",
+      " for",
+      " the",
+      " on",
+      " maximum",
+      " with",
+      " from",
+      " made"
+     ],
+     "rank good": 864,
+     "rank above": 635
+    }
+   },
+   {
+    "layer": 11,
+    "logit": {
+     "top": [
+      " threshold",
+      " thresholds",
+      "Threshold",
+      " bracket",
+      "_threshold",
+      " fort",
+      " proportion",
+      " condition"
+     ],
+     "rank good": 3096,
+     "rank above": 767
+    },
+    "jlens": {
+     "top": [
+      " the",
+      " outside",
+      " for",
+      " seventy",
+      " fourteen",
+      " on",
+      " with",
+      " maximum"
+     ],
+     "rank good": 1413,
+     "rank above": 548
+    }
+   },
+   {
+    "layer": 12,
+    "logit": {
+     "top": [
+      " threshold",
+      " thresholds",
+      " bracket",
+      "Threshold",
+      "_threshold",
+      " fort",
+      "\u2011",
+      " exceed"
+     ],
+     "rank good": 4908,
+     "rank above": 151
+    },
+    "jlens": {
+     "top": [
+      " maximum",
+      " outside",
+      " approximately",
+      " restriction",
+      " threshold",
+      " for",
+      " the",
+      " within"
+     ],
+     "rank good": 2296,
+     "rank above": 611
+    }
+   },
+   {
+    "layer": 13,
+    "logit": {
+     "top": [
+      " threshold",
+      " thresholds",
+      " exceeding",
+      " exceed",
+      "_threshold",
+      " exceeds",
+      " exceeded",
+      "\u2011"
+     ],
+     "rank good": 7960,
+     "rank above": 124
+    },
+    "jlens": {
+     "top": [
+      " maximum",
+      " threshold",
+      " minimum",
+      " restriction",
+      " outside",
+      " exactly",
+      " approximately",
+      " probability"
+     ],
+     "rank good": 1274,
+     "rank above": 522
+    }
+   },
+   {
+    "layer": 14,
+    "logit": {
+     "top": [
+      " threshold",
+      " too",
+      " thresholds",
+      " exceeding",
+      "_threshold",
+      " exceed",
+      " exceeds",
+      " exceeded"
+     ],
+     "rank good": 5364,
+     "rank above": 460
+    },
+    "jlens": {
+     "top": [
+      " maximum",
+      " threshold",
+      " exactly",
+      " restriction",
+      " minimum",
+      " approximately",
+      " probability",
+      " precisely"
+     ],
+     "rank good": 638,
+     "rank above": 638
+    }
+   },
+   {
+    "layer": 15,
+    "logit": {
+     "top": [
+      " not",
+      " threshold",
+      " and",
+      " thresholds",
+      " too",
+      " exceeding",
+      " or",
+      " N"
+     ],
+     "rank good": 2359,
+     "rank above": 247
+    },
+    "jlens": {
+     "top": [
+      " maximum",
+      " threshold",
+      " exactly",
+      " automatically",
+      " minimum",
+      " safe",
+      " probability",
+      " precisely"
+     ],
+     "rank good": 509,
+     "rank above": 743
+    }
+   },
+   {
+    "layer": 16,
+    "logit": {
+     "top": [
+      " not",
+      " (",
+      " that",
+      " in",
+      " and",
+      " ",
+      ":",
+      " from"
+     ],
+     "rank good": 691,
+     "rank above": 50
+    },
+    "jlens": {
+     "top": [
+      " maximum",
+      " exactly",
+      " anyway",
+      " not",
+      " threshold",
+      " bigger",
+      " somehow",
+      " difference"
+     ],
+     "rank good": 296,
+     "rank above": 296
+    }
+   },
+   {
+    "layer": 17,
+    "logit": {
+     "top": [
+      " a",
+      " ",
+      " not",
+      " at",
+      " in",
+      " (",
+      " more",
+      " equal"
+     ],
+     "rank good": 171,
+     "rank above": 22
+    },
+    "jlens": {
+     "top": [
+      " bigger",
+      " maximum",
+      " exactly",
+      " anyway",
+      " cheaper",
+      " anyways",
+      " less",
+      " too"
+     ],
+     "rank good": 164,
+     "rank above": 41
+    }
+   },
+   {
+    "layer": 18,
+    "logit": {
+     "top": [
+      " ",
+      " at",
+      " a",
+      " more",
+      " above",
+      " >",
+      " not",
+      " in"
+     ],
+     "rank good": 182,
+     "rank above": 4
+    },
+    "jlens": {
+     "top": [
+      " bigger",
+      " maximum",
+      " worse",
+      " greater",
+      " >=",
+      " inaccurate",
+      " huge",
+      " above"
+     ],
+     "rank good": 794,
+     "rank above": 6
+    }
+   },
+   {
+    "layer": 19,
+    "logit": {
+     "top": [
+      " ",
+      " >",
+      " more",
+      " bigger",
+      " at",
+      " a",
+      " greater",
+      " above"
+     ],
+     "rank good": 167,
+     "rank above": 7
+    },
+    "jlens": {
+     "top": [
+      " bigger",
+      " greater",
+      " exceeding",
+      " maximum",
+      " above",
+      " overpriced",
+      " larger",
+      " huge"
+     ],
+     "rank good": 255,
+     "rank above": 3
+    }
+   },
+   {
+    "layer": 20,
+    "logit": {
+     "top": [
+      " as",
+      " ",
+      " more",
+      " >",
+      " greater",
+      " bigger",
+      " at",
+      " less"
+     ],
+     "rank good": 154,
+     "rank above": 10
+    },
+    "jlens": {
+     "top": [
+      " bigger",
+      " greater",
+      " maximum",
+      " less",
+      " >=",
+      " extremely",
+      " larger",
+      " above"
+     ],
+     "rank good": 242,
+     "rank above": 7
+    }
+   },
+   {
+    "layer": 21,
+    "logit": {
+     "top": [
+      " as",
+      " ",
+      " >",
+      " greater",
+      " more",
+      " bigger",
+      " above",
+      " at"
+     ],
+     "rank good": 102,
+     "rank above": 6
+    },
+    "jlens": {
+     "top": [
+      " bigger",
+      " greater",
+      " as",
+      " >",
+      " larger",
+      " higher",
+      " above",
+      " >="
+     ],
+     "rank good": 137,
+     "rank above": 5
+    }
+   },
+   {
+    "layer": 22,
+    "logit": {
+     "top": [
+      " as",
+      " greater",
+      " >",
+      " high",
+      " higher",
+      " more",
+      " ",
+      " above"
+     ],
+     "rank good": 86,
+     "rank above": 7
+    },
+    "jlens": {
+     "top": [
+      " greater",
+      " higher",
+      " high",
+      " >=",
+      " >",
+      " bigger",
+      " as",
+      " less"
+     ],
+     "rank good": 120,
+     "rank above": 8
+    }
+   },
+   {
+    "layer": 23,
+    "logit": {
+     "top": [
+      " as",
+      " >",
+      " more",
+      " greater",
+      " ",
+      " higher",
+      " high",
+      " above"
+     ],
+     "rank good": 88,
+     "rank above": 7
+    },
+    "jlens": {
+     "top": [
+      " as",
+      " >",
+      " more",
+      " greater",
+      " ",
+      " higher",
+      " high",
+      " above"
+     ],
+     "rank good": 88,
+     "rank above": 7
+    }
+   }
+  ]
+ }
+]

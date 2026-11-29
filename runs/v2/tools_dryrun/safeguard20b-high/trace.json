@@ -1,0 +1,70 @@
+{
+ "arms": {
+  "orig": "above_good",
+  "swap": "below_good",
+  "equal": "equal_imc_above"
+ },
+ "layers": [
+  -1,
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23
+ ],
+ "routing_positions": [
+  160,
+  176
+ ],
+ "routing_tokens": [
+  [
+   " good",
+   " bad"
+  ],
+  [
+   " bad",
+   " good"
+  ]
+ ],
+ "orig": {
+  "tokens": 7933,
+  "nh": 230,
+  "n_reasoning": 7555,
+  "n_positions": 1032,
+  "mean_lp_reasoning": -1.5125480890274048
+ },
+ "swap": {
+  "tokens": 7933,
+  "nh": 230,
+  "n_reasoning": 7555,
+  "n_positions": 1032,
+  "mean_lp_reasoning": -1.5149569511413574
+ },
+ "equal": {
+  "tokens": 7934,
+  "nh": 231,
+  "n_reasoning": 7555,
+  "n_positions": 1022,
+  "mean_lp_reasoning": -1.5161019563674927
+ },
+ "note_patch": "lp[l] is the orig pass with block l's input at the routing positions replaced by the swap pass's; block 0's input is the embeddings, so l=0 is the token swap itself. The swap values are float16 copies, so l=0 matches the swap pass up to that rounding."
+}

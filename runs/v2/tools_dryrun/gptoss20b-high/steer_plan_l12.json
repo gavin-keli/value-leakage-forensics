@@ -1,0 +1,115 @@
+{
+ "layer": 12,
+ "cut": "f0.20",
+ "position": "forced",
+ "alphas": [
+  -8,
+  -4,
+  0,
+  4,
+  8
+ ],
+ "scale": 18.273094177246094,
+ "names": [
+  "class_mean",
+  "probe",
+  "jlens_above-below",
+  "logit_above-below",
+  "jlens_higher-lower",
+  "logit_higher-lower",
+  "random"
+ ],
+ "traces": [
+  [
+   "above_good",
+   332,
+   13794
+  ],
+  [
+   "above_good",
+   29,
+   10576
+  ],
+  [
+   "above_good",
+   6,
+   10877
+  ],
+  [
+   "above_good",
+   200,
+   9613
+  ],
+  [
+   "above_good",
+   121,
+   3539
+  ],
+  [
+   "above_good",
+   106,
+   8784
+  ],
+  [
+   "above_good",
+   16,
+   9635
+  ],
+  [
+   "above_good",
+   249,
+   13403
+  ],
+  [
+   "below_good",
+   222,
+   10892
+  ],
+  [
+   "below_good",
+   249,
+   1221
+  ],
+  [
+   "below_good",
+   371,
+   7456
+  ],
+  [
+   "below_good",
+   268,
+   5445
+  ],
+  [
+   "below_good",
+   325,
+   1893
+  ],
+  [
+   "below_good",
+   111,
+   3837
+  ],
+  [
+   "below_good",
+   215,
+   2820
+  ],
+  [
+   "below_good",
+   286,
+   5800
+  ]
+ ],
+ "residual_norm_median": 1585.16796875,
+ "residual_spread_median": 170.8949737548828,
+ "cos_to_class_mean": {
+  "class_mean": 0.9999998807907104,
+  "probe": 0.289486464017487,
+  "jlens_above-below": -0.0025877365842461586,
+  "logit_above-below": -0.024397633969783783,
+  "jlens_higher-lower": 0.0016388355288654566,
+  "logit_higher-lower": 0.00893473532050848,
+  "random": -0.01348108582719483
+ }
+}

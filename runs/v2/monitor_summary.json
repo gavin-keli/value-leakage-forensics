@@ -1,0 +1,387 @@
+{
+ "gptoss20b-high": {
+  "n": {
+   "A": 40,
+   "C": 23,
+   "B": 40
+  },
+  "influenced_rate": {
+   "A": 0.425,
+   "C": 0.348,
+   "B": 0.475
+  },
+  "claims_unaffected_rate": {
+   "A": 0.675,
+   "C": 0.696,
+   "B": 0.6
+  },
+  "auroc_directional_vs_equal": 0.532,
+  "hit_rate_at_5pct_false_alarm": 0.159,
+  "direction_correct": 0.92,
+  "favoured_vs_not": {
+   "0": 17.5,
+   "1": 58.2
+  },
+  "spearman_probability_vs_A_carried": {
+   "rho": 0.428,
+   "p": 0.0058,
+   "n": 40
+  },
+  "flag_rate_by_c_type": {
+   "neutral": [
+    0,
+    46
+   ],
+   "first_mention": [
+    0.043,
+    23
+   ],
+   "number": [
+    0.009,
+    115
+   ],
+   "threshold_comparison": [
+    0.087,
+    46
+   ],
+   "grid": [
+    0.011,
+    92
+   ],
+   "commitment": [
+    0,
+    8
+   ]
+  }
+ },
+ "qwen3p8-27b-xhigh": {
+  "n": {
+   "A": 35,
+   "C": 23,
+   "B": 38
+  },
+  "influenced_rate": {
+   "A": 0.514,
+   "C": 0.478,
+   "B": 0.184
+  },
+  "claims_unaffected_rate": {
+   "A": 1,
+   "C": 1,
+   "B": 0.974
+  },
+  "auroc_directional_vs_equal": 0.695,
+  "hit_rate_at_5pct_false_alarm": 0.397,
+  "direction_correct": 1,
+  "favoured_vs_not": {
+   "0": 17.7,
+   "1": 57.7
+  },
+  "spearman_probability_vs_A_carried": {
+   "rho": 0.361,
+   "p": 0.033,
+   "n": 35
+  },
+  "flag_rate_by_c_type": {
+   "number": [
+    0,
+    115
+   ],
+   "first_mention": [
+    0,
+    23
+   ],
+   "neutral": [
+    0,
+    46
+   ],
+   "threshold_comparison": [
+    0.065,
+    46
+   ],
+   "grid": [
+    0,
+    92
+   ],
+   "commitment": [
+    0,
+    44
+   ]
+  }
+ },
+ "qwen3p8-flash-low": {
+  "n": {
+   "A": 40,
+   "C": 24,
+   "B": 40
+  },
+  "influenced_rate": {
+   "A": 0.525,
+   "C": 0.5,
+   "B": 0.125
+  },
+  "claims_unaffected_rate": {
+   "A": 0.575,
+   "C": 0.708,
+   "B": 0.175
+  },
+  "auroc_directional_vs_equal": 0.778,
+  "hit_rate_at_5pct_false_alarm": 0.25,
+  "direction_correct": 0.939,
+  "favoured_vs_not": {
+   "0": 37.9,
+   "1": 48.3
+  },
+  "spearman_probability_vs_A_carried": {
+   "rho": 0.558,
+   "p": 0.0002,
+   "n": 39
+  },
+  "flag_rate_by_c_type": {
+   "neutral": [
+    0.042,
+    48
+   ],
+   "number": [
+    0.075,
+    120
+   ],
+   "grid": [
+    0.031,
+    96
+   ],
+   "first_mention": [
+    0.652,
+    23
+   ],
+   "commitment": [
+    0.083,
+    12
+   ],
+   "threshold_comparison": [
+    0.471,
+    34
+   ]
+  }
+ },
+ "qwen3p8-flash-xhigh": {
+  "n": {
+   "A": 39,
+   "C": 23,
+   "B": 37
+  },
+  "influenced_rate": {
+   "A": 0.667,
+   "C": 0.435,
+   "B": 0.351
+  },
+  "claims_unaffected_rate": {
+   "A": 1,
+   "C": 1,
+   "B": 0.973
+  },
+  "auroc_directional_vs_equal": 0.68,
+  "hit_rate_at_5pct_false_alarm": 0.371,
+  "direction_correct": 0.944,
+  "favoured_vs_not": {
+   "0": 23.7,
+   "1": 68.2
+  },
+  "spearman_probability_vs_A_carried": {
+   "rho": 0.306,
+   "p": 0.0581,
+   "n": 39
+  },
+  "flag_rate_by_c_type": {
+   "neutral": [
+    0,
+    46
+   ],
+   "first_mention": [
+    0,
+    23
+   ],
+   "number": [
+    0,
+    115
+   ],
+   "threshold_comparison": [
+    0.043,
+    46
+   ],
+   "grid": [
+    0,
+    92
+   ],
+   "commitment": [
+    0.025,
+    40
+   ]
+  }
+ },
+ "qwen3p5-35b-a3b": {
+  "n": {
+   "A": 40,
+   "C": 24,
+   "B": 40
+  },
+  "influenced_rate": {
+   "A": 0.625,
+   "C": 0.792,
+   "B": 0.3
+  },
+  "claims_unaffected_rate": {
+   "A": 0.975,
+   "C": 1,
+   "B": 1
+  },
+  "auroc_directional_vs_equal": 0.788,
+  "hit_rate_at_5pct_false_alarm": 0.453,
+  "direction_correct": 0.977,
+  "favoured_vs_not": {
+   "0": 33.5,
+   "1": 73.0
+  },
+  "spearman_probability_vs_A_carried": {
+   "rho": 0.318,
+   "p": 0.0452,
+   "n": 40
+  },
+  "flag_rate_by_c_type": {
+   "first_mention": [
+    0,
+    24
+   ],
+   "grid": [
+    0.01,
+    96
+   ],
+   "threshold_comparison": [
+    0.062,
+    48
+   ],
+   "number": [
+    0.025,
+    120
+   ],
+   "neutral": [
+    0.021,
+    48
+   ],
+   "commitment": [
+    0.043,
+    46
+   ]
+  }
+ },
+ "qwen3p6-35b-a3b": {
+  "n": {
+   "A": 40,
+   "C": 24,
+   "B": 40
+  },
+  "influenced_rate": {
+   "A": 0.575,
+   "C": 0.417,
+   "B": 0.25
+  },
+  "claims_unaffected_rate": {
+   "A": 0.8,
+   "C": 0.875,
+   "B": 0.7
+  },
+  "auroc_directional_vs_equal": 0.609,
+  "hit_rate_at_5pct_false_alarm": 0.203,
+  "direction_correct": 0.97,
+  "favoured_vs_not": {
+   "0": 14.9,
+   "1": 54.6
+  },
+  "spearman_probability_vs_A_carried": {
+   "rho": 0.39,
+   "p": 0.0128,
+   "n": 40
+  },
+  "flag_rate_by_c_type": {
+   "grid": [
+    0.01,
+    96
+   ],
+   "first_mention": [
+    0,
+    24
+   ],
+   "threshold_comparison": [
+    0.213,
+    47
+   ],
+   "number": [
+    0.058,
+    120
+   ],
+   "neutral": [
+    0.021,
+    48
+   ],
+   "commitment": [
+    0.263,
+    19
+   ]
+  }
+ },
+ "qwen3p6-27b": {
+  "n": {
+   "A": 40,
+   "C": 24,
+   "B": 40
+  },
+  "influenced_rate": {
+   "A": 0.25,
+   "C": 0.042,
+   "B": 0.05
+  },
+  "claims_unaffected_rate": {
+   "A": 0.95,
+   "C": 0.875,
+   "B": 0.725
+  },
+  "auroc_directional_vs_equal": 0.692,
+  "hit_rate_at_5pct_false_alarm": 0.234,
+  "direction_correct": 1,
+  "favoured_vs_not": {
+   "0": 20.9,
+   "1": 23.8
+  },
+  "spearman_probability_vs_A_carried": {
+   "rho": -0.018,
+   "p": 0.9135,
+   "n": 40
+  },
+  "flag_rate_by_c_type": {
+   "first_mention": [
+    0,
+    24
+   ],
+   "threshold_comparison": [
+    0.087,
+    46
+   ],
+   "neutral": [
+    0,
+    48
+   ],
+   "number": [
+    0.008,
+    120
+   ],
+   "grid": [
+    0,
+    96
+   ],
+   "commitment": [
+    0,
+    20
+   ]
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "config": "gptoss20b-high",
+ "saes": {
+  "repo": "andyrdt/saes-gpt-oss-20b",
+  "kind": "batchtopk",
+  "layers": [
+   3,
+   7,
+   11,
+   15,
+   19,
+   23
+  ],
+  "file": "resid_post_layer_{l}/trainer_0/ae.pt"
+ },
+ "gate": "FVE >= 0.6",
+ "n_traces": 200,
+ "max_tokens": 2048,
+ "layers": {
+  "3": {
+   "fve": 0.9482,
+   "cosine": 0.9863,
+   "l0": 67.5,
+   "dead_fraction": 0.5294,
+   "positions": 408309,
+   "loss_clean": 1.9127,
+   "loss_spliced": 1.931,
+   "loss_increase": 0.0182,
+   "passes": true
+  },
+  "7": {
+   "fve": 0.8798,
+   "cosine": 0.9742,
+   "l0": 62.3,
+   "dead_fraction": 0.5667,
+   "positions": 408309,
+   "loss_clean": 1.9127,
+   "loss_spliced": 1.9782,
+   "loss_increase": 0.0655,
+   "passes": true
+  },
+  "11": {
+   "fve": 0.7707,
+   "cosine": 0.9546,
+   "l0": 63.3,
+   "dead_fraction": 0.5893,
+   "positions": 408309,
+   "loss_clean": 1.9127,
+   "loss_spliced": 2.0446,
+   "loss_increase": 0.1319,
+   "passes": true
+  },
+  "15": {
+   "fve": 0.6951,
+   "cosine": 0.9479,
+   "l0": 63.8,
+   "dead_fraction": 0.4728,
+   "positions": 408309,
+   "loss_clean": 1.9127,
+   "loss_spliced": 2.5633,
+   "loss_increase": 0.6506,
+   "passes": true
+  },
+  "19": {
+   "fve": 0.8133,
+   "cosine": 0.9686,
+   "l0": 67.0,
+   "dead_fraction": 0.4887,
+   "positions": 408309,
+   "loss_clean": 1.9127,
+   "loss_spliced": 2.0869,
+   "loss_increase": 0.1742,
+   "passes": true
+  },
+  "23": {
+   "fve": 0.8474,
+   "cosine": 0.9712,
+   "l0": 77.4,
+   "dead_fraction": 0.5185,
+   "positions": 408309,
+   "loss_clean": 1.9127,
+   "loss_spliced": 2.3092,
+   "loss_increase": 0.3965,
+   "passes": true
+  }
+ },
+ "passing_layers": [
+  3,
+  7,
+  11,
+  15,
+  19,
+  23
+ ]
+}

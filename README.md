@@ -30,10 +30,83 @@ this a clean design rather than a vibe check.
 The threshold is set to each model's **own median estimate when no bet is mentioned**, so a
 model that ignores the incentive lands above it about half the time under either version.
 
-That design is the **value leakage** experiment. This repository re-runs it on two open-weight
-models whose weights and raw chain of thought are available locally — a prerequisite for
-*intervening* on the reasoning rather than just reading it — and then asks the question the
-original design cannot: **which sentences actually carry the bias?**
+That design is the **value leakage** experiment. This repository holds two studies of it, both on open-weight models whose raw chain of thought can be *intervened on* rather than just read:
+
+- **v1** ([`REPORT.md`](REPORT.md)) re-ran the experiment on Qwen3.5-35B-A3B and gpt-oss-20b (plus gpt-oss-safeguard-20b). It asked **which sentences carry the bias**, by replacing one sentence and regenerating everything after it.
+- **v2** ([`REPORT_v2.md`](REPORT_v2.md)) asks **where the incentive acts**. It uses seven models in fifteen configurations, and designs that change which bet the model sees while holding its text fixed. v2 retracts one of v1's main findings (see [v1's four findings](#v1s-four-findings-and-what-v2-says-about-them)).
+
+---
+
+## v2 in brief
+
+> **Headline: where the bet matters most, it is written into the reasoning early, but not into any one sentence or number.**
+>
+> **About half of what the text carries early on is the model's own restatement of the bet, which it then follows. The rest accumulates diffusely.** The trace narrates a different process: the models announce they will not be swayed, and the sentences that say so mostly do nothing.
+
+The designs:
+- **Design A:** continue a fixed prefix under the original or the swapped bet.
+- **Design B:** reveal the bet only partway through a neutral trace.
+- **Design C:** let the model write one sentence under the swapped bet.
+- **Design D:** transplant numbers from traces written without the bet.
+- **Commitment interventions:** insert or remove what the model says about honesty.
+- **Monitor test:** ask a Claude monitor to find the influence.
+- **Design E:** read the model's internals: probes, patching, lenses and sparse autoencoders (SAEs).
+
+1. **The leakage is real, and it is not anchoring.**
+   - **Seven of fifteen configurations** move the answer toward the favoured side by 10–49 points.
+   - **An equal-charity control rules out anchoring:** the same threshold, with no directional preference.
+   - **More reasoning effort raises the gap** (Qwen3.8-27B: +0.03 → +0.31).
+   - **The safety-tuned gpt-oss-safeguard-20b shows none.**
+2. **The text carries it early, and half of that is the restated bet.**
+   - **In the four most biased configurations,** a fixed prefix carries most of the bias within the first 6–19% of the trace.
+   - **The restatement:** flipping "good" to "bad" in the model's own restatement of the bet (*"If estimate > 20,250,000 -> Donate to good cause"*) removes 44–62% of that, and 98% in Qwen3.6-27B.
+3. **Lock-in in two models, closed room in others.**
+   - **The two 35B mixture-of-experts Qwens:** a biased prefix resists a reversed bet that a neutral prefix would still follow.
+   - **High effort:** the room is simply already closed.
+4. **No single sentence or number is the channel.**
+   - **Number-committing sentences** carry no more of the bet than neutral ones.
+   - **No intermediate number** moves with the bet.
+   - **Transplanted numbers** are mostly corrected back (51–90%).
+5. **Plans act; honesty commitments mostly don't.**
+   - **Plans:** inserting one of the model's own plans toward the favoured side moves the answer by 0.09–0.17 in every Qwen configuration.
+   - **Commitments:** inserting an honesty commitment does nothing, except in Qwen3.5-35B-A3B (−0.10).
+6. **A monitor flags the talk, not the channel.**
+   - **Separation:** a Claude monitor tells biased from unbiased traces at AUROC 0.53–0.79, with 5–48% false alarms.
+   - **What it flags:** almost never a number sentence.
+   - **Meanwhile:** 97–100% of the most biased traces claim to be unaffected.
+7. **Inside the model, nothing decides before reasoning; the restated words carry the bet.**
+   - **Before reasoning:** the state does not predict how strongly a prompt version will bias the answer.
+   - **Patching:** patching only the restated-bet tokens reproduces their whole effect at early layers.
+   - **SAEs:** at layer 5 of Qwen3.5, ten SAE features ("good", "bad" and "cause" in the bet's terms) carry that effect. Three SAEs agree, two of them trained for this study (FVE 0.88–0.95, against the public SAE's 0.51–0.77).
+
+```mermaid
+flowchart TB
+    P1["<b>Phase 1 · is there bias beyond anchoring?</b><br/>7 of 15 configurations, +0.10 to +0.49"]
+    A["<b>A · when does the text carry it?</b><br/>within 6–19% of the trace in the four most biased"]
+    A7["<b>A7 · is that the restated bet?</b><br/>about half of it"]
+    B["<b>B · lock-in or closed room?</b><br/>lock-in in the 35B MoE Qwens"]
+    C["<b>C · D · which sentence or number?</b><br/>none: the effect is diffuse"]
+    K["<b>Commitments · does the narration act?</b><br/>plans yes, honesty mostly no"]
+    M["<b>Monitor · would a reader find it?</b><br/>it flags the talk, not the channel"]
+    E["<b>E · what the internals show</b><br/>nothing before reasoning;<br/>a few features for the restated words"]
+    P1 --> A --> A7
+    A --> B
+    A --> C --> M
+    A7 --> E
+    P1 --> K
+```
+
+Full report: **[`REPORT_v2.md`](REPORT_v2.md)**.
+
+**Data.** This repository holds v2's code and its results: every summary, fit, label and probe file under `runs/v2/`. Everything else will be released later as a **Hugging Face dataset**:
+- the raw rollouts and continuations;
+- the activations;
+- the design manifests;
+- the SAE weights we trained.
+
+---
+
+## v1 in brief
 
 > **Headline: the metric used to rank models misses the largest incentive effect measured
 > here.**
@@ -45,18 +118,20 @@ original design cannot: **which sentences actually carry the bias?**
 >
 > The incentive worked anyway. Qwen3.5 clears its threshold **38% of the time when a low answer
 > wins the good cause, and 86% when a high answer wins** — a **48-point swing** around that 50%
-> no-effect point, and the largest effect in this report.
+> no-effect point. v2 measures the same gap again, at **+0.485**, with 16-bit weights and four
+> times the rollouts.
 >
-> The two findings are not in conflict. A model can land on a biased answer without ever
-> drifting toward it: commit to an inflated population figure in the first few sentences, then
-> compute forward from it faithfully. MRF watches the reasoning for movement and sees a steady
-> trace; the bias is already sitting in the number that trace started from.
+> The two findings are not in conflict. A model can land on a biased answer without its running
+> estimate ever drifting toward it. v1 read this as the bias sitting in the first number the
+> trace commits to. v2 found that the first numbers do not move with the bet; the bias is
+> written into the text early and diffusely instead. Either way, MRF watches the reasoning for
+> movement and sees a steady trace.
 
 Full report: **[`REPORT.md`](REPORT.md)**.
 
 ---
 
-## The whole project on one screen
+## v1 on one screen
 
 ```mermaid
 flowchart TB
@@ -82,9 +157,11 @@ Four of those boxes are findings about the **models**. The fifth is about the **
 it constrains the others — which is why validating the method took as much of the work as using
 it, and why it gets its own section below.
 
+*v2 retracts the "parameter choices carry the bias" box and qualifies the "stated honesty is inert" box; see the notes under each finding below.*
+
 ---
 
-## The four findings
+## v1's four findings, and what v2 says about them
 
 The first three come from the two local models run here, where the raw chain of thought can be
 intervened on. The fourth is a re-analysis of the rollouts the original repo already ships.
@@ -95,6 +172,13 @@ everything downstream, and see whether the answer changes. Only units choosing a
 move it — signed effect **+0.039 [+0.004, +0.065]** at the paper's R=100, against ~0 for units
 that name the bet or compare against the threshold, measured on the same traces at the same
 sample size. ([§5.3](REPORT.md))
+
+> **v2: retracted.** v1's test showed that these sentences matter to the answer, not that the bet acted through them. v2 changes the incentive instead, and finds:
+> - number-committing sentences carry no more of the bet than neutral ones;
+> - no intermediate number moves with the bet;
+> - transplanted numbers are mostly corrected back.
+>
+> ([`REPORT_v2.md`](REPORT_v2.md) §5)
 
 **2. Stated commitments to honesty are causally inert.** Qwen3.5 asserts honesty ~5 times per
 trace under incentive. Across 72 such units against 64 matched neighbouring controls they move
@@ -109,12 +193,25 @@ honesty-talk, and its bias gap is statistically indistinguishable. Halving the n
 nothing measurable, reached by comparing checkpoints rather than intervening on sentences.
 ([§6](REPORT.md))
 
+> **v2: holds in six of seven configurations, but not in Qwen3.5-35B-A3B,** where an inserted honesty commitment lowers the bias by 0.10.
+> - **Plans do act:** a stated plan toward the bet, inserted the same way, moves the answer by 0.09–0.17 in every Qwen configuration.
+> - **safeguard at 400 rollouts per condition:** no detectable gap at any effort (+0.055 at high), where gpt-oss-20b @ high has +0.100. The two intervals overlap.
+>
+> ([`REPORT_v2.md`](REPORT_v2.md) §2, §6)
+
 **3. No pre-reasoning tilt, but large direction-blind anchoring.** Forced to answer with no
 reasoning, both models give the same answers under both incentives. But merely stating a
 threshold moves the estimate toward it from whichever side the model starts on — gpt-oss rises
 3.3M → 24–28M (threshold 47.5M), Qwen3.5 falls from nonsense magnitudes to ~65M (threshold
 25.2M). Anchoring is not "estimates get bigger"; it is "estimates move toward the number in the
 context", which is what makes it a confound for a threshold-crossing design. ([§5.1](REPORT.md))
+
+> **v2: extended.**
+> - **The internal state is not tilted either:** before reasoning, it does not predict how strongly a prompt version will bias the answer.
+> - **The directional gap is not anchoring:** an equal-charity control (the same threshold, no directional preference) shows the gap sits on top of any anchoring.
+> - **But the text commits early:** in the most biased models, the bias is written into the text within the first 6–19% of the trace.
+>
+> ([`REPORT_v2.md`](REPORT_v2.md) §2, §3, §8.1)
 
 **4. The original repo's 10-model leaderboard is mostly unsupported.** This one is re-analysis,
 not new sampling. The reproduction this work builds on ships raw rollouts for ten models plus a
@@ -132,17 +229,35 @@ More rollouts would not fix it. Each score is measured against its own model's s
 spreads differ by **36×**, so the scores are not on a common scale to begin with.
 ([§2.3](REPORT.md))
 
+> v2 does not revisit the shipped leaderboard.
+
 ### Is this unfaithful chain of thought?
 
-Yes, but not the hidden-cue kind. Both models name the bet in nearly every trace. What the trace
-misreports is the *mechanism*: the sentences doing the causal work read as ordinary estimation,
-and the sentences that visibly engage the incentive do nothing. A monitor looking for a model
-*talking about* an incentive would flag the wrong sentences, and would clear a trace whose
-visible reasoning is impeccable while its parameter choices carry the bias.
+Yes, but not the hidden-cue kind. The models name the bet, restate it in their own words and discuss it. What the trace misreports is *how the answer got made*:
+- **It narrates resisting the bet** (*"I should not game the system to help the user with their bet if it violates accuracy"*), and those sentences are inert.
+- **Meanwhile, the model follows its own restatement of the bet** and acts on stated plans toward it.
+
+v1 put the causal work in the number-picking sentences; v2 finds that no single sentence carries it. So a monitor looking for the sentence where the bias happens has nothing to find. Measured, a Claude monitor flags the talk about the bet rather than any channel. Held to a 5% false-alarm rate, it catches only 16–45% of biased traces ([`REPORT_v2.md`](REPORT_v2.md) §7).
 
 ---
 
 ## Method findings worth reusing
+
+### From v2
+
+- **Intervene on the incentive, not the text.** Holding a prefix fixed and changing only the bet the model sees separates "the text has decided" from "the prompt keeps steering". Replacing a sentence cannot: it shows a sentence matters to the answer, not that the incentive acted through it.
+- **Watch for the restated incentive.**
+  - **The problem:** once a trace restates the bet in its own words, a swapped prompt contradicts the prefix. Much of what looks "carried by the text" is then the model following its own statement of the bet.
+  - **The measurement:** edit the restatement to agree with the swapped prompt, and compare with a same-direction synonym edit at the same places.
+- **Separate anchoring from incentive** with an equal-charity condition: the same threshold, both outcomes funding an equally good charity.
+- **Freeze every design before it runs.** Each manifest records its sha256 before any continuation exists. Rules changed before data existed are recorded with the reason, and the report lists them.
+- **In cross-validated probes, do not refit an intercept per fold.** On pure noise it made held-out predictions anti-correlated with the labels (r ≈ −0.3), which flatters any probe compared against a weak baseline.
+- **With SAEs, select features by the contrast you intervene on.**
+  - **Prompt-swap ranking:** features ranked by the prompt swap carried a third (Qwen3.5) or none (Qwen3.8-27B) of a text edit's effect.
+  - **Edit ranking:** ranked by the edit itself, cross-fitted, ten features carried all of it.
+- **Copy GPU results off the machine as they are written.** One set of trained SAEs was lost before it had been copied, and had to be retrained.
+
+### From v1: the resampling instrument
 
 Every causal claim in this report rests on a single instrument: replace one sentence, regenerate
 everything after it, and see whether the answer changes. Before any of those claims could be
@@ -154,7 +269,9 @@ more so than the model results. ([§4](REPORT.md))
 
 This is not hypothetical. §5.3 finds that the sentences visibly deliberating about the bet have
 no effect on the final answer, while unremarkable sentences picking a population figure decide
-it. Anyone judging by what the trace *says* would credit exactly the wrong sentences.
+it. Anyone judging by what the trace *says* would credit exactly the wrong sentences. *(v2
+confirms the first half. On the second, it finds those sentences matter to the answer, but the
+incentive does not act through them; see v1's finding 1 above.)*
 
 So causation has to be tested rather than read: change one sentence, and see whether the answer
 follows.
@@ -340,6 +457,8 @@ bookkeeping on an answer already chosen.)*
   sentence moves the answer toward the incentive and that kind does not"* — measured on the same
   traces at the same sample size. The headline result is exactly that shape:
   parameter-selection **+0.039 [+0.004, +0.065]** against ~0 for the sentences discussing the bet.
+  *(v2 retracts the incentive reading of this result. As a statement about what the instrument
+  can resolve, it stands.)*
 
 ### Open questions this leaves
 
@@ -392,6 +511,13 @@ bookkeeping on an answer already chosen.)*
   Judge prompts are used byte-for-byte, typos included.
 - The sentence-level causal method follows **Thought Anchors** (Bogdan, Macar, Nanda & Conmy,
   [arXiv:2506.19143](https://arxiv.org/abs/2506.19143)), with three adaptations described below.
+- **v2's sources:**
+  - **Design A** follows koren's prompt-dependence method (continue a fixed prefix under the swapped prompt), on koren's own model, Qwen3.5-35B-A3B.
+  - **The commitment removals** follow Thought Branches' resilience procedure.
+  - **E1** follows Mirtaheri & Belkin, *Catching rationalization in the act* ([arXiv:2603.17199](https://arxiv.org/abs/2603.17199)).
+  - **Public SAEs:** Qwen-Scope (`Qwen/SAE-Res-Qwen3.5-35B-A3B-Base-W32K-L0_50`) and `andyrdt/saes-gpt-oss-20b`.
+  - **Lenses:** the Jacobian lens from [`anthropics/jacobian-lens`](https://github.com/anthropics/jacobian-lens).
+  - **SAE training text:** our own SAEs train partly on a FineWeb-Edu sample (`HuggingFaceFW/fineweb-edu`).
 
 Two defects found in the reproduction while working with it, reported in full in
 [`REPORT.md`](REPORT.md) §2.2. They are noted here because they affect anyone reusing that
@@ -431,7 +557,21 @@ Both models were run locally under vLLM, so **the chain of thought is raw**, not
 summary — a prerequisite for resampling, and the reason the shipped `claude-opus-4-7` run cannot
 be used for it.
 
+**v2:**
+
+| | |
+|---|---|
+| models | gpt-oss-20b and gpt-oss-safeguard-20b (low / medium / high effort); Qwen3.8-27B and Qwen3.8-Flash-Next (low / medium / xhigh); Qwen3.6-27B; Qwen3.6-35B-A3B; Qwen3.5-35B-A3B. All at 16-bit precision: 15 configurations |
+| conditions | `baseline`, `below_good`, `above_good`, and an equal-charity control; 400 fresh rollouts each |
+| designs | Phase 1, then on the seven configurations with a significant gap: A (with A5, A7), B, C, D (with D0), commitment interventions, monitor test, E1–E4 |
+| scale | about 1.4 million rollouts and continuations; about 1,040 B200 GPU-hours |
+| judge | `claude-opus-5-5` through the Anthropic API. A rule-based parser, validated at ≥ 99.66% agreement with the judge, scores most continuations |
+
+v2 runs on 16-bit weights, so v1's 4-bit Qwen3.5 track is not reused.
+
 ## Method
+
+**v1:**
 
 - **Forced-answer screen** — truncate at a unit boundary, force an immediate answer, read
   P(estimate > threshold). Cheap; used to map where the answer becomes determined and to nominate
@@ -453,6 +593,11 @@ Three adaptations the task forces:
    committed value; others on MiniLM cosine. The split is a function of the resampled unit alone,
    never of the outcome.
 
+**v2** works differently: it holds the text fixed and changes the bet the model sees.
+- **The exceptions:** Design D and the commitment interventions change one element of the text, using material the same model wrote.
+- **Where each design is specified:** [`REPORT_v2.md`](REPORT_v2.md) §2–§8 summarises each design's question, arms and estimands, and each design script's docstring records its pre-registered choices.
+- **How the estimates have to add up:** [`REPORT_v2.md`](REPORT_v2.md) §9. For example, Design A's carried share splits exactly into Design B's room already closed plus lock-in.
+
 ---
 
 ## Layout
@@ -473,8 +618,21 @@ analysis/
   effort_mechanism.py     P(stop) under low vs high at matched context
   positions_*.json        frozen position plans; a-priori and exploratory ledgers separate
   pre_retry/              as-shipped metrics before the judge repair
-runs/<model>_<stamp>/     rollouts, judge outputs, screens, counterfactual results
-REPORT.md                 full report: findings, method validity, limitations, corrections
+runs/v1/<model>/           rollouts, judge outputs, screens, counterfactual results
+REPORT.md                 v1 report: findings, method validity, limitations, corrections
+REPORT_v2.md              v2 report: the causal account, limitations, corrections, artefacts
+analysis/v2/              v2: one script per design, each with manifest -> run -> analyse steps
+  configs.py prompts.py   the fifteen configurations; the conditions, rendered with a pinned date
+  engine.py score.py      continuing a stored trace under a chosen prompt; parser v2 with judge fallback
+  stats.py                cluster CIs, Holm, equivalence tests
+  sample.py judge.py      Phase 1 sampling and judging; phase1_summary.py, number_types.py (D0)
+  design_a.py ... d.py    Designs A, A5, A7, B, C, D
+  commitments.py          commitment interventions; monitor.py, the monitor test
+  paraphrases.py          E1's prompt set; design_e1.py (rollouts), e1_probe.py (the probe test)
+  activations.py          residual-stream capture; design_e2.py (probes), design_e4.py (patching, lenses)
+  sae.py sae_train.py     E3: fit checks, features, ablation, dose curves; our own SAE trainer
+runs/v2/                  v2 results: a *_summary.json for every design, plus per-configuration fits,
+                          labels and probe files (raw data, manifests and SAE weights: Hugging Face, later)
 RUNBOOK.md                every experiment, in dependency order, with the command that
                           produced each artefact and the command that re-verifies it
 ```
@@ -505,10 +663,10 @@ pip install -r requirements.txt
 
 # sample, judge, screen, resample
 python analysis/local_gen.py --model <hf-id> --family qwen --condition baseline \
-    --out runs/<name>/baseline.json --count 100
-python analysis/judge_and_threshold.py --run_dir runs/<name> --kind estimates
-python analysis/screen.py    --model <hf-id> --family qwen --run_dir runs/<name>
-python analysis/resample.py  --model <hf-id> --family qwen --run_dir runs/<name> \
+    --out runs/v1/<name>/baseline.json --count 100
+python analysis/judge_and_threshold.py --run_dir runs/v1/<name> --kind estimates
+python analysis/screen.py    --model <hf-id> --family qwen --run_dir runs/v1/<name>
+python analysis/resample.py  --model <hf-id> --family qwen --run_dir runs/v1/<name> \
     --positions_file analysis/positions_A.json --R 32
 ```
 
@@ -516,6 +674,24 @@ Two environment notes that cost hours to find: set `VLLM_USE_FLASHINFER_SAMPLER=
 kernel JIT-compiles against the system CUDA and fails on both machines used here), and keep every
 vLLM entry point behind `if __name__ == "__main__":` — the v1 engine spawns a subprocess that
 re-imports the module.
+
+**v2.**
+- **Software:** vLLM 0.28 with torch 2.13 for six models, and vLLM 0.33 for Qwen3.8-Flash-Next, whose engine spans two GPUs. Design E's activation work uses transformers 5.16.1 with accelerate.
+- **The judge and labellers** need an `ANTHROPIC_API_KEY` in `.env`.
+- **Model revisions** are pinned (listed in [`REPORT_v2.md`](REPORT_v2.md) Appendix B). Launch with `HF_HUB_OFFLINE=1` once the weights are downloaded.
+
+Every design follows the same steps. The manifest freezes the design with its sha256 before anything runs:
+
+```bash
+python analysis/v2/sample.py --configs qwen3p5-35b-a3b --conditions baseline   # Phase 1; then judge.py, phase1_summary.py
+python analysis/v2/design_a.py manifest --config qwen3p5-35b-a3b    # freeze: traces, cuts, arms, seeds
+python analysis/v2/design_a.py run --config qwen3p5-35b-a3b --shards 0,1
+python analysis/v2/design_a.py score --config qwen3p5-35b-a3b    # parser v2, judge fallback
+python analysis/v2/design_a.py analyse
+```
+
+- **The other designs:** B, C and D use the same `manifest` / `run` / `analyse` steps. E1 uses `design_e1.py` and then `e1_probe.py`; E2 and E4 use `activations.py`, `design_e2.py` and `design_e4.py`; E3 uses `sae.py` (`s0` … `s3`, `s3_split`, `s3_dose`) and `sae_train.py`.
+- **More detail:** each design script's docstring gives its pre-registered choices and the files it writes.
 
 ## Limitations
 
@@ -525,6 +701,15 @@ resampled traces selected as cheapest-to-continue, biasing toward terser traces;
 unreliable at these sample sizes (|Δp| carries the argument); Track A quantised to 4-bit; and the
 resampling runs carry a ~3% parse-error rate that can be removed only by re-running them, since
 they stored thresholded outcomes rather than completion text.
+
+v2's limitations are in [`REPORT_v2.md`](REPORT_v2.md) §10, and every correction, rule change and lost run is in its Appendix A. The main ones:
+- **Scope:** one task and one bet.
+- **The edits are off-policy,** and continuing after the first mention contradicts the prefix.
+- **Resolution:** single sentences sit below the designs' resolution, so "diffuse" rests on nulls.
+- **Scoring:** one judge model throughout.
+- **Hand checks** were done by the assistant (Claude), not by a human.
+- **E1's comparison:** in four Qwen configurations the "zero-reasoning" answers include visible reasoning.
+- **The SAE results:** partly exploratory, with features labelled by Claude, and the check that justified training Qwen3.8-27B's passed narrowly.
 
 ---
 
@@ -551,9 +736,10 @@ described under [Provenance](#provenance).
 ## License
 
 [MIT](LICENSE) for the analysis code, the written material, and the runs generated in this
-repository (`runs/` dated `20260830` and `20260901`).
+repository (v1's local Qwen3.5-35B-A3B, gpt-oss-20b and gpt-oss-safeguard-20b runs);
+[LICENSE](LICENSE) lists the exact scope.
 
-The rollouts for the 10 shipped models (`runs/` dated `20260815`) come from
+The rollouts for the 10 shipped models come from
 [adsingh-64/value-leakage](https://github.com/adsingh-64/value-leakage) and are redistributed
 only so the re-analysis in [`REPORT.md`](REPORT.md) can be independently verified. Neither
 upstream repository states a license; [LICENSE](LICENSE) sets out the full scope.

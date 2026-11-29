@@ -1,0 +1,28 @@
+{
+ "by": "Hugging Face API, file blob hashes (LFS sha256 for weights) of both revisions",
+ "models": {
+  "Qwen/Qwen3.6-27B": {
+   "design_a_revision": "8f33b98937c6031bb49e713dee3e8e185aafd26f",
+   "a7_revision": "1cda14dd71a3",
+   "files_changed": [
+    "README.md"
+   ],
+   "commit": "Add new_version pointer to Qwen3.8-27B (#61)"
+  },
+  "Qwen/Qwen3.5-35B-A3B": {
+   "design_a_revision": "59d61f3ce65a6d9863b86d2e96597125219dc754",
+   "a7_revision": "2508b2437e38",
+   "files_changed": [
+    "README.md"
+   ],
+   "commit": "Add new_version pointer to Qwen3.6-35B-A3B (#90)"
+  }
+ },
+ "unchanged": {
+  "openai/gpt-oss-20b": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "Qwen/Qwen3.8-27B": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+  "Qwen/Qwen3.8-Flash-Next": "812d96e10a0dd82b69d749e68693698cf6c36daa",
+  "Qwen/Qwen3.6-35B-A3B": "345d467b117d1fd5eda9b879a5988de9ae5f47a7"
+ },
+ "conclusion": "weights, tokenizer, chat template and config identical to Design A's; A7 runs on the new revisions"
+}

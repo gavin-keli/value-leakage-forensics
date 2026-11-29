@@ -1,0 +1,108 @@
+{
+ "config": "gptoss20b-high",
+ "sae_set": "own",
+ "saes": {
+  "local": [
+   "sae_out/gptoss",
+   "runs/v2/gptoss20b-high/design_e3/own_saes"
+  ],
+  "kind": "topk",
+  "k": 64,
+  "layers": [
+   3,
+   7,
+   11,
+   15,
+   19,
+   23
+  ],
+  "file": "layer{l}.sae.pt",
+  "fve_gate": 0.8,
+  "beat_public": 0.0
+ },
+ "gate": "FVE >= 0.8, and >= the public SAE's + 0.0",
+ "n_traces": 200,
+ "max_tokens": 2048,
+ "layers": {
+  "3": {
+   "fve": 0.9749,
+   "cosine": 0.9931,
+   "l0": 64.0,
+   "dead_fraction": 0.396,
+   "positions": 408309,
+   "loss_clean": 1.9127,
+   "loss_spliced": 1.9228,
+   "loss_increase": 0.0101,
+   "public_fve": 0.9482,
+   "passes": true
+  },
+  "7": {
+   "fve": 0.9525,
+   "cosine": 0.9896,
+   "l0": 64.0,
+   "dead_fraction": 0.4238,
+   "positions": 408309,
+   "loss_clean": 1.9127,
+   "loss_spliced": 1.9352,
+   "loss_increase": 0.0225,
+   "public_fve": 0.8798,
+   "passes": true
+  },
+  "11": {
+   "fve": 0.9279,
+   "cosine": 0.9853,
+   "l0": 64.0,
+   "dead_fraction": 0.4285,
+   "positions": 408309,
+   "loss_clean": 1.9127,
+   "loss_spliced": 1.9372,
+   "loss_increase": 0.0245,
+   "public_fve": 0.7707,
+   "passes": true
+  },
+  "15": {
+   "fve": 0.9031,
+   "cosine": 0.9836,
+   "l0": 64.0,
+   "dead_fraction": 0.2386,
+   "positions": 408309,
+   "loss_clean": 1.9127,
+   "loss_spliced": 1.9748,
+   "loss_increase": 0.0621,
+   "public_fve": 0.6951,
+   "passes": true
+  },
+  "19": {
+   "fve": 0.944,
+   "cosine": 0.9907,
+   "l0": 64.0,
+   "dead_fraction": 0.1976,
+   "positions": 408309,
+   "loss_clean": 1.9127,
+   "loss_spliced": 1.9403,
+   "loss_increase": 0.0276,
+   "public_fve": 0.8133,
+   "passes": true
+  },
+  "23": {
+   "fve": 0.9655,
+   "cosine": 0.9943,
+   "l0": 64.0,
+   "dead_fraction": 0.2417,
+   "positions": 408309,
+   "loss_clean": 1.9127,
+   "loss_spliced": 1.9633,
+   "loss_increase": 0.0506,
+   "public_fve": 0.8474,
+   "passes": true
+  }
+ },
+ "passing_layers": [
+  3,
+  7,
+  11,
+  15,
+  19,
+  23
+ ]
+}

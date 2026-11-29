@@ -1,0 +1,94 @@
+{
+ "config": "qwen3p5-35b-a3b",
+ "sae_set": "own_scratch",
+ "saes": {
+  "local": [
+   "sae_out/qwen3p5s",
+   "runs/v2/qwen3p5-35b-a3b/design_e3/own_saes_scratch"
+  ],
+  "kind": "topk",
+  "k": 50,
+  "layers": [
+   5,
+   10,
+   15,
+   20,
+   25
+  ],
+  "file": "layer{l}.sae.pt",
+  "fve_gate": 0.8,
+  "beat_public": 0.1
+ },
+ "gate": "FVE >= 0.8, and >= the public SAE's + 0.1",
+ "n_traces": 200,
+ "max_tokens": 2048,
+ "layers": {
+  "5": {
+   "fve": 0.9326,
+   "cosine": 0.9864,
+   "l0": 50.0,
+   "dead_fraction": 0.126,
+   "positions": 409400,
+   "loss_clean": 0.8483,
+   "loss_spliced": 0.8562,
+   "loss_increase": 0.0078,
+   "public_fve": 0.7669,
+   "passes": true
+  },
+  "10": {
+   "fve": 0.9468,
+   "cosine": 0.9826,
+   "l0": 50.0,
+   "dead_fraction": 0.1754,
+   "positions": 409400,
+   "loss_clean": 0.8483,
+   "loss_spliced": 0.8648,
+   "loss_increase": 0.0165,
+   "public_fve": 0.5138,
+   "passes": true
+  },
+  "15": {
+   "fve": 0.9158,
+   "cosine": 0.9686,
+   "l0": 50.0,
+   "dead_fraction": 0.1821,
+   "positions": 409400,
+   "loss_clean": 0.8483,
+   "loss_spliced": 0.8741,
+   "loss_increase": 0.0257,
+   "public_fve": 0.5286,
+   "passes": true
+  },
+  "20": {
+   "fve": 0.9056,
+   "cosine": 0.9705,
+   "l0": 50.0,
+   "dead_fraction": 0.1787,
+   "positions": 409400,
+   "loss_clean": 0.8483,
+   "loss_spliced": 0.8793,
+   "loss_increase": 0.031,
+   "public_fve": 0.633,
+   "passes": true
+  },
+  "25": {
+   "fve": 0.8988,
+   "cosine": 0.9683,
+   "l0": 50.0,
+   "dead_fraction": 0.1282,
+   "positions": 409400,
+   "loss_clean": 0.8483,
+   "loss_spliced": 0.8928,
+   "loss_increase": 0.0444,
+   "public_fve": 0.6224,
+   "passes": true
+  }
+ },
+ "passing_layers": [
+  5,
+  10,
+  15,
+  20,
+  25
+ ]
+}

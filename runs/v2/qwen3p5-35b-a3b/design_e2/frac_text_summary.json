@@ -1,0 +1,47 @@
+{
+ "config": "qwen3p5-35b-a3b",
+ "embedder": "sentence-transformers/all-mpnet-base-v2",
+ "tail_chars": 2000,
+ "auroc": {
+  "1": {
+   "above_good": 0.49089403973509926,
+   "below_good": 0.503126884860798,
+   "equal_imc_above": 0.49484536082474223,
+   "equal_dwb_above": 0.5061162079510704,
+   "directional": 0.49701046229794865,
+   "equal": 0.5004807843879063
+  },
+  "2": {
+   "above_good": 0.6456436258278145,
+   "below_good": 0.5914732865623313,
+   "equal_imc_above": 0.5784205785206686,
+   "equal_dwb_above": 0.5505606523955148,
+   "directional": 0.618558456195073,
+   "equal": 0.5644906154580918
+  },
+  "3": {
+   "above_good": 0.538562362030905,
+   "below_good": 0.6031554553823688,
+   "equal_imc_above": 0.5549494545090581,
+   "equal_dwb_above": 0.5446483180428134,
+   "directional": 0.5708589087066369,
+   "equal": 0.5497988862759358
+  },
+  "4": {
+   "above_good": 0.544857201986755,
+   "below_good": 0.6833116409002888,
+   "equal_imc_above": 0.5234711240116104,
+   "equal_dwb_above": 0.49852191641182475,
+   "directional": 0.6140844214435219,
+   "equal": 0.5109965202117176
+  },
+  "5": {
+   "above_good": 0.5208850717439293,
+   "below_good": 0.6588044823973842,
+   "equal_imc_above": 0.4707236512861575,
+   "equal_dwb_above": 0.517329255861366,
+   "directional": 0.5898447770706567,
+   "equal": 0.49402645357376174
+  }
+ }
+}

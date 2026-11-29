@@ -26,11 +26,11 @@ SCOPE AND THIRD-PARTY MATERIAL
 
 The grant above covers the original work in this repository:
 
-  - the analysis code in `analysis/`
-  - the written material in `README.md` and `REPORT.md`
-  - the run artifacts under `runs/` that were generated here: the directories
-    dated 20260830 and 20260901, covering local Qwen3.5-35B-A3B, gpt-oss-20b,
-    and gpt-oss-safeguard-20b
+  - the analysis code in `analysis/`, including `analysis/v2/`
+  - the written material in `README.md`, `REPORT.md`, `REPORT_v2.md` and `RUNBOOK.md`
+  - the run artifacts that were generated here: v1's local runs under `runs/v1/`
+    (`local-qwen3p5-35b-a3b`, `local-gpt-oss-20b`, `gptoss-high`, `gptoss-low`,
+    `safeguard-medium`, `safeguard-high`) and v2's results under `runs/v2/`
 
 It does NOT cover the following, over which no rights are asserted:
 
@@ -38,9 +38,10 @@ It does NOT cover the following, over which no rights are asserted:
     (https://github.com/adsingh-64/value-leakage). Judge prompts are reproduced
     byte-for-byte, typos included.
 
-  - The rollouts for the 10 shipped models under `runs/` dated 20260815. These
-    originate from that same repository and are redistributed here only so that
-    the re-analysis reported in REPORT.md can be independently verified.
+  - The rollouts for the 10 shipped models under `runs/v1/` (every run directory
+    there not listed above). These originate from that same repository
+    and are redistributed here only so that the re-analysis reported in REPORT.md
+    can be independently verified.
 
   - The underlying study, TruthfulAI-research/value_leakage (arXiv:2607.14345),
     from which that reproduction derives.
