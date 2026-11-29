@@ -1,10 +1,10 @@
 """Merge Track A's two condition files, produced on separate GPUs.
 
-node A     ran below_good -> counterfactual.json
-node B       ran above_good -> counterfactual_above.json
+job A      ran below_good -> counterfactual.json
+job B      ran above_good -> counterfactual_above.json
 
 The conditions are analytically independent (each is scored against its own base arm), so
-splitting them across hosts changes nothing except wall clock. Verifies the shared
+splitting them across two jobs changes nothing except wall clock. Verifies the shared
 settings match before merging, because a silent mismatch in R or threshold would make the
 signed comparison meaningless.
 """

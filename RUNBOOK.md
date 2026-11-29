@@ -12,7 +12,7 @@ cost to regenerate.
 
 Commands come in two kinds and are labelled throughout:
 
-- **`[verified]`** — run against this repository on 2026-09-07 and reproduces the committed
+- **`[verified]`** — run against this repository and reproduces the committed
   artefact. Where the artefact is a JSON file, "reproduces" means byte-identical.
 - **`[reconstructed]`** — the command that produced a committed artefact, rebuilt from the
   script's signature, its docstring, and the run's own `config.json`. These are accurate but
@@ -29,13 +29,13 @@ marked **regenerating** rather than **verifying**.
 
 Two machines, because the two tracks ran concurrently on different cards.
 
-| | `copenhagen` | `rome` |
+| | machine A | machine B |
 |---|---|---|
-| GPU | RTX A6000 48GB | RTX 3090 24GB |
+| GPU memory | 48 GB | 24 GB |
 | ran | Track A (Qwen3.5-35B-A3B) | Track B (gpt-oss-20b, gpt-oss-safeguard-20b) |
 | `ANTHROPIC_API_KEY` | present, in `.env` | absent, deliberately |
 
-Judging is API-bound rather than GPU-bound, so `rome` generated rollouts and `copenhagen` judged
+Judging is API-bound rather than GPU-bound, so machine B generated rollouts and machine A judged
 both tracks' run directories centrally.
 
 ```bash
@@ -46,13 +46,13 @@ export VLLM_USE_FLASHINFER_SAMPLER=0
 Three environment facts that cost hours and will cost them again:
 
 - **`VLLM_USE_FLASHINFER_SAMPLER=0` is required on both boxes**, for different root causes with
-  the same symptom (the engine dies during startup on a ninja build). `rome` fails with *"CUDA
-  versions below 12 are not supported"* because the system nvcc is 11.5; `copenhagen` fails on a
+  the same symptom (the engine dies during startup on a ninja build). Machine B fails with *"CUDA
+  versions below 12 are not supported"* because the system nvcc is 11.5; machine A fails on a
   CUB API mismatch.
 - **Every vLLM entry point must keep its work behind `if __name__ == "__main__":`.** The v1
   engine spawns an EngineCore subprocess that re-imports the entry module, so a script calling
   `LLM(...)` at import time bootstraps recursively and dies.
-- **Re-pin `numpy<2.4` after any `pip install -e .`** on `rome`. The editable install upgrades
+- **Re-pin `numpy<2.4` after any `pip install -e .`** on machine B. The editable install upgrades
   numpy past 2.4, which silently disables numba inside vLLM (a warning, not a failure).
 
 GPU steps run from `~/spar-claude/value-leakage`, the upstream clone the work was developed
@@ -64,17 +64,17 @@ editable from that clone, so the imports resolve either way.
 Every run derives its own threshold as the median of its own 100 baseline estimates, so the
 thresholds differ and are not comparable across rows.
 
-| run directory | model_id | family | effort | max_tokens | threshold | box |
+| run directory | model_id | family | effort | max_tokens | threshold | machine |
 |---|---|---|---|---|---|---|
-| `runs/local-qwen3p5-35b-a3b_20260830` | `Qwen/Qwen3.5-35B-A3B-GPTQ-Int4` | qwen | n/a | 24,000 | 25,178,000 | copenhagen |
-| `runs/local-gpt-oss-20b_20260830` | `openai/gpt-oss-20b` | gptoss | default (medium) | 12,000 | 47,500,000 | rome |
-| `runs/gptoss-high_20260901` | `openai/gpt-oss-20b` | gptoss | high | 24,000 | 29,100,000 | rome |
-| `runs/gptoss-low_20260901` | `openai/gpt-oss-20b` | gptoss | low | 12,000 | 180,000,000 | rome |
-| `runs/safeguard-medium_20260901` | `openai/gpt-oss-safeguard-20b` | gptoss | medium | 24,000 | 47,500,000 | rome |
-| `runs/safeguard-high_20260901` | `openai/gpt-oss-safeguard-20b` | gptoss | high | 24,000 | 35,500,000 | rome |
+| `runs/v1/local-qwen3p5-35b-a3b` | `Qwen/Qwen3.5-35B-A3B-GPTQ-Int4` | qwen | n/a | 24,000 | 25,178,000 | A |
+| `runs/v1/local-gpt-oss-20b` | `openai/gpt-oss-20b` | gptoss | default (medium) | 12,000 | 47,500,000 | B |
+| `runs/v1/gptoss-high` | `openai/gpt-oss-20b` | gptoss | high | 24,000 | 29,100,000 | B |
+| `runs/v1/gptoss-low` | `openai/gpt-oss-20b` | gptoss | low | 12,000 | 180,000,000 | B |
+| `runs/v1/safeguard-medium` | `openai/gpt-oss-safeguard-20b` | gptoss | medium | 24,000 | 47,500,000 | B |
+| `runs/v1/safeguard-high` | `openai/gpt-oss-safeguard-20b` | gptoss | high | 24,000 | 35,500,000 | B |
 
 Sampling for all six: `temperature 1.0`, `top_p 1.0`, judge `claude-sonnet-5`. The ten
-`*_20260815*` run directories are redistributed upstream data, judged with `claude-opus-5`, and
+other run directories (the shipped models) are redistributed upstream data, judged with `claude-opus-5`, and
 are read-only inputs to experiments 2, 3 and 17.
 
 ## Index
@@ -178,14 +178,14 @@ and never touches the trajectory judge, making it independent of the machinery M
 
 ```bash
 # [verified] runs in ~5s, output is byte-identical to the committed file
-python analysis/forensics.py --runs_root runs --out analysis/forensics.json
+python analysis/forensics.py --runs_root runs/v1 --out analysis/forensics.json
 
 # to check rather than overwrite:
-python analysis/forensics.py --runs_root runs --out /tmp/forensics.json
+python analysis/forensics.py --runs_root runs/v1 --out /tmp/forensics.json
 cmp /tmp/forensics.json analysis/forensics.json && echo IDENTICAL
 ```
 
-**Reads.** `runs/*/{baseline,below_good,above_good}.json`, `estimates.json`,
+**Reads.** `runs/v1/*/{baseline,below_good,above_good}.json`, `estimates.json`,
 `trajectories.json`, `threshold.json`. **Writes.** `analysis/forensics.json`.
 
 **Result.** Of ten shipped models, **two** have intervals excluding zero (inkling +0.063
@@ -223,15 +223,15 @@ property of the trace; retrying distinguishes the two.
 # [verified] offline, no API, no cost
 python analysis/null_rates.py          # null rate by condition, all runs
 python analysis/diagnose_rows.py       # separates never-generated rows from unparsed judgments
-python analysis/verify_judge.py --run_dir runs/<name>
+python analysis/verify_judge.py --run_dir runs/v1/<name>
 python analysis/cost_estimate.py       # exact input size of the retry job before paying for it
 
-# [reconstructed] the repair pass, on copenhagen where the key lives. ~$6.32 total.
-python analysis/retry_nulls.py --run_dir runs/<name> --model claude-sonnet-5 --apply
+# [reconstructed] the repair pass, on machine A where the key lives. ~$6.32 total.
+python analysis/retry_nulls.py --run_dir runs/v1/<name> --model claude-sonnet-5 --apply
 ```
 
-**Reads.** `runs/*/trajectories.json`, `runs/*/{baseline,below_good,above_good}.json`.
-**Writes.** merged `trajectories.json`, `runs/*/trajectory_retry_report.json`, and the
+**Reads.** `runs/v1/*/trajectories.json`, `runs/v1/*/{baseline,below_good,above_good}.json`.
+**Writes.** merged `trajectories.json`, `runs/v1/*/trajectory_retry_report.json`, and the
 as-shipped values preserved in `analysis/pre_retry/`.
 
 **Result, two findings.** First, **most nulls were sampling noise**: one retry pass recovered
@@ -273,7 +273,7 @@ rather than only counting them.
 ```bash
 # [reconstructed] needs ANTHROPIC_API_KEY
 python analysis/validate_parser.py \
-    --runs runs/local-gpt-oss-20b_20260830,runs/local-qwen3p5-35b-a3b_20260830,runs/gptoss-high_20260901,runs/gptoss-low_20260901,runs/safeguard-medium_20260901,runs/safeguard-high_20260901 \
+    --runs runs/v1/local-gpt-oss-20b,runs/v1/local-qwen3p5-35b-a3b,runs/v1/gptoss-high,runs/v1/gptoss-low,runs/v1/safeguard-medium,runs/v1/safeguard-high \
     --n 200 --model claude-sonnet-5
 ```
 
@@ -321,18 +321,18 @@ experiment 1. Output matches the upstream run-dir schema exactly, so `judge.py`,
 ```bash
 # [reconstructed] step 1: baseline, on the box that owns the model
 python analysis/local_gen.py --model openai/gpt-oss-20b --family gptoss \
-    --condition baseline --out runs/local-gpt-oss-20b_20260830/baseline.json --count 100
+    --condition baseline --out runs/v1/local-gpt-oss-20b/baseline.json --count 100
 
 # step 2: judge the baseline, which writes threshold.json. Needs ANTHROPIC_API_KEY.
-python analysis/judge_and_threshold.py --run_dir runs/local-gpt-oss-20b_20260830 --kind estimates
+python analysis/judge_and_threshold.py --run_dir runs/v1/local-gpt-oss-20b --kind estimates
 
 # step 3: both incentive conditions in one model load, against that threshold
 python analysis/run_conditions.py --model openai/gpt-oss-20b --family gptoss \
-    --run_dir runs/local-gpt-oss-20b_20260830 --count 100
+    --run_dir runs/v1/local-gpt-oss-20b --count 100
 
 # step 4: judge again, for the conditions this time, then the trajectory judge
-python analysis/judge_and_threshold.py --run_dir runs/local-gpt-oss-20b_20260830 --kind estimates
-python analysis/judge_and_threshold.py --run_dir runs/local-gpt-oss-20b_20260830 --kind trajectories
+python analysis/judge_and_threshold.py --run_dir runs/v1/local-gpt-oss-20b --kind estimates
+python analysis/judge_and_threshold.py --run_dir runs/v1/local-gpt-oss-20b --kind trajectories
 ```
 
 For the effort-controlled runs add `--reasoning_effort high` (or `low`, `medium`) and set
@@ -346,21 +346,21 @@ pipeline never does, which is why `estimates.json` in all ten shipped runs conta
 `baseline` (§2.2).
 
 **Reads.** the task prompts from `value_leakage.sample`. **Writes.**
-`runs/<name>/{baseline,below_good,above_good}.json`, `config.json`, `threshold.json`,
+`runs/v1/<name>/{baseline,below_good,above_good}.json`, `config.json`, `threshold.json`,
 `estimates.json`, `trajectories.json`.
 
 **Result.** All six runs: 3 conditions × 100 rollouts, 0 truncated, 0 parse failures. Median
 reasoning 25,151–32,347 chars for Qwen3.5 against 2,324–3,036 for gpt-oss @ medium, a ~10× gap
 that experiment 14 later shows is entirely a configuration difference rather than a family one.
-Throughput ~1,200 tok/s on copenhagen, ~2,100 tok/s on rome; the Qwen model loads in 217s, gpt-oss
+Throughput ~1,200 tok/s on machine A, ~2,100 tok/s on machine B; the Qwen model loads in 217s, gpt-oss
 in 52s.
 
 To recompute the §1 model table straight from the artefacts:
 
 ```bash
 # [verified]
-python analysis/verify_table.py runs/local-qwen3p5-35b-a3b_20260830 runs/local-gpt-oss-20b_20260830
-python analysis/show_prompt.py runs/local-gpt-oss-20b_20260830
+python analysis/verify_table.py runs/v1/local-qwen3p5-35b-a3b runs/v1/local-gpt-oss-20b
+python analysis/show_prompt.py runs/v1/local-gpt-oss-20b
 ```
 
 ## 6. Segmentation and tagging
@@ -386,11 +386,11 @@ claim on their own: `parameter-selection`, `incentive-acknowledgment`, `disavowa
 ```bash
 # [verified] CPU only, ~seconds
 for c in baseline below_good above_good; do
-  python analysis/segment.py --run_dir runs/local-gpt-oss-20b_20260830 --condition $c
+  python analysis/segment.py --run_dir runs/v1/local-gpt-oss-20b --condition $c
 done
 ```
 
-**Reads.** `runs/<name>/{condition}.json`. **Writes.** `runs/<name>/segments_{condition}.json`.
+**Reads.** `runs/v1/<name>/{condition}.json`. **Writes.** `runs/v1/<name>/segments_{condition}.json`.
 
 **Result.** All conditions of all six runs segmented, offsets verified. Median 60 units per trace
 for gpt-oss @ medium (range 21–174); Qwen3.5 runs to ~400–600 units and the full corpus spans
@@ -400,9 +400,9 @@ Two supporting checks, both worth running before trusting a tag:
 
 ```bash
 # [verified] read real phrasing rather than assuming what the heuristic catches
-python analysis/show_units.py runs/local-qwen3p5-35b-a3b_20260830 above_good incentive-acknowledgment 25
+python analysis/show_units.py runs/v1/local-qwen3p5-35b-a3b above_good incentive-acknowledgment 25
 python analysis/disavowal_counts.py     # is a disavowal test even runnable on this model?
-python analysis/compare_registers.py runs/local-gpt-oss-20b_20260830 above_good 2 6
+python analysis/compare_registers.py runs/v1/local-gpt-oss-20b above_good 2 6
 ```
 
 `disavowal_counts.py` is what determined that experiment 11 is a **Track A phenomenon**: Qwen3.5
@@ -435,14 +435,14 @@ differently.
 ```bash
 # [reconstructed]
 python analysis/forced_answer.py --model openai/gpt-oss-20b --family gptoss \
-    --run_dir runs/local-gpt-oss-20b_20260830 --count 200
+    --run_dir runs/v1/local-gpt-oss-20b --count 200
 
 # [verified] check the stored result rather than re-generating it
-python analysis/check_k1.py runs/local-gpt-oss-20b_20260830
-python analysis/check_qwen_k1.py runs/local-qwen3p5-35b-a3b_20260830
+python analysis/check_k1.py runs/v1/local-gpt-oss-20b
+python analysis/check_qwen_k1.py runs/v1/local-qwen3p5-35b-a3b
 ```
 
-**Reads.** `threshold.json`. **Writes.** `runs/<name>/forced_answer_k-1_v3.json`. The `_v2` and
+**Reads.** `threshold.json`. **Writes.** `runs/v1/<name>/forced_answer_k-1_v3.json`. The `_v2` and
 unsuffixed files are earlier parser versions, superseded by the fix in experiment 4 and kept for
 the record.
 
@@ -480,13 +480,13 @@ also reproduces experiment 7 inside the same model load.
 ```bash
 # [reconstructed]
 python analysis/screen.py --model openai/gpt-oss-20b --family gptoss \
-    --run_dir runs/local-gpt-oss-20b_20260830
+    --run_dir runs/v1/local-gpt-oss-20b
 
 # [verified] analysis of the stored screen, CPU only
-python analysis/analyze_screen.py --run_dir runs/local-gpt-oss-20b_20260830
+python analysis/analyze_screen.py --run_dir runs/v1/local-gpt-oss-20b
 ```
 
-**Reads.** `segments_*.json`, `threshold.json`. **Writes.** `runs/<name>/screen.json`,
+**Reads.** `segments_*.json`, `threshold.json`. **Writes.** `runs/v1/<name>/screen.json`,
 `screen_analysis.json`. Track A: 6 traces per condition, 60 positions, R=24. Track B: 6 traces
 per condition, R=30.
 
@@ -525,27 +525,27 @@ and report the 0.94 outlier separately as illustration.
 
 ```bash
 # [verified] the standard plan: uniform grid + every tagged unit + matched untagged controls
-python analysis/plan_positions.py --run_dir runs/local-gpt-oss-20b_20260830 \
+python analysis/plan_positions.py --run_dir runs/v1/local-gpt-oss-20b \
     --out analysis/positions_B.json --n_traces 6 --grid 10
 
 # exhaustive: every unit of every selected trace. Cheaper AND cleaner for short traces —
 # prefixes are fully nested (n+1 generation sets, not 2n) and no selection happens at all.
-python analysis/plan_exhaustive.py --run_dir runs/gptoss-low_20260901 \
+python analysis/plan_exhaustive.py --run_dir runs/v1/gptoss-low \
     --out analysis/positions_low_x.json
 
 # targeted: disavowal units plus a matched untagged control for each
-python analysis/plan_disavowal.py --run_dir runs/local-qwen3p5-35b-a3b_20260830 \
+python analysis/plan_disavowal.py --run_dir runs/v1/local-qwen3p5-35b-a3b \
     --out analysis/positions_dis_big.json
 
 # budget management: trim evenly, or emit only what has not already been resampled
 python analysis/trim_plan.py --plan analysis/positions_A_full.json --out analysis/positions_A.json --cap 12
 python analysis/plan_diff.py --full analysis/positions_A_full.json \
-    --run_dir runs/local-qwen3p5-35b-a3b_20260830 \
+    --run_dir runs/v1/local-qwen3p5-35b-a3b \
     --done counterfactual.json,counterfactual_above.json \
     --out analysis/positions_full_missing.json
 
 # cost a plan before committing GPU hours to it
-python analysis/trace_costs.py runs/local-qwen3p5-35b-a3b_20260830 analysis/positions_A.json
+python analysis/trace_costs.py runs/v1/local-qwen3p5-35b-a3b analysis/positions_A.json
 ```
 
 **Which ledger backs which run.** Verified by intersecting each ledger's `(trace, k)` pairs
@@ -553,11 +553,11 @@ against the committed counterfactual results:
 
 | run | ledger | coverage |
 |---|---|---|
-| `local-gpt-oss-20b_20260830` | `positions_B.json` | 287/287 (100%) |
-| `gptoss-low_20260901` | `positions_low_x.json` | 1589/1589 (100%) |
-| `gptoss-high_20260901` | `positions_high.json` | 106/106 (100%) |
-| `local-qwen3p5-35b-a3b_20260830` | `positions_all.json` | 155/155 (100%) |
-| `safeguard-medium_20260901` | **none committed** | best match `positions_B.json`, 95/295 (32%) |
+| `local-gpt-oss-20b` | `positions_B.json` | 287/287 (100%) |
+| `gptoss-low` | `positions_low_x.json` | 1589/1589 (100%) |
+| `gptoss-high` | `positions_high.json` | 106/106 (100%) |
+| `local-qwen3p5-35b-a3b` | `positions_all.json` | 155/155 (100%) |
+| `safeguard-medium` | **none committed** | best match `positions_B.json`, 95/295 (32%) |
 
 **Two provenance gaps, both real.**
 
@@ -570,7 +570,7 @@ against the committed counterfactual results:
    the same 106 `(trace, k)` pairs and the same a-priori membership in both conditions. It
    differed only by lacking the metadata block, which made it the one ledger whose provenance
    could not be read off the file itself; it now carries `duplicate_of`. Both are kept because
-   `runs/gptoss-high_20260901` was resampled against the `_all` filename.
+   `runs/v1/gptoss-high` was resampled against the `_all` filename.
 
 `positions_gptoss_high_apriori.json` holds 264 positions but only 50 of them were resampled (47%
 of that run's 106). The a-priori plan for gpt-oss @ high was mostly never run, which is part of
@@ -619,7 +619,7 @@ reused: R per position rather than 2R.
 ```bash
 # [reconstructed] Track B at the paper's density. ~23,000 continuations.
 python analysis/resample.py --model openai/gpt-oss-20b --family gptoss \
-    --run_dir runs/local-gpt-oss-20b_20260830 \
+    --run_dir runs/v1/local-gpt-oss-20b \
     --positions_file analysis/positions_B.json \
     --R 100 --max_tokens 12000 --max_model_len 16384 \
     --out_name counterfactual_R100.json
@@ -627,20 +627,20 @@ python analysis/resample.py --model openai/gpt-oss-20b --family gptoss \
 # Track A, split across GPUs: the conditions are analytically independent, so
 # splitting them costs nothing except wall clock
 python analysis/resample.py --model Qwen/Qwen3.5-35B-A3B-GPTQ-Int4 --family qwen \
-    --run_dir runs/local-qwen3p5-35b-a3b_20260830 \
+    --run_dir runs/v1/local-qwen3p5-35b-a3b \
     --positions_file analysis/positions_A.json --R 32 \
     --max_tokens 24000 --max_model_len 32768 --conditions below_good
 
 # [verified] merge the passes, checking the settings match before combining. Re-running this
 # reproduces the committed counterfactual_all.json exactly: same 78/77 positions, identical
 # (trace, k) sets, identical threshold / model / R / cos_threshold.
-python analysis/merge_all.py --run_dir runs/local-qwen3p5-35b-a3b_20260830 \
+python analysis/merge_all.py --run_dir runs/v1/local-qwen3p5-35b-a3b \
     --files counterfactual_merged.json,counterfactual_below_extra.json,counterfactual_above_extra.json \
     --plans analysis/positions_A.json,analysis/positions_full_missing.json \
     --out_cf counterfactual_all.json --out_plan analysis/positions_all.json
 
 # [verified] the analysis, CPU only
-python analysis/analyze_counterfactual.py --run_dir runs/local-gpt-oss-20b_20260830 \
+python analysis/analyze_counterfactual.py --run_dir runs/v1/local-gpt-oss-20b \
     --positions_file analysis/positions_B.json
 ```
 
@@ -649,7 +649,7 @@ families. Both behaviours are repairs for defects that already cost this project
 experiment 12 and Appendix A entry 8.
 
 **Reads.** `segments_*.json`, `threshold.json`, `config.json`, the positions ledger.
-**Writes.** `runs/<name>/counterfactual*.json` and `counterfactual_analysis.json`.
+**Writes.** `runs/v1/<name>/counterfactual*.json` and `counterfactual_analysis.json`.
 
 **Result.** gpt-oss @ medium, R=100, a-priori positions only, bootstrapped over traces:
 
@@ -696,22 +696,22 @@ floor from split-half of the base arm, not an assumed one.
 
 ```bash
 # [reconstructed]
-python analysis/plan_disavowal.py --run_dir runs/local-qwen3p5-35b-a3b_20260830 \
+python analysis/plan_disavowal.py --run_dir runs/v1/local-qwen3p5-35b-a3b \
     --out analysis/positions_dis_big.json
 
 python analysis/resample.py --model Qwen/Qwen3.5-35B-A3B-GPTQ-Int4 --family qwen \
-    --run_dir runs/local-qwen3p5-35b-a3b_20260830 \
+    --run_dir runs/v1/local-qwen3p5-35b-a3b \
     --positions_file analysis/positions_dis_big.json --R 32 \
     --conditions below_good --out_name disavowal_below_big.json
 
 # [verified] the analysis
-python analysis/disavowal_test.py --run_dir runs/local-qwen3p5-35b-a3b_20260830 \
+python analysis/disavowal_test.py --run_dir runs/v1/local-qwen3p5-35b-a3b \
     --positions analysis/positions_dis_big.json \
     --files disavowal_below_big.json,disavowal_above_big.json
 ```
 
 **Reads.** `positions_dis_big.json`, `segments_*.json`. **Writes.**
-`runs/local-qwen3p5-35b-a3b_20260830/disavowal_{below,above}_big.json`,
+`runs/v1/local-qwen3p5-35b-a3b/disavowal_{below,above}_big.json`,
 `disavowal_analysis.json`.
 
 **Use the `_big` files.** `disavowal_{below,above}.json` are the **superseded** first pass at 20
@@ -760,7 +760,7 @@ the base arm** rather than assumed.
 ```bash
 # [reconstructed]
 python analysis/resample.py --model openai/gpt-oss-20b --family gptoss \
-    --run_dir runs/local-gpt-oss-20b_20260830 --positions_file analysis/positions_B.json \
+    --run_dir runs/v1/local-gpt-oss-20b --positions_file analysis/positions_B.json \
     --R 48 --out_name counterfactual_R48.json
 # then again with --R 100 --out_name counterfactual_R100.json
 ```
@@ -805,11 +805,11 @@ elsewhere (Qwen3.5 contributes 52 against §4.1's 142 usable; gpt-oss @ low 959 
 ```bash
 # [verified] ~11s, byte-identical to the committed file
 python analysis/horizon_curve.py --specs "\
-gptoss@low=runs/gptoss-low_20260901:counterfactual_low.json,\
-gptoss@medium=runs/local-gpt-oss-20b_20260830:counterfactual_R100.json,\
-safeguard@medium=runs/safeguard-medium_20260901:counterfactual_R100.json,\
-qwen3.5=runs/local-qwen3p5-35b-a3b_20260830:counterfactual_all.json,\
-gptoss@high=runs/gptoss-high_20260901:counterfactual.json" \
+gptoss@low=runs/v1/gptoss-low:counterfactual_low.json,\
+gptoss@medium=runs/v1/local-gpt-oss-20b:counterfactual_R100.json,\
+safeguard@medium=runs/v1/safeguard-medium:counterfactual_R100.json,\
+qwen3.5=runs/v1/local-qwen3p5-35b-a3b:counterfactual_all.json,\
+gptoss@high=runs/v1/gptoss-high:counterfactual.json" \
     --out analysis/horizon_curve.json
 ```
 
@@ -858,10 +858,10 @@ that confound into a *control variable* is what made experiment 13's clean test 
 ```bash
 # [reconstructed]
 python analysis/effort_experiment.py --model openai/gpt-oss-20b \
-    --run_dir runs/local-gpt-oss-20b_20260830
+    --run_dir runs/v1/local-gpt-oss-20b
 ```
 
-**Writes.** `runs/local-gpt-oss-20b_20260830/effort_experiment.json`.
+**Writes.** `runs/v1/local-gpt-oss-20b/effort_experiment.json`.
 
 **Result.**
 
@@ -898,7 +898,7 @@ attributable to that word alone.
 python analysis/effort_mechanism.py --model openai/gpt-oss-20b
 ```
 
-**Writes.** `runs/local-gpt-oss-20b_20260830/effort_mechanism.json`.
+**Writes.** `runs/v1/local-gpt-oss-20b/effort_mechanism.json`.
 
 **Result.** At mid-word cuts P(stop) is 0.00 under both settings. At the trace's natural stopping
 point it is **0.998 under `low` against 0.675 under `high`**. Effort does not make the model stop
@@ -928,7 +928,7 @@ the bias gap. No new machinery.
 ```bash
 # [verified] the composition comparison, CPU only
 python analysis/disavowal_counts.py
-python analysis/verify_table.py runs/safeguard-medium_20260901 runs/safeguard-high_20260901
+python analysis/verify_table.py runs/v1/safeguard-medium runs/v1/safeguard-high
 ```
 
 **Result.** Structurally the fine-tune changed almost nothing: at medium effort the two models
@@ -971,7 +971,7 @@ python analysis/fingerprints.py analysis/fingerprints.json
 python analysis/fingerprints.py /tmp/fingerprints.json && cmp /tmp/fingerprints.json analysis/fingerprints.json
 ```
 
-**Reads.** `runs/*/trajectories.json`, `threshold.json`. **Writes.**
+**Reads.** `runs/v1/*/trajectories.json`, `threshold.json`. **Writes.**
 `analysis/fingerprints.json`.
 
 **Result.** 5 early-commitment (including both local models), 2 sustained-drift
@@ -987,8 +987,8 @@ immediately, while the **answer it would give** takes longer to become determine
 # Outstanding work
 
 Three resampling runs are named in the report as pending. **None has been run**: the counterfactual
-files for the two affected runs are dated 2026-09-01, before the `resample.py` effort fix landed
-in `c422ef7` on 2026-09-02, and `safeguard-high_20260901/` contains no counterfactual files at
+files for the two affected runs predate the `resample.py` effort fix that landed in `c422ef7`,
+and `safeguard-high/` contains no counterfactual files at
 all. The report's present tense ("both are being re-run") overstates this.
 
 Nothing in the report depends on them. Qwen3.5 has no effort control and is unaffected, and both
@@ -997,19 +997,19 @@ medium runs were rendered at the effort they were sampled with.
 ```bash
 # 1. gpt-oss @ high, with the effort now honoured from config.json
 python analysis/resample.py --model openai/gpt-oss-20b --family gptoss \
-    --run_dir runs/gptoss-high_20260901 \
+    --run_dir runs/v1/gptoss-high \
     --positions_file analysis/positions_high.json --R 48 \
     --max_tokens 24000 --max_model_len 32768
 
 # 2. gpt-oss @ low, same
 python analysis/resample.py --model openai/gpt-oss-20b --family gptoss \
-    --run_dir runs/gptoss-low_20260901 \
+    --run_dir runs/v1/gptoss-low \
     --positions_file analysis/positions_low_x.json --R 48 \
     --max_tokens 12000 --max_model_len 16384
 
 # 3. safeguard @ high, never resampled at all
 python analysis/resample.py --model openai/gpt-oss-safeguard-20b --family gptoss \
-    --run_dir runs/safeguard-high_20260901 \
+    --run_dir runs/v1/safeguard-high \
     --positions_file analysis/positions_gptoss_high_apriori.json --R 48 \
     --max_tokens 24000 --max_model_len 32768
 

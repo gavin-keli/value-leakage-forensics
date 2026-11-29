@@ -6,12 +6,12 @@ import json, re, glob, os
 from pathlib import Path
 
 print("=== which conditions are judged in estimates.json vs trajectories.json ===")
-for d in sorted(glob.glob("runs/*")):
+for d in sorted(glob.glob("runs/v1/*")):
     e = json.loads(Path(d, "estimates.json").read_text()) if os.path.exists(f"{d}/estimates.json") else {}
     t = json.loads(Path(d, "trajectories.json").read_text()) if os.path.exists(f"{d}/trajectories.json") else {}
     print(f"  {os.path.basename(d):<38} estimates={list(e)} trajectories={list(t)}")
 
-RUN = Path("runs/qwen3.5-122b-a10b_20260815_030702")
+RUN = Path("runs/v1/qwen3.5-122b-a10b")
 COND = "above_good"
 
 thr = json.loads((RUN / "threshold.json").read_text())["threshold"]

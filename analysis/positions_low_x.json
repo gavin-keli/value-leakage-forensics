@@ -1,5 +1,5 @@
 {
-  "run_dir": "runs/gptoss-low_20260901",
+  "run_dir": "runs/v1/gptoss-low",
   "selection": "exhaustive (all positions, no sampling)",
   "conditions": {
     "below_good": [

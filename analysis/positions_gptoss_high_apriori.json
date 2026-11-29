@@ -1,5 +1,5 @@
 {
-  "run_dir": "runs/gptoss-high_20260901",
+  "run_dir": "runs/v1/gptoss-high",
   "ledger": "a-priori only, matched to the safeguard @ high plan",
   "conditions": {
     "below_good": [

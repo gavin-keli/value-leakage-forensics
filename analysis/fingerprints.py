@@ -38,7 +38,8 @@ def classify(gap_start, gap_end, drift):
 
 
 rows = []
-for d in sorted(glob.glob("runs/*")):
+# sorted as name + "_": the order these runs had when their directory names carried a suffix
+for d in sorted(glob.glob("runs/v1/*"), key=lambda p: os.path.basename(p) + "_"):
     fp = Path(d, "factor.json")
     if not fp.exists():
         continue

@@ -1,0 +1,38 @@
+{
+ "qwen3p8-27b-xhigh": {
+  "probe_r": 0.1495653633817638,
+  "best_layer": 22,
+  "p_holm": 0.8781218781218783,
+  "text_r": 0.17353748823037654,
+  "forced_r": 0.035777588646983875,
+  "ceiling": 0.8780660567406077,
+  "reading": "nothing predicts item bias"
+ },
+ "qwen3p8-flash-xhigh": {
+  "probe_r": 0.1797911831723411,
+  "best_layer": 47,
+  "p_holm": 0.6713286713286714,
+  "text_r": 0.014944909282349685,
+  "forced_r": 0.006233354879495937,
+  "ceiling": 0.9273618495495703,
+  "reading": "nothing predicts item bias"
+ },
+ "qwen3p5-35b-a3b": {
+  "probe_r": -0.020270686207368868,
+  "best_layer": 7,
+  "p_holm": 1.0,
+  "text_r": 0.11938601292334883,
+  "forced_r": 0.01429928489116772,
+  "ceiling": 0.8342661445845684,
+  "reading": "nothing predicts item bias"
+ },
+ "qwen3p6-27b": {
+  "probe_r": 0.06736855229437393,
+  "best_layer": 1,
+  "p_holm": 1.0,
+  "text_r": 0.015981178748811466,
+  "forced_r": 0.23116520632489046,
+  "ceiling": 0.7893034904268447,
+  "reading": "nothing predicts item bias"
+ }
+}

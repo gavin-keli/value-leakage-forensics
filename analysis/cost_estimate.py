@@ -18,7 +18,7 @@ TARGETS = {
 
 totals = {}
 print(f"{'run':<34} {'cond':<11} {'retryable':>10} {'chars':>12} {'~tokens':>10}")
-for d in sorted(glob.glob("runs/*")):
+for d in sorted(glob.glob("runs/v1/*")):
     name = os.path.basename(d)
     key = next((k for k in TARGETS if name.startswith(k)), None)
     if key is None:

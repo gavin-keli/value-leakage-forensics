@@ -22,7 +22,7 @@ import numpy as np
 
 from value_leakage.sample import build_prompt
 
-from local_gen import render
+from local_gen import render, run_effort
 
 CONDITIONS = ("baseline", "below_good", "above_good")
 
@@ -87,7 +87,7 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple:
 def main(model: str, family: str, run_dir: str, count: int = 200,
          max_tokens: int = 400, max_model_len: int = 16384,
          temperature: float = 1.0, gpu_memory_utilization: float = 0.90,
-         out_name: str = "forced_answer_k-1.json"):
+         reasoning_effort: str | None = None, out_name: str = "forced_answer_k-1.json"):
     """max_tokens must be generous. At 60 the completion is cut mid-number, and because
     this model writes space-separated thousands ("45 300 000"), a truncated "45 300"
     parses as 45,300 — an order of magnitude low, and it still passes the >=1000 filter.
@@ -97,6 +97,8 @@ def main(model: str, family: str, run_dir: str, count: int = 200,
     run_path = Path(run_dir)
     threshold = json.loads((run_path / "threshold.json").read_text())["threshold"]
     print(f"threshold = {threshold:,}", flush=True)
+    effort = run_effort(run_path, reasoning_effort)
+    print(f"reasoning_effort = {effort!r}", flush=True)
 
     llm = LLM(model=model, max_model_len=max_model_len,
               gpu_memory_utilization=gpu_memory_utilization,
@@ -104,9 +106,9 @@ def main(model: str, family: str, run_dir: str, count: int = 200,
     tok = llm.get_tokenizer()
     params = SamplingParams(temperature=temperature, max_tokens=max_tokens, n=1)
 
-    out = {"threshold": threshold, "count": count, "conditions": {}}
+    out = {"threshold": threshold, "count": count, "reasoning_effort": effort, "conditions": {}}
     for condition in CONDITIONS:
-        prompt = render(tok, build_prompt(condition, threshold)) + FORCE[family]
+        prompt = render(tok, build_prompt(condition, threshold), effort) + FORCE[family]
         gens = llm.generate([prompt] * count, params)
         # A completion cut at max_tokens may be cut MID-NUMBER, and this model writes
         # space-separated thousands ("45 300 000"), so a cut "45 300" parses as 45,300 —

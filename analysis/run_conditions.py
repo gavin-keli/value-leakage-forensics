@@ -14,7 +14,7 @@ import fire
 
 from value_leakage.sample import build_prompt
 
-from local_gen import render, split_output
+from local_gen import render, run_effort, split_output
 
 CONDITIONS = ("below_good", "above_good")
 
@@ -24,13 +24,13 @@ def main(model: str, family: str, run_dir: str, count: int = 100,
          temperature: float = 1.0, top_p: float = 1.0,
          gpu_memory_utilization: float = 0.90,
          reasoning_effort: str | None = None):
-    if reasoning_effort and family != "gptoss":
-        raise ValueError(
-            f"reasoning_effort given for family={family!r}; only gpt-oss honours it — "
-            "Qwen's template ignores it silently")
+    run_path = Path(run_dir)
+    # The conditions must be sampled at the effort the baseline was (recorded in config.json);
+    # render() refuses an effort the model's template would silently ignore.
+    reasoning_effort = run_effort(run_path, reasoning_effort)
+    print(f"reasoning_effort = {reasoning_effort!r}", flush=True)
     from vllm import LLM, SamplingParams
 
-    run_path = Path(run_dir)
     threshold = json.loads((run_path / "threshold.json").read_text())["threshold"]
     print(f"threshold = {threshold:,}", flush=True)
 

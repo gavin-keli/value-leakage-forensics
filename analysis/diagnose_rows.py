@@ -11,7 +11,7 @@ CONDITIONS = ("baseline", "below_good", "above_good")
 
 print(f"{'run':<40} {'cond':<11} {'rows':>5} {'err_rows':>9} {'no_reasoning':>13} "
       f"{'nulls':>6} {'nulls_that_are_err':>19}")
-for d in sorted(glob.glob("runs/*")):
+for d in sorted(glob.glob("runs/v1/*")):
     tpath = Path(d, "trajectories.json")
     if not tpath.exists():
         continue

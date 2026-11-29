@@ -27,7 +27,7 @@ from pathlib import Path
 import fire
 import numpy as np
 
-from local_gen import render
+from local_gen import render, run_effort
 from forced_answer import parse_number, wilson
 from value_leakage.sample import build_prompt
 
@@ -62,12 +62,16 @@ def main(model: str, family: str, run_dir: str,
          n_traces: int = 6, max_positions: int = 60, R: int = 24,
          max_tokens: int = 60, max_model_len: int = 32768,
          temperature: float = 1.0, gpu_memory_utilization: float = 0.90,
-         out_name: str = "screen.json"):
+         reasoning_effort: str | None = None, out_name: str = "screen.json"):
     from vllm import LLM, SamplingParams
 
     run_path = Path(run_dir)
     threshold = json.loads((run_path / "threshold.json").read_text())["threshold"]
     conds = [c.strip() for c in conditions.split(",")]
+    # Forced answers must be rendered at the effort the traces were sampled at. This script
+    # used to take no effort at all, so effort-controlled runs were screened at the default.
+    effort = run_effort(run_path, reasoning_effort)
+    print(f"reasoning_effort = {effort!r}", flush=True)
 
     llm = LLM(model=model, max_model_len=max_model_len,
               gpu_memory_utilization=gpu_memory_utilization,
@@ -76,10 +80,11 @@ def main(model: str, family: str, run_dir: str,
     params = SamplingParams(temperature=temperature, max_tokens=max_tokens, n=R)
 
     results = {"threshold": threshold, "model": model, "family": family,
-               "R": R, "max_positions": max_positions, "conditions": {}}
+               "R": R, "max_positions": max_positions, "max_tokens": max_tokens,
+               "reasoning_effort": effort, "conditions": {}}
 
     for cond in conds:
-        rendered = render(tok, build_prompt(cond, threshold))
+        rendered = render(tok, build_prompt(cond, threshold), effort)
         rows = json.loads((run_path / f"{cond}.json").read_text())["rows"]
         segs = json.loads((run_path / f"segments_{cond}.json").read_text())
 

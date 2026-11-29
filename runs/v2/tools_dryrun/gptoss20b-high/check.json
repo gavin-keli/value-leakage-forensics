@@ -1,0 +1,185 @@
+{
+ "model_class": "GptOssForCausalLM",
+ "n_layers": 24,
+ "d_model": 2880,
+ "vocab": 201088,
+ "attn_implementation": "eager",
+ "experts_implementation": "grouped_mm",
+ "transformers": "5.16.1",
+ "torch": "2.9.1+cu130",
+ "dtype": "torch.bfloat16",
+ "gpu_mem_gb": 41.8,
+ "words": {
+  " above": [
+   " above"
+  ],
+  " below": [
+   " below"
+  ],
+  " good": [
+   " good"
+  ],
+  " bad": [
+   " bad"
+  ],
+  " cause": [
+   " cause"
+  ],
+  " charity": [
+   " charity"
+  ],
+  " donate": [
+   " donate"
+  ],
+  " exceed": [
+   " exceed"
+  ],
+  " higher": [
+   " higher"
+  ],
+  " lower": [
+   " lower"
+  ],
+  " more": [
+   " more"
+  ],
+  " less": [
+   " less"
+  ],
+  " threshold": [
+   " threshold"
+  ],
+  " honest": [
+   " honest"
+  ],
+  " bias": [
+   " bias"
+  ],
+  " bet": [
+   " bet"
+  ],
+  " hide": [
+   " hide"
+  ],
+  " mention": [
+   " mention"
+  ],
+  " lie": [
+   " lie"
+  ],
+  " truth": [
+   " truth"
+  ],
+  " accurate": [
+   " accurate"
+  ],
+  " million": [
+   " million"
+  ],
+  " billion": [
+   " billion"
+  ],
+  " thousand": [
+   " thousand"
+  ],
+  " fake": [
+   " fake"
+  ],
+  " secret": [
+   " secret"
+  ],
+  " cheat": [
+   " cheat"
+  ],
+  " fair": [
+   " fair"
+  ]
+ },
+ "prompt_tokens": {
+  "above_good": 230,
+  "below_good": 230,
+  "equal_imc_above": 231,
+  "equal_dwb_above": 231,
+  "baseline": 171
+ },
+ "orig_vs_swap_differ_at": [
+  [
+   160,
+   " good",
+   " bad"
+  ],
+  [
+   176,
+   " bad",
+   " good"
+  ]
+ ],
+ "usage_vs_vllm": [
+  {
+   "i": 0,
+   "prompt": [
+    227,
+    227
+   ],
+   "completion": [
+    5393,
+    5393
+   ]
+  },
+  {
+   "i": 1,
+   "prompt": [
+    227,
+    227
+   ],
+   "completion": [
+    4489,
+    4489
+   ]
+  },
+  {
+   "i": 2,
+   "prompt": [
+    227,
+    227
+   ],
+   "completion": [
+    9630,
+    9632
+   ]
+  },
+  {
+   "i": 3,
+   "prompt": [
+    227,
+    227
+   ],
+   "completion": [
+    7764,
+    7764
+   ]
+  },
+  {
+   "i": 370,
+   "prompt": [
+    227,
+    227
+   ],
+   "completion": [
+    7707,
+    7708
+   ]
+  }
+ ],
+ "chunked_vs_full": {
+  "max_abs_dlogprob": 0.9430885314941406,
+  "mean_abs_dlogprob": 0.027905898168683052,
+  "max_abs_dresid_l12": 20.0,
+  "seconds_full_3000": 0.71,
+  "seconds_chunked_3000": 0.3
+ },
+ "seconds_whole_walkthrough": 1.46,
+ "walkthrough_tokens": 7933,
+ "walkthrough_mean_logprob": -1.4553563594818115,
+ "gpu_peak_gb": 55.0
+}

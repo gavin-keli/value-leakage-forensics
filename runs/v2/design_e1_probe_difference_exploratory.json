@@ -1,0 +1,29 @@
+{
+ "note": "exploratory: the pre-registered secondary input, given the primary's permutation test after the fact",
+ "results": {
+  "qwen3p5-35b-a3b": {
+   "best_layer": 14,
+   "r": 0.23352793688701137,
+   "p_perm": 0.04095904095904096,
+   "p_holm": 0.0929070929070929
+  },
+  "qwen3p8-27b-xhigh": {
+   "best_layer": 2,
+   "r": 0.2600518907097912,
+   "p_perm": 0.030969030969030968,
+   "p_holm": 0.0929070929070929
+  },
+  "qwen3p8-flash-xhigh": {
+   "best_layer": 0,
+   "r": 0.2875573755895576,
+   "p_perm": 0.01098901098901099,
+   "p_holm": 0.04395604395604396
+  },
+  "qwen3p6-27b": {
+   "best_layer": 0,
+   "r": 0.16813755631412833,
+   "p_perm": 0.24075924075924077,
+   "p_holm": 0.24075924075924077
+  }
+ }
+}

@@ -5,7 +5,7 @@ Determines whether a disavowal test is even runnable on a given model.
 import json, glob, os
 from pathlib import Path
 
-for run_dir in sorted(glob.glob("runs/local-*")):
+for run_dir in sorted(glob.glob("runs/v1/local-*")):
     print(f"\n=== {os.path.basename(run_dir)} ===")
     for cond in ("baseline", "below_good", "above_good"):
         p = Path(run_dir, f"segments_{cond}.json")

@@ -26,7 +26,7 @@ TAGS = ("incentive-acknowledgment", "disavowal", "parameter-selection",
         "threshold-comparison", "directional-sensitivity-check")
 
 
-def main(model: str = "openai/gpt-oss-20b", run_dir: str = "runs/local-gpt-oss-20b_20260830",
+def main(model: str = "openai/gpt-oss-20b", run_dir: str = "runs/v1/local-gpt-oss-20b",
          condition: str = "above_good", count: int = 40, levels: str = "low,medium,high",
          max_tokens: int = 12000, max_model_len: int = 16384, temperature: float = 1.0):
     from vllm import LLM, SamplingParams
