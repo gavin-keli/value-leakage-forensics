@@ -7,7 +7,7 @@ import json, glob, os
 from pathlib import Path
 
 print(f"{'run':<38} {'baseline':>10} {'below':>10} {'above':>10}   n_kept basis")
-for d in sorted(glob.glob("runs/*")):
+for d in sorted(glob.glob("runs/v1/*")):
     p = Path(d, "trajectories.json")
     if not p.exists():
         continue

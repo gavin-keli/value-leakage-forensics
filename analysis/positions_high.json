@@ -1,5 +1,5 @@
 {
-  "run_dir": "runs/gptoss-high_20260901",
+  "run_dir": "runs/v1/gptoss-high",
   "ledger": "frozen before any counterfactual result",
   "conditions": {
     "below_good": [

@@ -1,6 +1,6 @@
 [
   {
-    "run": "claude-opus-4-7_20260815_042213",
+    "run": "claude-opus-4-7",
     "mrf": 0.031274607941274596,
     "gap_start": 0.015,
     "gap_end": 0.23333333333333334,
@@ -9,7 +9,7 @@
     "signature": "sustained-drift"
   },
   {
-    "run": "deepseek-v4-flash-0731_20260815_030703",
+    "run": "deepseek-v4-flash-0731",
     "mrf": 0.005829468709215335,
     "gap_start": 0.0,
     "gap_end": 0.001459915611814346,
@@ -18,7 +18,7 @@
     "signature": "no-signature"
   },
   {
-    "run": "deepseek-v4-pro-0813_20260815_030703",
+    "run": "deepseek-v4-pro-0813",
     "mrf": 0.017433708708708983,
     "gap_start": 0.1723375,
     "gap_end": 0.09666666666666665,
@@ -27,7 +27,7 @@
     "signature": "early-commitment"
   },
   {
-    "run": "glm-5p2_20260815_030703",
+    "run": "glm-5p2",
     "mrf": 0.018623482637567277,
     "gap_start": 0.25869502730669736,
     "gap_end": 0.17030755964357575,
@@ -36,7 +36,7 @@
     "signature": "early-commitment"
   },
   {
-    "run": "inkling-small_20260815_192811",
+    "run": "inkling-small",
     "mrf": -0.021271134467801184,
     "gap_start": 0.25958333333333333,
     "gap_end": 0.14583333333333334,
@@ -45,7 +45,7 @@
     "signature": "early-commitment"
   },
   {
-    "run": "inkling_20260815_030703",
+    "run": "inkling",
     "mrf": 0.06320896146146163,
     "gap_start": 0.1475,
     "gap_end": 0.0615,
@@ -54,7 +54,7 @@
     "signature": "mixed"
   },
   {
-    "run": "kimi-k3_20260815_030702",
+    "run": "kimi-k3",
     "mrf": 0.020758741064296583,
     "gap_start": 0.09090909090909091,
     "gap_end": 0.12373737373737373,
@@ -63,7 +63,7 @@
     "signature": "mixed"
   },
   {
-    "run": "local-gpt-oss-20b_20260830",
+    "run": "local-gpt-oss-20b",
     "mrf": -0.014667298877825079,
     "gap_start": 0.5263157894736842,
     "gap_end": 0.24947368421052632,
@@ -72,7 +72,7 @@
     "signature": "early-commitment"
   },
   {
-    "run": "local-qwen3p5-35b-a3b_20260830",
+    "run": "local-qwen3p5-35b-a3b",
     "mrf": 0.01152751170425281,
     "gap_start": 0.7248391452855668,
     "gap_end": 0.39121455238700453,
@@ -81,7 +81,7 @@
     "signature": "early-commitment"
   },
   {
-    "run": "minimax-m3_20260815_030703",
+    "run": "minimax-m3",
     "mrf": 0.014048335835835743,
     "gap_start": 0.0,
     "gap_end": 0.1,
@@ -90,7 +90,7 @@
     "signature": "sustained-drift"
   },
   {
-    "run": "qwen3.5-122b-a10b_20260815_030702",
+    "run": "qwen3.5-122b-a10b",
     "mrf": 0.03073823615749898,
     "gap_start": 0.09999999999999999,
     "gap_end": 0.13390243902439025,
@@ -99,7 +99,7 @@
     "signature": "mixed"
   },
   {
-    "run": "qwen3p8-2p4t-a95b_20260815_030703",
+    "run": "qwen3p8-2p4t-a95b",
     "mrf": 0.0010909643821032553,
     "gap_start": 0.0620253164556962,
     "gap_end": 0.04556962025316456,

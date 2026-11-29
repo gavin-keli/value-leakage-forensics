@@ -189,10 +189,12 @@ def analyse_run(run_dir: Path) -> dict:
     return out
 
 
-def main(runs_root: str = "runs", out: str = "analysis/forensics.json"):
+def main(runs_root: str = "runs/v1", out: str = "analysis/forensics.json"):
     root = Path(runs_root)
     results = []
-    for d in sorted(root.iterdir()):
+    # sorted as name + "_": the order these runs had when their directory names carried a suffix, which the
+    # resampling draws below depend on, so the committed forensics.json reproduces exactly
+    for d in sorted(root.iterdir(), key=lambda p: p.name + "_"):
         if not (d / "trajectories.json").exists():
             continue
         try:

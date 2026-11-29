@@ -1075,13 +1075,13 @@ that default to the generic name therefore read the intended data.
 
 | generic name | descriptive alias | what it holds |
 |---|---|---|
-| `runs/local-gpt-oss-20b_20260830/counterfactual.json` | `counterfactual_R100.json` | gpt-oss @ medium at R=100 |
-| `runs/safeguard-medium_20260901/counterfactual.json` | `counterfactual_R100.json` | safeguard @ medium at R=100 |
-| `runs/gptoss-low_20260901/counterfactual.json` | `counterfactual_low.json` | gpt-oss @ low |
-| `runs/local-qwen3p5-35b-a3b_20260830/counterfactual.json` | `counterfactual_all.json` | Qwen3.5 **after** the merge in `merge_all.py` |
+| `runs/v1/local-gpt-oss-20b/counterfactual.json` | `counterfactual_R100.json` | gpt-oss @ medium at R=100 |
+| `runs/v1/safeguard-medium/counterfactual.json` | `counterfactual_R100.json` | safeguard @ medium at R=100 |
+| `runs/v1/gptoss-low/counterfactual.json` | `counterfactual_low.json` | gpt-oss @ low |
+| `runs/v1/local-qwen3p5-35b-a3b/counterfactual.json` | `counterfactual_all.json` | Qwen3.5 **after** the merge in `merge_all.py` |
 
 The last row needs one caution for anyone reproducing the merge. During the run,
-`counterfactual.json` in that directory was node A's `below_good` output; it now holds the
+`counterfactual.json` in that directory was the first job's `below_good` output; it now holds the
 merged result, so the name does not mean on disk what `merge_counterfactual.py`'s docstring
 describes. The merge's actual inputs (`counterfactual_merged.json`,
 `counterfactual_below_extra.json`, `counterfactual_above_extra.json`) are all still present and
@@ -1091,15 +1091,15 @@ unmodified, so the merge can be re-run and checked against `counterfactual_all.j
 |---|---|
 | `analysis/forensics.json` | MRF, bootstrap CIs, permutation p, P(>thr) for all 12 runs (§2.1, §2.3) |
 | `analysis/fingerprints.json` | early-commitment / sustained-drift classification per run (§7) |
-| `runs/*/forced_answer_k-1_v3.json` | pre-reasoning tilt and anchoring, 200/condition (§5.1) |
-| `runs/*/screen.json`, `screen_analysis.json` | forced-answer curves, divergence points, position nominations (§5.2) |
-| `runs/*/counterfactual*.json`, `counterfactual_analysis.json` | per-position counterfactual importance and class tables (§5.3, §5.4) |
+| `runs/v1/*/forced_answer_k-1_v3.json` | pre-reasoning tilt and anchoring, 200/condition (§5.1) |
+| `runs/v1/*/screen.json`, `screen_analysis.json` | forced-answer curves, divergence points, position nominations (§5.2) |
+| `runs/v1/*/counterfactual*.json`, `counterfactual_analysis.json` | per-position counterfactual importance and class tables (§5.3, §5.4) |
 | `runs/local-gpt-oss-*/counterfactual_R100.json` | gpt-oss at the paper's density, 23,000 continuations (§5.3) |
 | `runs/local-qwen3p5-*/counterfactual_all.json` | Qwen3.5 merged to 78/77 positions per arm (§4.1) |
 | `runs/local-qwen3p5-*/disavowal_{below,above}_big.json`, `disavowal_analysis.json` | the disavowal test and its matched controls, 72 vs 64 units (§6.1) |
 | `runs/local-qwen3p5-*/disavowal_{below,above}.json` | **superseded.** The first pass at 20 positions per arm, whose result is retracted in Appendix A entry 1. Kept for the record; not the source of any number in §6.1 |
-| `runs/*/segments_*.json` | sentence/unit segmentation with offsets and tags |
-| `runs/*/trajectory_retry_report.json` | judge-null recovery per condition (§2.4) |
+| `runs/v1/*/segments_*.json` | sentence/unit segmentation with offsets and tags |
+| `runs/v1/*/trajectory_retry_report.json` | judge-null recovery per condition (§2.4) |
 | `analysis/pre_retry/` | as-shipped `factor.json` for every run, before the judge repair |
 | `analysis/positions_*.json` | frozen position plans — a-priori and exploratory ledgers kept separate |
 | `analysis/horizon_curve.json` | separation vs reasoning remaining after the cut, pooled and per-configuration (§4.3) |

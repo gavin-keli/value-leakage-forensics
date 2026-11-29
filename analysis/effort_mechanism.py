@@ -24,7 +24,7 @@ STOP_TOKENS = ("<|end|>", "<|return|>")
 
 
 def main(model: str = "openai/gpt-oss-20b",
-         run_dir: str = "runs/local-gpt-oss-20b_20260830",
+         run_dir: str = "runs/v1/local-gpt-oss-20b",
          condition: str = "above_good", trace: int = 0,
          depths: str = "20,50,100,200,400", max_model_len: int = 16384):
     from transformers import AutoTokenizer

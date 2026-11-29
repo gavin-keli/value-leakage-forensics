@@ -1,5 +1,5 @@
 {
-  "run_dir": "runs/local-qwen3p5-35b-a3b_20260830",
+  "run_dir": "runs/v1/local-qwen3p5-35b-a3b",
   "purpose": "positions dropped by earlier budget cuts",
   "conditions": {
     "above_good": [

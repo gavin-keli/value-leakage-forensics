@@ -3,12 +3,12 @@
   "method": {
     "n_sampled": 200,
     "runs": [
-      "local-gpt-oss-20b_20260830",
-      "local-qwen3p5-35b-a3b_20260830",
-      "gptoss-high_20260901",
-      "safeguard-medium_20260901",
-      "gptoss-low_20260901",
-      "safeguard-high_20260901"
+      "local-gpt-oss-20b",
+      "local-qwen3p5-35b-a3b",
+      "gptoss-high",
+      "safeguard-medium",
+      "gptoss-low",
+      "safeguard-high"
     ],
     "judge_model": "claude-sonnet-5",
     "tolerance_relative": 0.02,
