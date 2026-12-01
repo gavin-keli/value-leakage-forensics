@@ -1,4 +1,4 @@
-"""Residual-stream extraction in transformers (see REPORT_v2.md), shared by E1, E2 and E4.
+"""Residual-stream extraction in transformers (REPORT_v2.md §9), shared by E1, E2 and E4.
 
 A model is loaded in bf16 from the same Hugging Face snapshot vLLM uses; its decoder layers are found by shape (the
 ModuleList whose length is the text config's num_hidden_layers), and a forward hook on each chosen layer keeps that
@@ -169,7 +169,7 @@ def e2(config: str, runs_root: str = "runs/v2", k_max: int = 10,
        conds=("above_good", "below_good", "equal_imc_above", "equal_dwb_above"), mode: str = "sentences", max_traces: int = 0):
     """mode "sentences": the first k_max units; mode "fractions": the units at A's cut fractions (files frac_<cond>.*).
     max_traces: a subset per condition, for a model too slow in transformers (Flash-Next)."""
-    """E2 (see REPORT_v2.md): for every Phase 1 trace, the residual at the end of each of its first k_max sentence units, and at the
+    """E2 (REPORT_v2.md §9.2): for every Phase 1 trace, the residual at the end of each of its first k_max sentence units, and at the
     forced-answer position after each (the prefix through unit k, then the reasoning closed as engine.CLOSE closes it),
     at the 16 chosen layers. One pass gives the sentence ends; each forced position is its own short pass."""
     from engine import CLOSE

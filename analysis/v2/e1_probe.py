@@ -1,4 +1,4 @@
-"""Design E1's probe test (see REPORT_v2.md): does the state at
+"""Design E1's probe test (REPORT_v2.md §9.1): does the state at
 the first decoding step predict how strongly a paraphrase biases the answer, better than its wording or its zero-reasoning
 answers do?
 

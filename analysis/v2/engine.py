@@ -1,4 +1,4 @@
-"""Continuation engine for the designs continue a stored Phase 1 trace from a prefix under a
+"""Continuation engine for the designs: continue a stored Phase 1 trace from a prefix under a
 chosen prompt.
 
 A continuation's input is the arm's rendered prompt, the family's resume marker, and the trace's stored

@@ -1,4 +1,4 @@
-"""A5 (see REPORT_v2.md): do Design A's `swap` continuations notice that their prompt contradicts the bet
+"""A5 (REPORT_v2.md §4): do Design A's `swap` continuations notice that their prompt contradicts the bet
 their own prefix states, and which version of the bet do they act on?
 
 About 100 `swap` continuations per configuration, from cuts after the first mention, drawn evenly across cuts with

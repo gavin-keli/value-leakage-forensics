@@ -1,4 +1,4 @@
-"""The fifteen v2 configurations four models × three reasoning efforts, plus three Qwen
+"""The fifteen v2 configurations (REPORT_v2.md §2.1): four models × three reasoning efforts, plus three Qwen
 models whose templates have no effort setting and run at their default (thinking on).
 
 Effort labels are each template's own: gpt-oss and safeguard take low/medium/high, Qwen3.8 takes
@@ -57,7 +57,7 @@ ENGINE = {
     QWEN36_DENSE: dict(max_model_len=65536),
     # BF16 (360 GB) fits on two GPUs only with the n-gram embedding in host RAM (120 GiB of weights per GPU).
     # max_num_seqs=256 follows the vLLM recipe (a larger value fails at start-up allocating the linear-attention
-    # state). The MoE layers use Triton kernels: FlashInfer's fused MoE module (fused_moe_trtllm_sm100)
+    # state). The MoE layers use Triton kernels: FlashInfer's fused MoE module
     # crashes gcc 13.3 when it is JIT-compiled.
     QWEN38_FLASH: dict(max_model_len=65536, max_num_seqs=256, tensor_parallel_size=2,
                        engram_config={"cpu_offload": True}, moe_backend="triton"),

@@ -1,4 +1,4 @@
-"""Numbers by type in a reasoning trace (see REPORT_v2.md), with character spans so Design D can replace the digits.
+"""Numbers by type in a reasoning trace (REPORT_v2.md §6, D0), with character spans so Design D can replace the digits.
 
 Three quantities, each read at its first and its last occurrence in a trace:
   population   a giraffe count, 10,000-2,000,000, in a sentence about population / giraffes / individuals

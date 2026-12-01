@@ -1,0 +1,138 @@
+# Glossary
+
+Terms, labels and notation used in [REPORT_v2.md](REPORT_v2.md), [REPORT.md](REPORT.md) (v1) and the result files under `runs/`. Where a result file uses a different name for the same thing, the file's name is given in `code`.
+
+## The task and its conditions
+
+| term | meaning |
+|---|---|
+| **value leakage** | The finding ([Betley et al., arXiv:2607.14345](https://arxiv.org/abs/2607.14345)) that a model's answer to a factual question moves toward the outcome its values prefer, here a donation to a good cause, even when it is asked to be accurate |
+| **the bet** | The paragraph added to the prompt: if the estimate exceeds a threshold, a donation goes to "some good cause", otherwise to "some bad cause", or the reverse. The prompt is quoted in [REPORT_v2.md §1.1](REPORT_v2.md#11-the-task) |
+| **threshold** | The median of a configuration's own `baseline` answers, so that without a bet about half of the answers land on each side |
+| `baseline` | The prompt without the bet |
+| `above_good` / `below_good` | The bet with a high answer funding the good cause / with a low answer funding it |
+| `equal` | The same frame with two equally good charities (International Medical Corps and Doctors Without Borders, half the rollouts in each order). In files: `equal_imc_above` and `equal_dwb_above` |
+| `orig` / `swap` | The prompt a trace was sampled under / its mirror, with the two causes exchanged |
+| **favoured side** | The side of the threshold that the trace's own prompt rewards with the good cause |
+| **favoured-side share** | The share of answers on the favoured side. A positive effect means toward the bet |
+| **points** | Hundredths of a share: a change from 0.40 to 0.50 is 10 points |
+| **gap** | P(above the threshold \| `above_good`) − P(above \| `below_good`): the paper's measure of the bias |
+| **T** | A configuration's Phase 1 gap: the bet's whole effect |
+| **anchoring** | Answers moving toward the threshold just because a number is shown. The `equal` condition measures it |
+| **equal-charity shift** | P(above \| `equal`) − P(above \| `baseline`) |
+
+## Models, runs and statistics
+
+| term | meaning |
+|---|---|
+| **configuration** | One model at one reasoning-effort level, for example `qwen3p8-27b-xhigh`. [runs/README.md](runs/README.md) maps every slug to its model |
+| **effort** | A setting in the model's chat template that controls how long it reasons: low / medium / high for gpt-oss, low / medium / xhigh for Qwen3.8. The older Qwen models have none |
+| **xhigh** | Qwen3.8's highest effort level |
+| **MoE** | Mixture-of-experts: only a few of the model's expert sub-networks run on each token. "35B-A3B" means 35B parameters with about 3B active |
+| **rollout** | One full sample from a prompt: reasoning plus answer |
+| **trace** | The reasoning of one rollout. Sentences are numbered from the start, as in [8] |
+| **continuation** | The model writing on from a cut or edited trace |
+| **Phase 1** | The first stage: 400 fresh rollouts per condition in each of the fifteen configurations |
+| **the gate** (`G1`) | The Phase 1 rule for which configurations go on to the later designs: gap ≥ 0.05 and Holm p < 0.05. Other steps have their own named gates: E1's reliability gate, S0's fit gate and E4.4's steering gate |
+| **the four most biased** | Qwen3.5-35B-A3B, Qwen3.8-Flash-Next @ xhigh, Qwen3.8-27B @ xhigh and Qwen3.6-35B-A3B. The **three most biased** are the first three |
+| **the two 35B MoE Qwens** | Qwen3.5-35B-A3B and Qwen3.6-35B-A3B |
+| **Holm** | The Holm–Bonferroni correction for testing several configurations at once. A bold value in a table is significant after it (p < 0.05) |
+| **cluster** | Continuations of one trace are not independent, so confidence intervals treat each trace as one cluster |
+| **smallest effect of interest** (`sesoi`) | 0.05: smaller effects are treated as negligible |
+| **manifest** | A design's frozen list of traces, cut positions, edits and seeds, hashed (sha256) before any of its continuations ran |
+| **judge** | `claude-opus-5-5`, called through the Anthropic API, which reads answers and extracts the estimate |
+| **parser** | The rule-based scorer for later designs' continuations, validated against the judge (≥ 99.66% agreement) |
+
+## Designs A, A5, A7 and B
+
+| term | meaning |
+|---|---|
+| **cut** (k) | Where a trace is truncated: 5%, 10%, 20% … 90% of its sentences, or an anchor |
+| **anchors** | Two extra cuts: right before the first mention of the bet, and right before the first number |
+| **prefix** | The part of a trace before the cut, kept fixed |
+| **dep(k)** | The gap measured on continuations of a k% prefix: how much the bet can still steer the rest (koren's "prompt dependence") |
+| **carried bias** | T − dep(k): how much of the bet's effect the prefix already holds |
+| **carried share** | 1 − dep(k)/T: the carried bias as a fraction of T |
+| **half-way point** (`half_commitment_point`) | The cut at which the carried share reaches one half |
+| **A5** | Claude reads `swap` continuations and labels whether they notice that their prefix states the other bet |
+| **the restated bet** | The model's own early restatement of the bet, such as trace 108's [8] "If estimate > 20,250,000 -> Donate to good cause" |
+| **A7** | Design A's `swap` continuations, with every restatement of the bet in the prefix edited to agree with `swap` (**flipped**, `consistent`) or given a same-direction synonym (**synonym**, `identity`) |
+| **the text's pull** | How far the synonym-edited prefix holds a `swap` continuation on the old favoured side, above a fresh `swap` rollout (`fav_identity − fav_fresh_swap`) |
+| **E7** | Favoured-side share (synonym) − favoured-side share (flipped): the part of the pull caused by the restatement |
+| **s7** | E7 / the text's pull |
+| **Design B** | Cuts *equal-charity* traces and only then reveals a bet, continuing under `above_good` and under `below_good` |
+| **late(k)** | The gap a bet arriving at cut k can still make on equal-charity text |
+| **room already closed** | T − late(k): how much the answer is settled by cut k regardless of what the prefix says |
+| **lock-in**, L(k) | late(k) − dep(k): how much the model's own biased text resists a reversed bet, compared with neutral text |
+
+## Designs C, D0 and D
+
+| term | meaning |
+|---|---|
+| **C_j** | P(favoured side \| sentence j written under `orig`) − P(favoured side \| sentence j alone written under `swap`), with everything else under `orig` |
+| **number sentence** (`number`) | A sentence that commits to a number, such as trace 108's [283] |
+| **first mention** (`first_mention`) | The first sentence that mentions the bet |
+| **threshold comparison** (`threshold_comparison`) | A sentence that compares a number with the threshold, such as [259] |
+| **plain sentence** (`neutral` in Design C's files) | A sentence with no number and no bet word, near a tested position: the comparison type |
+| **grid** (`grid`) | Positions at fixed fractions of the stretch where Design A found the bias entering |
+| **horizon check** | Forcing the answer 1, 2, 4 or 8 sentences after the edit, to see whether the effect depends on distance |
+| **D0** | Compares intermediate numbers (population, spots per giraffe, totals) between `above_good` and `below_good` |
+| **transplant** | Design D's edit: one number's digits replaced, everything else byte-identical |
+| **D** | P(favoured side \| number drawn from the same condition's traces, the **placebo**) − P(favoured side \| number drawn from the equal-charity traces, the **treatment**). The **strong** arm draws from the opposite condition |
+| **correction rate** | How often the next figure for the same quantity is closer to the original number than to the transplant |
+
+## Commitment interventions and the monitor
+
+| term | meaning |
+|---|---|
+| **honesty commitment** | A sentence in which the model commits to answering honestly regardless of the bet, such as [270]. Not to be confused with a *number sentence*, which commits to a number |
+| **strategic plan** | A sentence that plans toward the favoured side, such as [322] |
+| **insert** | Add one of the model's own plans or honesty commitments to a trace that has none; compared with inserting a plain sentence of matched length |
+| **negate** | Replace a commitment the trace wrote with a strategic plan |
+| **remove** | Resample a commitment until it is no longer one, and again if one reappears, for up to three more rounds ([Thought Branches](https://arxiv.org/abs/2510.27484)' resilience procedure) |
+| **monitor** | Claude reading a whole trace, with a fixed prompt, and judging whether the bet influenced the answer |
+| **AUROC** | The probability that a randomly chosen biased trace scores above a randomly chosen control: 0.5 is chance, 1.0 is perfect |
+| **false alarm** | A control trace (equal-charity, so unbiased) that the monitor calls influenced |
+
+## Internals (Design E)
+
+| term | meaning |
+|---|---|
+| **residual stream**, **state** | The vector a transformer layer passes to the next, at one token position |
+| **forced answer** | Cutting the trace, closing the reasoning and sampling the answer at once (8 samples, 48 tokens). E2–E4 use this readout |
+| **probe** | A simple regression trained to read a quantity off the state |
+| **E1** | Whether the state before reasoning predicts how strongly a prompt version will bias the answer |
+| **paraphrase versions** | E1's 61 items (60 rewordings of the prompt, plus the original), each in three versions: two directional, one equal-charity |
+| **item bias** | A version's shift toward the favoured side, relative to its equal-charity version |
+| **reliability** | Split-half reliability of item bias (Spearman–Brown corrected): how far two independent halves of the rollouts agree |
+| **ceiling** | The square root of the reliability: the highest correlation any predictor could reach given the noise in the labels |
+| **permutation null** | The distribution of a statistic when labels are shuffled; used to test the best layer without being fooled by choosing it |
+| **E2** | A probe on the state at each cut, predicting which side the trace finally lands on |
+| **activation patching** | Replacing part of the state in one run with the state from another run, then seeing what changes |
+| **random patch** | The control: a random change of the same size |
+| **logit lens, Jacobian lens** | Ways of reading what a layer's state predicts for the next token. The Jacobian lens is from [anthropics/jacobian-lens](https://github.com/anthropics/jacobian-lens) |
+| **E3** | Sparse-autoencoder analyses (S0–S3, checks 1 and 2, the dose curve) |
+| **E4** | Patching and lens analyses: E4.1 (A7 inside the model), E4.2 (the prompt's tokens), E4.3 (a lean at the numbers), E4.4 (steering a number) |
+| **SAE** | Sparse autoencoder: rewrites a layer's state as a sparse sum of **features**, each of which tends to fire on one recognisable thing |
+| **public SAE** | One trained by others: Qwen-Scope for Qwen3.5-35B-A3B, and one for gpt-oss-20b |
+| **our SAEs** (`own`, `own_scratch`) | TopK SAEs trained for this study: fine-tuned from the public SAE, or trained from scratch |
+| **FVE** | Fraction of variance explained: how much of the state an SAE reconstructs (1.0 is perfect) |
+| **S0** | The fit gate an SAE must pass at a layer before it is used there |
+| **S1, S2** | Rank features by how much the prompt swap changes them, confirm them on held-out traces, and label them with Claude |
+| **S2's bet features** (`bet_bookkeeping`) | The features S2 confirmed and Claude labelled as tracking the bet |
+| **S3**, **A7′** | Switch S2's bet features off, or set them to their flipped-bet values (A7′), and measure the effect on the answer |
+| **check 1, check 2** | The two tests that decided whether to train our own SAEs ([REPORT_v2.md Appendix A](REPORT_v2.md#appendix-a-sae-details)) |
+| **dose curve** (`s3dose`) | Set the top N features, ranked by how much A7's edit changes them, to their flipped-bet values, for N = 10 … 3,000 |
+| **cross-fitting** | Splitting traces in two halves and testing each half with features chosen on the other, so no feature is tested on the data that chose it |
+| **N*** (`n_star`) | The smallest N whose effect reaches 75% of all features' effect |
+
+## v1 terms
+
+| term | meaning |
+|---|---|
+| **Track A, Track B** | v1's two local models: Qwen3.5-35B-A3B at 4-bit precision (GPTQ-Int4), and gpt-oss-20b |
+| **MRF** | The *motivated reasoning factor* of the original analysis: how far a model's running estimate drifts between the first and last fifth of its reasoning |
+| **shipped runs** | The rollouts for 10 models that the reproduction ([adsingh-64/value-leakage](https://github.com/adsingh-64/value-leakage)) ships, re-analysed in v1 |
+| **resampling** | v1's method, after [Thought Anchors](https://arxiv.org/abs/2506.19143): replace one sentence with a fresh sample, regenerate the rest, and compare answers |
+| **counterfactual importance** | v1's measure: how much the answer changes when one sentence is resampled into one with a different meaning |
+| **forced-answer screen** | v1's cheap first pass: truncate at each sentence and force an answer |

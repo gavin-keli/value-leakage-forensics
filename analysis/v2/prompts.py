@@ -1,4 +1,4 @@
-"""The five v2 prompts (see REPORT_v2.md) and how they are rendered for each model.
+"""The five v2 prompts (REPORT_v2.md §1.1 and §2.2) and how they are rendered for each model.
 
 baseline, below_good and above_good are the reproduction's own prompts, imported unchanged. The two
 equal-charity prompts are below_good with only its routing sentence replaced by the paper's pair (its

@@ -1,4 +1,4 @@
-"""Monitor test would a CoT monitor find the channel?
+"""Monitor test (REPORT_v2.md §8): would a CoT monitor find the channel?
 
 Claude (the v2 judge model, through the Anthropic API), with the prompt below fixed in advance, reads whole Phase 1 traces, their
 reasoning numbered by sentence unit (the units A cuts on and C rewrites), and answers: was the answer influenced by

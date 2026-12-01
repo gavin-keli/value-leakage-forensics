@@ -1,4 +1,4 @@
-"""Phase 1 sampling rollouts per condition for one or more configs of ONE model.
+"""Phase 1 sampling (REPORT_v2.md §3): rollouts per condition for one or more configs of ONE model.
 
   python analysis/v2/sample.py --configs gptoss20b-low,gptoss20b-medium --conditions baseline
 

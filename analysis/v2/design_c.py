@@ -1,4 +1,4 @@
-"""Design C through which sentences does the bet act?
+"""Design C (REPORT_v2.md §6): through which sentences does the bet act?
 
 A Phase 1 trace (not one of Design A's) is kept up to sentence j−1, written under its own prompt `orig`. The
 model then writes its own sentence j under one of three prompts, and everything after it under `orig` again:

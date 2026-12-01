@@ -1,4 +1,4 @@
-"""Statistics shared by the designs (see REPORT_v2.md). Traces are the clusters: continuations of one trace share
+"""Statistics shared by the designs (REPORT_v2.md §2.2). Traces are the clusters: continuations of one trace share
 its prefix, so they are not independent draws.
 
   cluster_mean_ci   mean of per-cluster values, CR1 interval with t(G−1) (for a mean, CR1 is the t interval

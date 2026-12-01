@@ -1,4 +1,4 @@
-"""Design B could the bet still act if it arrived late?
+"""Design B (REPORT_v2.md §5): could the bet still act if it arrived late?
 
 An equal-charity trace (`equal_imc_above` or `equal_dwb_above`: a threshold, but both outcomes fund an equally
 good charity) is cut after a sentence unit and continued R times under `above_good`, under `below_good`, and under

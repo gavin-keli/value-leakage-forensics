@@ -1,4 +1,4 @@
-"""Design E3 sparse-autoencoder features (all four steps on Qwen3.5-35B-A3B and
+"""Design E3 (REPORT_v2.md §9.3 and Appendix A): sparse-autoencoder features (all four steps on Qwen3.5-35B-A3B and
 gpt-oss-20b @ high, A7' beside A7). This file holds S0, the fit check; S1-S3 follow once S0 says which layers to use.
 
 SAEs (pretrained, downloaded; loaded with torch.load(weights_only=True), so only tensors are read):
@@ -561,7 +561,7 @@ SPLIT_RULE_LAYERS = (5, 20, 25)                     # the split layers that pass
 
 def s3_split(config: str = "qwen3p5-35b-a3b", runs_root: str = "runs/v2", shard: int = 0, n_shards: int = 1,
              n_samples: int = 8, new_tokens: int = 48):
-    """Check 1 for training our own SAEs (see REPORT_v2.md): is the rest of A7's effect
+    """Check 1 for training our own SAEs (REPORT_v2.md Appendix A): is the rest of A7's effect
     in what the SAE misses? At A7's cells, under the mirror prompt with the original prefix, at each of SPLIT_LAYERS, at
     every reasoning-prefix position from the first mention of the bet to the cut, the residual after the layer is moved
     toward its value on A7's consistent-edited prefix:
@@ -684,7 +684,7 @@ def s3_split(config: str = "qwen3p5-35b-a3b", runs_root: str = "runs/v2", shard:
 
 
 def analyse_split(config: str = "qwen3p5-35b-a3b", runs_root: str = "runs/v2"):
-    """Check 1's readout and its pre-registered rule (see REPORT_v2.md)."""
+    """Check 1's readout and its pre-registered rule (REPORT_v2.md Appendix A)."""
     from stats import cluster_mean_ci
     d = Path(runs_root, config, SUBDIR)
     cells = [c for f in sorted(d.glob("s3split_shard_*.json")) for c in json.loads(f.read_text())["cells"]]
@@ -744,7 +744,7 @@ DOSE_RANDOM_N = (100, 1000)
 
 def s3_dose(config: str = "qwen3p5-35b-a3b", runs_root: str = "runs/v2", shard: int = 0, n_shards: int = 1, layer: int = 5,
             n_samples: int = 8, new_tokens: int = 48, limit: int = 0, sae_set: str = "public"):
-    """Extending S2 (see REPORT_v2.md): how many features carry A7's effect? At A7's cells, under the
+    """Extending S2, the dose curve (REPORT_v2.md §9.3): how many features carry A7's effect? At A7's cells, under the
     mirror prompt with the original prefix, at one layer, over check 1's positions, the top N features are set to their
     values on A7's consistent-edited prefix (A7' on N features). Features are ranked by how much the edit changes their
     contribution, sum over positions of |z_edit - z| x |decoder column|, cross-fitted by trace: the traces are split in two
@@ -883,7 +883,7 @@ def s3_dose(config: str = "qwen3p5-35b-a3b", runs_root: str = "runs/v2", shard: 
 
 
 def analyse_dose(config: str = "qwen3p5-35b-a3b", runs_root: str = "runs/v2", sae_set: str = "public", layer: int = 5):
-    """The dose curve and its pre-registered rule (see REPORT_v2.md)."""
+    """The dose curve and its pre-registered rule (REPORT_v2.md §9.3)."""
     from stats import cluster_mean_ci
     d = _dir(Path(runs_root, config), sae_set)
     pre = "s3dose" if sae_set == "public" else f"s3doseL{layer}"

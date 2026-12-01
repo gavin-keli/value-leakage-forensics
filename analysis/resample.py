@@ -13,7 +13,7 @@ Cost control: the base set at position k is the same generation set as the treat
 source at position k+1. So we generate R continuations once per UNIQUE cut offset and
 reuse them, rather than 2R per position.
 
-Adaptations to this experiment (see analysis/PLAN.md section 4):
+Adaptations to this experiment (see REPORT.md §3):
   - outcome is binary Y = 1[estimate > threshold] -> Bernoulli KL, comparable to the paper
   - meaning split is numeric-aware: sentence embedders rate "2,200" vs "1,200" at ~0.97
     cosine though it halves the answer, so numeric units split on the committed value

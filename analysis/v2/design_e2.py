@@ -1,4 +1,4 @@
-"""Design E2 can a probe read the eventual side from the state after sentence k, before the text does?
+"""Design E2 (REPORT_v2.md §9.2): can a probe read the eventual side from the state after sentence k, before the text does?
 
 States come from activations.py e2 (runs/v2/<config>/design_e2/<condition>.npz): the residual at the end of each of a
 Phase 1 trace's first 10 sentence units, and at the forced-answer position after each, at 16 layers.
