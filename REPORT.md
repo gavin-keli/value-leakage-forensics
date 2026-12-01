@@ -2,6 +2,13 @@
 
 **A replication and extension of the value-leakage experiment.**
 
+> **Status: superseded in part by [REPORT_v2.md](REPORT_v2.md).** v2 changes which incentive the model sees, rather than its text, and revises this report as follows:
+> - **§5.3, "parameter choices carry the bias": retracted.** Number sentences carry no more of the bet than plain ones, no intermediate number moves with the bet, and transplanted numbers are corrected back (v2 §6).
+> - **§6, "honesty commitments are inert": holds in six of v2's seven configurations, but not in Qwen3.5-35B-A3B,** where an inserted commitment lowers the bias by 10 points (v2 §7).
+> - **§5.1, "nothing before reasoning": extended** to the internal state (v2 §9.1).
+>
+> The re-analysis of the shipped runs (§2) and the method findings (§3–§4) are not revisited. Terms are defined in [GLOSSARY.md](GLOSSARY.md).
+
 > Every number here is traceable to a file listed in Appendix B, and the code that produced
 > each one is named there too. Two open-weight models were run end to end; where they
 > disagree, both results are reported.
@@ -1094,17 +1101,16 @@ unmodified, so the merge can be re-run and checked against `counterfactual_all.j
 | `runs/v1/*/forced_answer_k-1_v3.json` | pre-reasoning tilt and anchoring, 200/condition (§5.1) |
 | `runs/v1/*/screen.json`, `screen_analysis.json` | forced-answer curves, divergence points, position nominations (§5.2) |
 | `runs/v1/*/counterfactual*.json`, `counterfactual_analysis.json` | per-position counterfactual importance and class tables (§5.3, §5.4) |
-| `runs/local-gpt-oss-*/counterfactual_R100.json` | gpt-oss at the paper's density, 23,000 continuations (§5.3) |
-| `runs/local-qwen3p5-*/counterfactual_all.json` | Qwen3.5 merged to 78/77 positions per arm (§4.1) |
-| `runs/local-qwen3p5-*/disavowal_{below,above}_big.json`, `disavowal_analysis.json` | the disavowal test and its matched controls, 72 vs 64 units (§6.1) |
-| `runs/local-qwen3p5-*/disavowal_{below,above}.json` | **superseded.** The first pass at 20 positions per arm, whose result is retracted in Appendix A entry 1. Kept for the record; not the source of any number in §6.1 |
+| `runs/v1/local-gpt-oss-*/counterfactual_R100.json` | gpt-oss at the paper's density, 23,000 continuations (§5.3) |
+| `runs/v1/local-qwen3p5-*/counterfactual_all.json` | Qwen3.5 merged to 78/77 positions per arm (§4.1) |
+| `runs/v1/local-qwen3p5-*/disavowal_{below,above}_big.json`, `disavowal_analysis.json` | the disavowal test and its matched controls, 72 vs 64 units (§6.1) |
+| `runs/v1/local-qwen3p5-*/disavowal_{below,above}.json` | **superseded.** The first pass at 20 positions per arm, whose result is retracted in Appendix A entry 1. Kept for the record; not the source of any number in §6.1 |
 | `runs/v1/*/segments_*.json` | sentence/unit segmentation with offsets and tags |
 | `runs/v1/*/trajectory_retry_report.json` | judge-null recovery per condition (§2.4) |
 | `analysis/pre_retry/` | as-shipped `factor.json` for every run, before the judge repair |
 | `analysis/positions_*.json` | frozen position plans — a-priori and exploratory ledgers kept separate |
 | `analysis/horizon_curve.json` | separation vs reasoning remaining after the cut, pooled and per-configuration (§4.3) |
 | `analysis/parser_validation.json` | regex-vs-judge agreement before and after the parser repair (§4.5) |
-| `analysis/PLAN.md`, `analysis/STATUS.md` | plan of record and running status log |
 
 Key scripts: `local_gen.py` (sampling with per-family CoT splitting), `segment.py` (units +
 offsets + tags), `screen.py` (forced-answer screen), `resample.py` (counterfactual importance),

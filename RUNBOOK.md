@@ -1,6 +1,8 @@
-# Runbook
+# Runbook (v1)
 
-Every experiment in this repository, in the order the argument needs them rather than the order
+> **Scope: v1 only.** This runbook covers the experiments in [REPORT.md](REPORT.md). For v2 ([REPORT_v2.md](REPORT_v2.md)), see [REPRODUCE_v2.md](REPRODUCE_v2.md).
+
+Every v1 experiment in this repository, in the order the argument needs them rather than the order
 they were run. For each one: what it is, why it exists, how it was done, the command that
 produced the artefact, the files it reads and writes, and the result it supports.
 
