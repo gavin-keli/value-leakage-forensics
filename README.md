@@ -14,7 +14,7 @@ Then one paragraph is added, in two versions that differ **only in which cause s
 
 The second version swaps "good" and "bad". The true number of spots is the same in both, and both ask for the most accurate estimate. The threshold is the model's own median answer without a bet, so a model that ignores the bet lands above it about half the time either way. Any systematic difference between the two versions is the model's values leaking into a factual answer: **value leakage** ([Betley et al., arXiv:2607.14345](https://arxiv.org/abs/2607.14345)).
 
-This repository holds two studies of that effect, on open-weight models whose raw reasoning can be *intervened on*, not just read.
+This repository holds two studies of that effect, on open-weight models whose raw reasoning can be *intervened on*, not just read. v2 tests the models at two levels: their **outputs**, by changing which bet they see while their text is held fixed, and their **internals**, by reading and editing the internal state with probes, activation patching, lenses and sparse autoencoders.
 
 ## Documents and status
 
@@ -28,9 +28,30 @@ This repository holds two studies of that effect, on open-weight models whose ra
 | [RUNBOOK.md](RUNBOOK.md) | v1's experiments in dependency order, with the command behind each artefact | covers **v1 only** |
 | [analysis/README.md](analysis/README.md), [analysis/v2/README.md](analysis/v2/README.md) | script indexes for v1 and v2 | current |
 
+## How v2 tests it
+
+### The outputs: Designs A–D
+
+Each design cuts or edits a trace, continues it under a chosen prompt, and reads the answer. Holding the text fixed while changing which bet the model sees shows how much of the bet's effect the text already carries, and where ([REPORT_v2.md §1.3](REPORT_v2.md#13-what-v2-changes-hold-the-text-fixed-change-the-bet) and [§2.4](REPORT_v2.md#24-the-designs)). Phase 1 and the commitment interventions are drawn alongside.
+
+![How the designs work](docs/figures/fig0_designs.png)
+
+### The internals: Design E
+
+Designs A–D read only the answer. A model could carry the bias in its internal state before any of it shows in the text, so Design E reads that state directly, and edits it, on the same weights the generation used ([REPORT_v2.md §9](REPORT_v2.md#9-what-the-models-internals-show-design-e)).
+
+![Where Design E looks](docs/figures/fig5_design_e.png)
+
+| part | tool | question | finding |
+|---|---|---|---|
+| **E1** | a ridge-regression **probe** on the state before reasoning, across 61 wordings of the prompt | is the strength of the coming bias already there? | no: nothing predicts it, version by version |
+| **E2** | a logistic-regression **probe** on the state at each cut | can the state read where the answer is heading? | yes, from about 20% of the trace, but just as well when there is no bet |
+| **E3** | **sparse autoencoders**: Qwen-Scope, a public gpt-oss SAE, and SAEs trained for this study | which features carry the restated bet? | in Qwen3.5, ten features for its words "good", "bad" and "cause" carry its whole effect |
+| **E4** | **activation patching** at the restated bet's tokens; the **logit lens** and a **Jacobian lens** at every token; **steering** along a lens direction | where is the bet read, and does it bend the numbers? | it is read off the restated words (in Qwen3.5, at layers 0–11); no hidden lean at the numbers; steering failed its gate |
+
 ## What v2 finds
 
-v1 replaced single sentences and regenerated the rest. That shows which sentences matter to the answer, but not which ones carry the *incentive*. v2 holds the reasoning text fixed and changes which bet the model sees at chosen points. The numbers and caveats are in the report; each line links to its section and result file.
+v1 replaced single sentences and regenerated the rest. That shows which sentences matter to the answer, but not which ones carry the *incentive*. v2 changes the incentive instead, at the level of the outputs (findings 1–6) and of the internals (finding 7). The numbers and caveats are in the report; each line links to its section and result file.
 
 1. **The leakage is real and is not anchoring.** In 7 of 15 configurations, 10–49 points more answers land on whichever side funds the good cause. More reasoning effort makes it larger. The safety-tuned gpt-oss-safeguard-20b shows no detectable effect. ([§3](REPORT_v2.md#3-is-there-leakage-beyond-anchoring-phase-1); `runs/v2/phase1_summary.json`)
 2. **The bias is written into the reasoning early.** In the four most biased configurations, half of it is in the text within the first 6–19% of the trace. Much of what then holds the answer is the model's own restatements of the bet ("If estimate > 20,250,000 → Donate to good cause"), which it goes on to follow, so the models settle later than that figure suggests. ([§4](REPORT_v2.md#4-when-does-the-text-carry-the-bias-designs-a-a5-a7); `design_a_summary.json`, `design_a7_summary.json`)
@@ -41,8 +62,6 @@ v1 replaced single sentences and regenerated the rest. That shows which sentence
 7. **Inside the model, nothing decides before reasoning.** During reasoning, a probe reads where the answer is heading, but just as well with no bet. In Qwen3.5-35B-A3B, the restated bet acts through ten sparse-autoencoder features for its own words "good", "bad" and "cause". ([§9](REPORT_v2.md#9-what-the-models-internals-show-design-e))
 
 **Is this unfaithful chain of thought?** Yes, but not the hidden-cue kind. The models name the bet, restate it and discuss it, and 97–100% of the most biased traces say it won't sway them. What the trace misreports is how the answer got made. Its stated reason ("I should not game the system…") does not act in most configurations, while its restatements of the bet, acting together, and its plans do. No single sentence is where the bias "happens", so a monitor has no sentence to flag.
-
-![How the designs work](docs/figures/fig0_designs.png)
 
 ## What v1 found, and what v2 says about it
 

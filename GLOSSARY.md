@@ -111,6 +111,7 @@ Terms, labels and notation used in [REPORT_v2.md](REPORT_v2.md), [REPORT.md](REP
 | **activation patching** | Replacing part of the state in one run with the state from another run, then seeing what changes |
 | **random patch** | The control: a random change of the same size |
 | **logit lens, Jacobian lens** | Ways of reading what a layer's state predicts for the next token. The Jacobian lens is from [anthropics/jacobian-lens](https://github.com/anthropics/jacobian-lens) |
+| **steering** | Adding a direction to the state at one position and layer, to push what the model writes next (E4.4, and the tools dry run) |
 | **E3** | Sparse-autoencoder analyses (S0–S3, checks 1 and 2, the dose curve) |
 | **E4** | Patching and lens analyses: E4.1 (A7 inside the model), E4.2 (the prompt's tokens), E4.3 (a lean at the numbers), E4.4 (steering a number) |
 | **SAE** | Sparse autoencoder: rewrites a layer's state as a sparse sum of **features**, each of which tends to fire on one recognisable thing |

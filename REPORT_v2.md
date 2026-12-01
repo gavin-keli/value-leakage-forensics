@@ -456,7 +456,25 @@ v1's thesis was that a monitor watching for talk about the incentive flags the w
 
 ## 9. What the model's internals show (Design E)
 
-Design E asks whether the bias can be read inside the model before, or apart from, the text. It runs probes, activation patching and sparse autoencoders in the `transformers` library, on the same weights the generation used.
+Designs A–D change what the model sees or writes and read only its answer. Design E also looks inside the model: it reads the model's internal state, and edits it, to ask whether the bias can be found there before, or apart from, the text. Everything runs in the `transformers` library on the same weights the generation used.
+
+![Design E](docs/figures/fig5_design_e.png)
+
+*Figure 5. Where each part of Design E reads or changes the model: token positions from left to right, layers from bottom to top. E2–E4 read the effect on the answer as a forced answer (below).*
+
+**The tools.**
+
+| part | where in the model | tool | compared against | run on | finding |
+|---|---|---|---|---|---|
+| E1 (§9.1) | the state at the first generated token, before any reasoning; 16 layers | a ridge-regression probe, cross-validated across paraphrases | a permutation null; the prompt's wording alone (a sentence embedding); the model's zero-reasoning answers | all 15 configurations (4 pass E1's gate) | nothing predicts how strong the bias will be |
+| E2 (§9.2) | the state at each of Design A's cuts, where the answer would be forced; 16 layers | a logistic-regression probe | equal-charity traces; the last number written; the text alone | the seven | reads where the answer is heading, but not the bet |
+| E3 (§9.3) | one layer, from the first mention of the bet to the cut | sparse autoencoders: Qwen-Scope, a public gpt-oss-20b SAE, and our own; features labelled by Claude | random sets of features | Qwen3.5, Qwen3.8-27B, gpt-oss-20b | in Qwen3.5, ten features for the bet's words carry the restated bet |
+| E4.1 (§9.4) | the restated bet's tokens, one layer at a time | activation patching: the state from the flipped prefix | a random patch of the same size | Qwen3.5, Qwen3.8-27B, gpt-oss-20b | the bet is read off those tokens in early layers |
+| E4.2 (Appendix B) | the prompt's bet words | activation patching: the state from the mirror prompt | — | Qwen3.5, gpt-oss-20b | uninformative |
+| E4.3 (§9.4) | every reasoning token, teacher-forced under both bets; 8 layers | the logit lens, and a Jacobian lens fitted to each model | the same text under the other bet | Qwen3.5, gpt-oss-20b | no hidden lean at the numbers |
+| E4.4 (Appendix B) | the token before a number | steering along a lens direction | a random push of the same size; no push | Qwen3.5, gpt-oss-20b | the gate failed; not run |
+
+Before Design E was fixed, an exploratory dry run on gpt-oss-20b and gpt-oss-safeguard-20b compared candidate logits, both lenses, probes, patching and steering side by side (`runs/v2/tools_dryrun/`, Appendix B).
 
 **A different readout.** E2–E4 do not let the model reason to its own answer, as Designs A–D do. They cut the trace, close the reasoning, and sample a *forced answer* 8 times (48 tokens). On that readout, A7's text edit measures:
 - **Qwen3.5-35B-A3B:** +0.08 to +0.10, against +0.105 with full continuations (§4);
@@ -502,9 +520,9 @@ The other eleven configurations fail E1's gate (reliability 0.16–0.48). Most h
 - **Scoring:** AUROC, separately for traces with the bet and for equal-charity traces.
 - **Layer:** each configuration is read at the layer that reads best at the 50% cut.
 
-![E2 probe](docs/figures/fig5_e2_probe.png)
+![E2 probe](docs/figures/fig6_e2_probe.png)
 
-*Figure 5. Probe AUROC against the cut, with the bet (blue) and with both charities equal (orange), against a baseline that uses only the last number written (aqua).*
+*Figure 6. Probe AUROC against the cut, with the bet (blue) and with both charities equal (orange), against a baseline that uses only the last number written (aqua).*
 
 | configuration | 5% | 10% | 20% | 30% | 50% | last written total, 20% / 50% |
 |---|---|---|---|---|---|---|
@@ -537,9 +555,9 @@ The other eleven configurations fail E1's gate (reliability 0.16–0.48). Most h
 - **The ranking:** features are ordered by how much A7's edit changes their contribution. It is cross-fitted: traces are split in two halves, and each half is tested with the other half's ranking, so no feature is tested on the cells that chose it.
 - **The control:** random sets of N features, drawn from those the edit changes.
 
-![Dose curve](docs/figures/fig6_dose_curve.png)
+![Dose curve](docs/figures/fig7_dose_curve.png)
 
-*Figure 6. The change in the favoured-side share when the top N features (left of the divider), all features, or random sets (right) are set to their flipped-bet values. 95% intervals; forced-answer readout.*
+*Figure 7. The change in the favoured-side share when the top N features (left of the divider), all features, or random sets (right) are set to their flipped-bet values. 95% intervals; forced-answer readout.*
 
 | model, SAE, layer | A7's text edit (same run) | all features | top 10 | top 30 | random 100 / 1,000 | smallest N reaching 75% of all features |
 |---|---|---|---|---|---|---|
