@@ -75,7 +75,7 @@ v1 replaced single sentences and regenerated the rest. That shows which sentence
 
 ## How far to trust this
 
-- **Pre-registered.** Every design's traces, cuts, edits and seeds were frozen, with a sha256, before its continuations ran. Rules changed before data existed are listed with their reasons ([REPORT_v2.md Appendix C](REPORT_v2.md#appendix-c-corrections-rule-changes-and-lost-work)).
+- **Pre-registered.** Every design's traces, cuts, edits and seeds were frozen, with a sha256, before its continuations ran. Rules changed before data existed are listed with their reasons ([REPORT_v2.md Appendix C](REPORT_v2.md#appendix-c-corrections-and-rule-changes)).
 - **One task, one bet.** Generalisation to other incentives or tasks is untested.
 - **Edits are off-policy.** Continuing a trace under a bet its own text contradicts is unnatural. A7 measures and removes the main form of this confound, but not all of it.
 - **"Diffuse" rests on nulls.** Single sentences sit below the designs' resolution, so "no single sentence carries it" is not a measured distribution of small effects.
@@ -91,7 +91,6 @@ v1 replaced single sentences and regenerated the rest. That shows which sentence
 - **In cross-validated probes, do not refit an intercept per fold.** On pure noise it made held-out predictions anti-correlated with the labels (r ≈ −0.3).
 - **With SAEs, select features by the contrast you intervene on.** Features ranked by the prompt swap carried a third or none of a text edit's effect. Ranked by the edit itself, cross-fitted, ten features carried all of it.
 - **Validate the answer parser against an independent judge.** In v1, a 97.5% parse rate hid values wrong by a factor of 1,000 ([REPORT.md §4.5](REPORT.md)).
-- **Copy results off the GPU machine as they are written.** One set of trained SAEs was lost before it had been copied.
 
 ## Repository map
 

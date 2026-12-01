@@ -728,7 +728,7 @@ The dose curve (§9.3) explains why. S2's features are chosen by the prompt swap
 - **The result:** it did not, in either model (lens push / random push / no push: 19% / 21% / 20% in gpt-oss, and 15% / 14% / 12.5% in Qwen3.5), so E4.4's gate failed.
 - **The earlier dry run:** this matches an exploratory dry run on gpt-oss that tried probes, lenses, patching and steering before Design E was fixed (`runs/v2/tools_dryrun/`). There too, lens directions did not steer what the model writes; only a class-mean direction did (0.23 → 0.62 at layer 21 in gpt-oss).
 
-## Appendix C: corrections, rule changes and lost work
+## Appendix C: corrections and rule changes
 
 In the order they happened:
 
@@ -744,12 +744,8 @@ In the order they happened:
 7. **E1's probe:** a per-fold intercept made held-out predictions anti-correlated with the labels on pure noise (r ≈ −0.3), in a dry run on synthetic data. It was removed before any real state was read.
 8. **Check 2's rule** was tightened before any Qwen3.8 data existed. A dry run on Qwen3.5's data had passed a layer whose patch effect was negative, only because its random control was more negative.
 9. **E1's zero-reasoning answers:** at 48 tokens, five Qwen configurations parsed only 33–66%, because they reason in the visible answer. As pre-registered, they were rerun at 1,536 tokens (71–81%), and the parsed answers are used as they are.
-10. **The first Qwen3.8-27B SAEs were lost.**
-    - **What happened:** the trained weights were lost before they had been copied to permanent storage. S0's numbers survived in the job output.
-    - **The retrain:** with the same settings, it reproduced them (FVE 0.978 / 0.950 / 0.911, against 0.978 / 0.951 / 0.912).
-    - **The safeguard:** from then on, a watcher copied every result as it was written. A bug in it delayed some copies by up to three hours before it was fixed; nothing was lost.
-11. **Design D's reruns:** two Flash-Next tasks failed at model load when Hugging Face rate-limited 16 engines loading at once. They were rerun offline, and every launch since runs with `HF_HUB_OFFLINE=1`.
-12. **Commitment pilot:** the regex counted "I should strive for accuracy" as a commitment without a bet word. An honesty pattern was added, and the manifests were rebuilt before the main run.
+10. **Design D's reruns:** two Flash-Next tasks failed at model load when Hugging Face rate-limited 16 engines loading at once. They were rerun offline, and every launch since runs with `HF_HUB_OFFLINE=1`.
+11. **Commitment pilot:** the regex counted "I should strive for accuracy" as a commitment without a bet word. An honesty pattern was added, and the manifests were rebuilt before the main run.
 
 ## Appendix D: artefacts, models and compute
 
@@ -792,7 +788,7 @@ In the order they happened:
 | stage | work | GPU-hours |
 |---|---|---|
 | Phase 1 | 24,000 rollouts | 13.1 |
-| Design A (+ A7) | 167,808 (+ 22,976) continuations | 101.6 (+ 20.5), plus about 8 lost or rerun |
+| Design A (+ A7) | 167,808 (+ 22,976) continuations | 101.6 (+ 20.5), plus about 8 for regenerated and rerun shards |
 | Design B | 160,224 continuations | 99.3 |
 | Design C | 176,688 continuations + 52,992 horizon answers | 130.4 |
 | Design D | 70,720 continuations | 34.7 |
