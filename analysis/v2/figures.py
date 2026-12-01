@@ -174,7 +174,55 @@ def fig3_lockin():
            "Lock-in is significant only in the two 35B mixture-of-experts Qwen models; at high effort the room is simply closed.")
 
 
-def fig5_e2():
+def fig5_design_e():
+    """A schematic of Design E: where in the model (token position x layer) each part reads or intervenes."""
+    from matplotlib.patches import Patch, Rectangle
+    fig, ax = plt.subplots(figsize=(10, 4.6)); ax.set_facecolor(SURFACE); ax.axis("off")
+    ax.set_xlim(-0.9, 10.6); ax.set_ylim(-0.95, 1.95)
+    P0, P1, R0, R1, A0, A1 = 0.0, 2.1, 2.3, 9.0, 9.2, 10.0         # prompt, reasoning, answer
+    for x0, x1, name, xt in ((P0, P1, "prompt, with the bet", 1.05), (R0, R1, "reasoning", 7.2), (A0, A1, "answer", 9.6)):
+        ax.add_patch(Rectangle((x0, 0), x1 - x0, 1, facecolor="#f1f0ec", edgecolor=GRID, linewidth=1))
+        ax.text(xt, -0.08, name, ha="center", va="top", fontsize=8.4, color=INK)
+    ax.text(-0.15, 0.04, "first layer", ha="right", va="bottom", fontsize=7.4, color=INK2)
+    ax.text(-0.15, 0.96, "last layer", ha="right", va="top", fontsize=7.4, color=INK2)
+    cut = lambda fr: R0 + fr * (R1 - R0)
+    # E4.2: the prompt's routing tokens; E1: the first decoding step; E4.1: the restated bet's tokens
+    ax.add_patch(Rectangle((1.35, 0), 0.16, 1, facecolor=ORANGE, alpha=0.55, linewidth=0))
+    ax.add_patch(Rectangle((2.18, 0), 0.1, 1, facecolor=BLUE, alpha=0.85, linewidth=0))
+    ax.add_patch(Rectangle((2.62, 0), 0.16, 1, facecolor=ORANGE, alpha=0.85, linewidth=0))
+    # E3: SAE features at one layer, from the first mention of the bet to the cut
+    ax.add_patch(Rectangle((2.62, 0.2), cut(0.2) - 2.62, 0.08, facecolor=AQUA, alpha=0.9, linewidth=0))
+    # E2: the state at each of Design A's cuts
+    for fr in (0.05, 0.1, 0.2, 0.3, 0.5):
+        ax.plot([cut(fr)] * 2, [0, 1], color=BLUE, linewidth=1.4, linestyle=(0, (3, 2)))
+    # E4.3: lens readouts at number starts, at 8 layers
+    for xn in (cut(0.17), cut(0.42), cut(0.63), cut(0.8)):
+        ax.plot([xn] * 8, [0.06 + i * 0.125 for i in range(8)], linestyle="none", marker="s", markersize=3.6, color=YELLOW,
+                markeredgecolor=SURFACE, markeredgewidth=0.5)
+    # labels, staggered above the model, with leader lines
+    def label(xbar, xt, y, text, col):          # a leader from the mark (xbar) to the label (xt, y)
+        ax.plot([xbar, xbar, xt], [1.0, y - 0.12, y - 0.04], color=col, linewidth=0.8)
+        ax.text(xt, y, text, ha="center", va="bottom", fontsize=7.6, color=INK, linespacing=1.15)
+    label(1.43, 1.0, 1.5, "E4.2: patch the prompt's\nbet words", ORANGE)
+    label(2.23, 2.23, 1.12, "E1: probe the state\nbefore reasoning", BLUE)
+    label(2.7, 3.5, 1.5, "E4.1: patch the restated\nbet's tokens", ORANGE)
+    label(cut(0.3), cut(0.3), 1.12, "E2: probe the state at each cut", BLUE)
+    label(cut(0.63), cut(0.63), 1.5, "E4.3: lenses on every token;\nshown at number starts", YELLOW)
+    ax.plot([cut(0.12)] * 2, [0.2, -0.3], color=AQUA, linewidth=0.9)
+    ax.text(cut(0.12), -0.33, "E3: SAE features at one layer,\nfrom the first mention to the cut", ha="center", va="top", fontsize=7.6,
+            color=INK, linespacing=1.15)
+    ax.text((A0 + A1) / 2, 0.5, "forced\nanswer,\n8 samples", ha="center", va="center", fontsize=7.2, color=INK2, linespacing=1.15)
+    ax.legend(handles=[Patch(facecolor=BLUE, label="probes: read the state"),
+                       Patch(facecolor=ORANGE, label="patching: swap in the state from the other bet"),
+                       Patch(facecolor=AQUA, label="sparse autoencoders: features of the state"),
+                       Patch(facecolor=YELLOW, label="lenses: what each layer predicts next")],
+              loc="upper center", bbox_to_anchor=(0.5, 0.06), ncol=2, fontsize=7.8, frameon=False, labelcolor=INK)
+    finish(fig, "fig5_design_e.png", "Design E: reading and changing the model's internal state, not just its text",
+           "The model as token positions (left to right) by layers (bottom to top). Each mark shows where one part of Design E "
+           "reads or intervenes.")
+
+
+def fig6_e2():
     fracs = ["5", "10", "20", "30", "50"]
     fig, axes = plt.subplots(2, 4, figsize=(10, 5.2), sharex=True, sharey=True)
     for ax in axes.flat[len(SEVEN):]:
@@ -200,11 +248,11 @@ def fig5_e2():
     handles, labels = axes[0, 0].get_legend_handles_labels()
     axes.flat[-1].legend(handles, labels, loc="center", fontsize=8.5, frameon=False, labelcolor=INK)
     fig.tight_layout(rect=(0, 0, 1, 0.9))
-    finish(fig, "fig5_e2_probe.png", "Design E2: the internal state reads where the answer is heading, with or without a bet",
+    finish(fig, "fig6_e2_probe.png", "Design E2: the internal state reads where the answer is heading, with or without a bet",
            "A probe predicts the final side from the model's state at each cut. It reads equal-charity traces as well as biased ones.")
 
 
-def fig6_dose():
+def fig7_dose():
     curves = [
         ("Qwen3.5-35B-A3B, layer 5", [("public SAE (Qwen-Scope)", "qwen3p5-35b-a3b/design_e3/s3dose_summary.json", BLUE),
                                       ("our SAE, fine-tuned", "qwen3p5-35b-a3b/design_e3/own/s3doseL5_summary.json", ORANGE),
@@ -240,7 +288,7 @@ def fig6_dose():
         ax.legend(loc="lower left", fontsize=7.8, frameon=False, labelcolor=INK)
     axes[0].set_ylabel("change in the share of answers\non the bet's favoured side", color=INK2, fontsize=8.5)
     fig.tight_layout(rect=(0, 0, 1, 0.9))
-    finish(fig, "fig6_dose_curve.png", "Design E3: a handful of features carry the restated bet's whole effect",
+    finish(fig, "fig7_dose_curve.png", "Design E3: a handful of features carry the restated bet's whole effect",
            "95% intervals. In Qwen3.5 the top 10 features move the answer as much as all features do; in Qwen3.8-27B the effect "
            "is smaller and noisier. Random sets do not differ from zero.")
 
@@ -273,5 +321,5 @@ def fig4_sentences():
 
 
 if __name__ == "__main__":
-    for f in (fig0_designs, fig1_phase1, fig2_carried, fig3_lockin, fig4_sentences, fig5_e2, fig6_dose):
+    for f in (fig0_designs, fig1_phase1, fig2_carried, fig3_lockin, fig4_sentences, fig5_design_e, fig6_e2, fig7_dose):
         f()

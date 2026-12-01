@@ -212,7 +212,7 @@ python analysis/v2/sae_train.py train --model qwen3p5 --layers 5,10,15,20,25 \
 ### Figures (CPU)
 
 ```bash
-python analysis/v2/figures.py                                 # docs/figures/fig0..fig6
+python analysis/v2/figures.py                                 # docs/figures/fig0..fig7
 ```
 
 ## Where a step's choices are recorded
