@@ -269,7 +269,7 @@ def train(model: str, layers, own, general: str, tokens: float = 0, out_dir: str
             print(f"{model} step {step + 1:,}/{steps:,} ({tok_seen / 1e6:.1f}M tokens, {tok_seen / max(el, 1):,.0f} tok/s, "
                   f"own {seen_src['own'] / 1e6:.0f}M / general {seen_src['general'] / 1e6:.0f}M): {msg}", flush=True)
         if not smoke and step > 0 and step % (steps // 4) == 0:
-            for l in L:                                # written whole, then renamed, so a watcher never pulls half a file
+            for l in L:                                # written whole, then renamed, so a reader never sees half a file
                 torch.save(saes[l].state(scale[l]), ck / f".layer{l}.step{step}.pt.partial")
                 (ck / f".layer{l}.step{step}.pt.partial").replace(ck / f"layer{l}.step{step}.pt")
     for h in hs:

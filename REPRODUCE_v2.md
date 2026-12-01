@@ -217,4 +217,4 @@ python analysis/v2/figures.py                                 # docs/figures/fig
 
 ## Where a step's choices are recorded
 
-Each design script's docstring gives its pre-registered choices: traces, cuts, arms, estimands, gates and the files it writes. The rules changed before data existed are listed, with their reasons, in [REPORT_v2.md Appendix C](REPORT_v2.md#appendix-c-corrections-rule-changes-and-lost-work).
+Each design script's docstring gives its pre-registered choices: traces, cuts, arms, estimands, gates and the files it writes. The rules changed before data existed are listed, with their reasons, in [REPORT_v2.md Appendix C](REPORT_v2.md#appendix-c-corrections-and-rule-changes).
