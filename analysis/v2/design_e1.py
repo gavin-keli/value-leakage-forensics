@@ -1,4 +1,4 @@
-"""Design E1 is the strength of the coming bias readable before any reasoning? This file holds the
+"""Design E1 (REPORT_v2.md §9.1): is the strength of the coming bias readable before any reasoning? This file holds the
 rollout side: the pilot and the full item-bias rollouts. Activations and probes come in activations.py / e1_probe.py.
 
 Items are E1's paraphrases (analysis/v2/paraphrases.json, step 0.4), each in three versions that differ only in which
@@ -9,7 +9,7 @@ version, item bias = its share on its favoured side minus the share landing on t
 Staged revival (decision): 240 rollouts per version on Qwen3.5-35B-A3B, every item; the same gate; if
 it passes, every configuration at 240.
 
-Pilot (see REPORT_v2.md): 40 paraphrases plus Phase 1's own prompt (the reference item) on gpt-oss-20b @ medium. E1 continues only
+Pilot (REPORT_v2.md §9.1 and Appendix C, item 4): 40 paraphrases plus Phase 1's own prompt (the reference item) on gpt-oss-20b @ medium. E1 continues only
 if paraphrases differ in item bias by more than sampling noise. Pre-registered gate (before any rollout):
 the split-half reliability of item bias (two halves of 12 rollouts, Spearman-Brown corrected, across directional
 versions) is at least 0.5.

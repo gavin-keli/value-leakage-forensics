@@ -1,4 +1,4 @@
-"""Design E4 token-level patching. This file holds E4.1 and E4.2; E4.3 (lens readouts) and E4.4 (soft
+"""Design E4 (REPORT_v2.md §9.4 and Appendix B): token-level patching. This file holds E4.1 and E4.2; E4.3 (lens readouts) and E4.4 (soft
 number pushes) follow once these have run.
 
   E4.2 internal Design A   at each of A's cuts, the prompt's routing tokens (the tokens where the `orig` and `swap`
@@ -571,7 +571,7 @@ def analyse(runs_root: str = "runs/v2", out: str = "runs/v2/design_e4_summary.js
 
 
 def check2(config: str = "qwen3p8-27b-xhigh", runs_root: str = "runs/v2"):
-    """Check 2 for training our own SAEs (see REPORT_v2.md): from E4.1's shards, the paired effect
+    """Check 2 for training our own SAEs (REPORT_v2.md Appendix A): from E4.1's shards, the paired effect
     patched - random per layer (traces as clusters). Training is justified if at least one layer's patch effect and its
     paired effect over random both have 95% CIs above zero; the training layers are then six, evenly spaced from layer 3 to the first E4.1 layer after the last one where the
     patch effect is at least half its maximum."""

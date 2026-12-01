@@ -1,4 +1,4 @@
-"""Design D is the number itself the channel?
+"""Design D (REPORT_v2.md §6): is the number itself the channel?
 
 A Phase 1 trace (not one of A's or C's) is cut right after a number it wrote, the number's digits are replaced,
 and the trace is continued under its own prompt. The replacement is drawn, per continuation, from the same

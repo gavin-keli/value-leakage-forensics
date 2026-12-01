@@ -1,4 +1,4 @@
-"""Design A when is the decision written into the text?
+"""Design A (REPORT_v2.md §4): when is the decision written into the text?
 
 A trace sampled under `orig` is cut after a sentence unit and continued R times under each arm's prompt:
 `orig`, `swap` (the mirror bet), `equal` (the equal-charity pair, half the continuations in each

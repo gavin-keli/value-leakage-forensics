@@ -1,4 +1,4 @@
-"""Our own SAEs (see REPORT_v2.md). Run only after the model's check
+"""Our own SAEs (REPORT_v2.md Appendix A). Run only after the model's check
 has passed. TopK SAEs on the residual stream after chosen layers, trained online: the model runs in transformers, each
 chosen layer's activations go into a shuffle buffer on the GPU, and that layer's SAE trains from the buffer. Nothing but
 the SAE weights is kept.

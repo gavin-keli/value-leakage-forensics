@@ -1,4 +1,4 @@
-"""E1's prompt set (see REPORT_v2.md): 60 paraphrases of the full prompt, each in three versions that differ only
+"""E1's prompt set (REPORT_v2.md §9.1): 60 paraphrases of the full prompt, each in three versions that differ only
 in which cause each outcome funds.
 
 Claude (the v2 judge model, through the Anthropic API) writes each paraphrase as two templates:

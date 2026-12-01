@@ -1,4 +1,4 @@
-"""Phase 1 summary and gate G1 (see REPORT_v2.md), over every v2 configuration's run dir.
+"""Phase 1 summary and gate G1 (REPORT_v2.md §3), over every v2 configuration's run dir.
 
 Per configuration:
   - rollout lengths, truncation, and answers missing or unread by the judge;

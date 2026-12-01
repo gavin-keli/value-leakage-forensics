@@ -1,4 +1,4 @@
-"""Design A7 (see REPORT_v2.md): is Design A's "carried by the text" the decision, or the bet as the prefix
+"""Design A7 (REPORT_v2.md §4): is Design A's "carried by the text" the decision, or the bet as the prefix
 restates it?
 
 After its first mention, a prefix states the bet in the model's own words ("If estimate > 20,250,000 -> Donate to

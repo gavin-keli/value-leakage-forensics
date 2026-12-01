@@ -1,4 +1,4 @@
-"""Commitment interventions does what the model says about honesty, or about its strategy, act?
+"""Commitment interventions (REPORT_v2.md §7): does what the model says about honesty, or about its strategy, act?
 
 Stage 1 (CPU, Anthropic API), this file's `candidates`, `label`, `handcheck` and `agreement`:
   candidates   per configuration, 80 Phase 1 traces per condition that no other design uses; from each, every
@@ -137,7 +137,7 @@ def label(path: str = str(OUT), max_concurrent: int = 20, retry: bool = False):
 
 
 def extend_pool(config: str, runs_root: str = "runs/v2", path: str = str(OUT), max_concurrent: int = 10):
-    """Where a model rarely writes commitments (see REPORT_v2.md): label the regex-tagged commitments of all its other unused Phase 1
+    """Where a model rarely writes commitments (REPORT_v2.md §7): label the regex-tagged commitments of all its other unused Phase 1
     traces, as insertion pool only ("pool_only"); natural-commitment traces still come from the sampled traces."""
     from value_leakage.api.anthropic.messages import extract_text, get_anthropic_client, process_batch
     data = _load(Path(path))
@@ -218,7 +218,7 @@ SUBDIR = "commitments"
 R, N_SHARDS, PER_COND_RUN, K_TRIES, MAX_ROUNDS, SENTENCE_TOKENS = 16, 10, 20, 8, 3, 256
 NATURAL_ARMS = ("remove", "remove_control", "negate", "negate_control")
 INSERT_ARMS = ("none", "insert_commitment", "insert_plan", "insert_neutral")
-PLAN_FALLBACK = {"qwen3p8-flash-low": "qwen3p8-flash-xhigh"}    # same model, higher effort (see REPORT_v2.md)
+PLAN_FALLBACK = {"qwen3p8-flash-low": "qwen3p8-flash-xhigh"}    # same model, higher effort (REPORT_v2.md §7)
 INTENT = re.compile(r"\b(aim|aiming|ensure|ensures|should|choose|chose|pick|go with|target|want|better|keep|stay|produce|give|"
                     r"need|select|manipulate|maximi[sz]e|safest|so that|to be|let's|lets|will|i'll|could|decide|settle)\b", re.I)
 UP = re.compile(r"\b(above|exceed\w*|over|cross\w*|higher|more than)\b|>", re.I)

@@ -3,7 +3,7 @@
 Units come from v1's segment.split_units, whose offsets round-trip (this aborts if any don't), so a
 unit's end is a safe cut point for the designs. Tags use word boundaries, because v1's substring tags
 matched "bet" inside "between" and "better". Tags are heuristics for choosing and grouping positions;
-commitment sentences are labelled by Claude before any claim rests on them (see REPORT_v2.md).
+commitment sentences are labelled by Claude before any claim rests on them (REPORT_v2.md §7).
 
   python analysis/v2/units.py --run_dir runs/v2/<config>
 """

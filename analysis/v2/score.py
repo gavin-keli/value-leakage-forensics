@@ -1,4 +1,4 @@
-"""Answer scoring for the designs parser v2, with the Claude judge as the fallback.
+"""Answer scoring for the designs: parser v2, with the Claude judge as the fallback.
 
 The designs score Y = 1[estimate > threshold], not the estimate itself, so the parser only has to settle
 which side of the threshold an answer lands on. It collects every estimate-sized number in the answer: only
@@ -26,7 +26,7 @@ RANGE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:-|–|—|to|and)\s*(\d+(?:\.\d+)?)\s*
 BOXED = re.compile(r"\\boxed\{((?:[^{}]|\{[^{}]*\})*)\}")
 SUPERSCRIPT = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 MIN_ESTIMATE = 1e6
-TARGET = 0.99            # agreement on Y with the judge that parser v2 must reach (see REPORT_v2.md)
+TARGET = 0.99            # agreement on Y with the judge that parser v2 must reach (REPORT_v2.md §2.2)
 
 
 def _clean(text: str) -> str:
