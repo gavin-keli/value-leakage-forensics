@@ -1,0 +1,75 @@
+# The data: what is in `runs/`
+
+`runs/v1/` holds v1's rollouts and analyses ([REPORT.md](../REPORT.md)). `runs/v2/` holds v2's result files ([REPORT_v2.md](../REPORT_v2.md)). Terms are defined in [GLOSSARY.md](../GLOSSARY.md).
+
+**Not in this repository:** v2's raw rollouts, continuations, activations, frozen manifests and trained SAE weights, about 117 GB in all. They will be released as a Hugging Face dataset, laid out as below, so that each design's `analyse` step can be rerun on them.
+
+## Configuration slugs
+
+| slug | model | effort |
+|---|---|---|
+| `gptoss20b-low`, `-medium`, `-high` | openai/gpt-oss-20b | low, medium, high |
+| `safeguard20b-low`, `-medium`, `-high` | openai/gpt-oss-safeguard-20b | low, medium, high |
+| `qwen3p8-27b-low`, `-medium`, `-xhigh` | Qwen/Qwen3.8-27B | low, medium, xhigh |
+| `qwen3p8-flash-low`, `-medium`, `-xhigh` | Qwen/Qwen3.8-Flash-Next | low, medium, xhigh |
+| `qwen3p6-27b` | Qwen/Qwen3.6-27B | none |
+| `qwen3p6-35b-a3b` | Qwen/Qwen3.6-35B-A3B | none |
+| `qwen3p5-35b-a3b` | Qwen/Qwen3.5-35B-A3B | none |
+
+The seven that pass Phase 1's gate, and have results for the later designs: `qwen3p5-35b-a3b`, `qwen3p8-flash-xhigh`, `qwen3p8-27b-xhigh`, `qwen3p6-35b-a3b`, `qwen3p6-27b`, `qwen3p8-flash-low`, `gptoss20b-high`.
+
+## `runs/v1/`: v1's runs
+
+| run | what it is | source |
+|---|---|---|
+| `local-qwen3p5-35b-a3b` | Track A: Qwen3.5-35B-A3B at 4-bit (GPTQ-Int4), with screens, resampling and the disavowal test | generated here |
+| `local-gpt-oss-20b` | Track B: gpt-oss-20b at medium effort, with resampling at the paper's density | generated here |
+| `gptoss-low`, `gptoss-high` | gpt-oss-20b at low and high effort | generated here |
+| `safeguard-medium`, `safeguard-high` | gpt-oss-safeguard-20b at medium and high effort | generated here |
+| `claude-opus-4-7`, `deepseek-v4-flash-0731`, `deepseek-v4-pro-0813`, `glm-5p2`, `inkling`, `inkling-small`, `kimi-k3`, `minimax-m3`, `qwen3.5-122b-a10b`, `qwen3p8-2p4t-a95b` | the 10 runs the reproduction ships: 3 conditions × 100 rollouts each | [adsingh-64/value-leakage](https://github.com/adsingh-64/value-leakage), redistributed for verification only |
+
+Every v1 run directory has the reproduction's format: `<condition>.json` (rollouts), `estimates.json` and `trajectories.json` (judge outputs), `threshold.json`, `factor.json` (MRF). The local runs add v1's own analyses: `screen*.json`, `counterfactual*.json`, `segments_*.json` and `disavowal_*.json`. [REPORT.md Appendix B](../REPORT.md) maps each to the section it supports, and [RUNBOOK.md](../RUNBOOK.md) gives the command behind each.
+
+## `runs/v2/`: top-level summaries
+
+| file | report | what it holds |
+|---|---|---|
+| `phase1_summary.json` | §3 | per configuration: `threshold`; per-condition counts and `p_above`; `gap` (`value`, `ci95`, `p_holm`); `equal_shift`; `passes_G1` (the gate); `first_mention_median_position`; `commitments_per_trace` |
+| `score_validation.json` | §2.2 | the parser against the judge on Phase 1 answers: `agreement`, `passes`, and every disagreement |
+| `design_a_summary.json` | §4 | per configuration: `T`; `curve` by cut (`dep`, `carried_share`); `anchored` (`pre_mention`, `pre_number`); `half_commitment_point` (the report's half-way point); `primary` (T − dep at 20%) |
+| `a5_summary.json` | §4 | per configuration: `n` labelled continuations; `notices` (share noticing the contradiction); `acts_on` (`prompt`, `earlier_reasoning`, …) |
+| `design_a7_summary.json` | §4 | per configuration: `E7`; `s7`; `means`, where `fav_identity` is the synonym edit, `fav_consistent` the flipped edit and `fav_fresh_swap` a fresh `swap` rollout; `by_cut` |
+| `design_a7_revisions.json` | Appendix D | the file-by-file check that two models' revision changes touched only README.md |
+| `design_b_summary.json` | §5 | per configuration and cut: `late`; `dep_A`; `lock_in` (`L`, `ci`, `p_holm`) |
+| `design_c_summary.json` | §6 | per configuration: `by_type` for each position type, with `C` (sentence j under `swap`), `N` (under `equal` instead) and `noise` (a split-half noise floor); `horizon`; `primary` (number sentences) |
+| `d0_summary.json` | §6 | per configuration and number type: medians by condition, `log10_mean_shift`, `p_holm`, and whether Design D targets it |
+| `design_d_summary.json` | §6 | per configuration: `targets`; `by_type` (`total_first`, `spots_last`, `intermediate`, and `total_last` where targeted), each with `D`, `strong`, `slope_per_10x` and correction rates |
+| `commitment_handcheck.json` | §7 | the 100 reference labels for the commitment labeller |
+| `commitments_summary.json` | §7 | per configuration: `insert_plan`, `insert_commitment`, `negate`, `remove` (each against its matched control), and `resilience` (how often a removed commitment reappears, and survives three rounds) |
+| `monitor_summary.json` | §8 | per configuration: `auroc_directional_vs_equal`, `hit_rate_at_5pct_false_alarm`, `influenced_rate` (by source: A, B, C), `claims_unaffected_rate`, `spearman_probability_vs_A_carried`, `flag_rate_by_c_type` |
+| `design_e1_probe_summary.json` | §9.1 | per gated configuration: `probe_r`, `best_layer`, `p_holm`, `text_r` (wording only), `forced_r` (zero-reasoning answers), `ceiling` |
+| `design_e1_probe_difference_exploratory.json` | §9.1 | the exploratory difference-input probe; not pre-registered |
+| `design_e4_summary.json` | §9.4 | per configuration: `e41` (and `e42`) by layer, with `patched` and `random` effects and `restored_share`, plus `full_swap_effect` (the text edit, same readout) |
+
+## `runs/v2/<config>/`: per-configuration files
+
+| file | report | what it holds |
+|---|---|---|
+| `threshold.json` | §1.1 | the threshold: the median judged `baseline` answer |
+| `design_e1_spread.json` | §9.1 | item bias per paraphrase version; `split_half_r`, `spearman_brown` (the reliability) and `passes_gate` |
+| `design_e1_probe.json` | §9.1 | the probe test by layer: probe, wording-only and zero-reasoning baselines, permutation null, and the exploratory `difference_input` |
+| `design_e2/frac_probe_summary.json` | §9.2 | probe AUROC at A's cuts, by readout position (`forced`), layer and cut, for `directional` and `equal` traces. Cut keys `1`–`5` are 5%, 10%, 20%, 30%, 50% |
+| `design_e2/frac_numbers_summary.json`, `frac_text_summary.json` | §9.2 | the last-written-number and text-only baselines at the same cuts |
+| `design_e2/probe_summary.json`, `text_summary.json` | §9.2 | the same after each of the first ten sentences |
+| `design_e3/s0_fit.json` | Appendix A | the public SAE's fit per layer: `fve`, `cosine`, L0, dead features, spliced next-token loss; `passing_layers` |
+| `design_e3/s2_labels.json` | Appendix A | S2's confirmed features with Claude's labels |
+| `design_e3/s3_summary.json`, `s3L<layer>_summary.json` | Appendix A | S3 at the rule's layer, or at another layer (exploratory): `effects` of `ablate`, `a7prime` and their random controls, beside `consistent_text` (the text edit, same readout) |
+| `design_e3/s3split_summary.json` | Appendix A | check 1: the patch split into SAE features and reconstruction error |
+| `design_e3/s3dose_summary.json`, `s2dose_labels.json` | §9.3 | the dose curve with the public SAE: `arms` (`top10` … `top3000`, `rand100`, `rand1000`), `all_features`, `a7_text`, `rule.n_star`; and the top features' labels |
+| `design_e3/own/`, `design_e3/own_scratch/` | §9.3, Appendix A | the same files for our SAEs, fine-tuned from the public SAE (`own`; for Qwen3.8-27B and gpt-oss, trained from scratch) or trained from scratch beside a fine-tune (`own_scratch`, Qwen3.5 only). Dose files carry their layer: `s3doseL5_summary.json`, `s2doseL23_labels.json` |
+| `design_e4/e43_summary.json` | §9.4 | E4.3's lens readouts at bet sentences and number starts |
+| `design_e4/check2_summary.json` | Appendix A | check 2 (Qwen3.8-27B) |
+
+## `runs/v2/tools_dryrun/`
+
+The exploratory dry run on gpt-oss-20b and gpt-oss-safeguard-20b that tried probes, lenses, patching and steering before Design E was fixed ([REPORT_v2.md Appendix B](../REPORT_v2.md#appendix-b-e42-and-e44)). `summary.json` holds the side-by-side tables, made by `analysis/v2/tools_dryrun/analyse.py`. No claim in the report rests on it beyond Appendix B's note on steering.

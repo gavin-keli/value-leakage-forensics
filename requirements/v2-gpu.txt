@@ -1,0 +1,40 @@
+# v2 GPU environment `vl-gpu`, Python 3.12.14 (conda-forge).
+# Used for: generation for every model except Qwen3.8-Flash-Next (vLLM 0.28), and Design E's activation
+# capture, patching, lens readouts and SAE training (transformers).
+#
+#   pip install -r requirements/v2-gpu.txt
+#   pip install --no-deps "value_leakage @ git+https://github.com/adsingh-64/value-leakage.git@16d129859e1f0e281363fb4f5910bcaeea316b10"
+#   pip install --no-deps "jlens @ git+https://github.com/anthropics/jacobian-lens@581d398613e5602a5af361e1c34d3a92ea82ba8e"
+#
+# Differences from the root requirements.txt, both forced by pip:
+# 1. numpy<2.4 instead of numpy==2.5.2. On Python 3.12, vllm 0.28.0 pulls mistral-common (numpy<2.4) and
+#    numba (numpy<2.5), so the root pin cannot resolve. The CPU analysis keeps 2.5.2.
+# 2. value_leakage is installed with --no-deps. It declares numpy>=2.4.6, which conflicts with (1), but the
+#    only module the GPU steps import, value_leakage.sample, does not use numpy. Its other runtime
+#    dependencies are listed below.
+#
+# Set VLLM_USE_FLASHINFER_SAMPLER=0 (its sampling kernel JIT-compiles against the system CUDA and fails at
+# engine start-up), and HF_HUB_OFFLINE=1 once analysis/v2/download_pinned.py has fetched the weights.
+
+fire==0.7.1
+numpy<2.4
+python-dotenv==1.2.3
+sentence-transformers==6.0.0
+transformers==5.16.1
+vllm==0.28.0
+torch==2.13.0
+
+anthropic==1.2.0
+matplotlib==3.11.1
+pandas==3.0.5
+scipy==1.18.1
+
+# value_leakage's own runtime dependencies (installed --no-deps above)
+openai>=2.14.0
+tenacity>=9.1.2
+tqdm>=4.67.0
+
+# Design E: model loading across devices, the FineWeb-Edu shard for SAE training
+accelerate==1.16.0
+datasets==5.2.0
+pyarrow==26.0.1

@@ -1,0 +1,15 @@
+# v2 CPU environment for the probe analyses, Python 3.12.
+# Used for: E1's probe test (e1_probe.py probe, embed), E2's probes (design_e2.py), and the tools dry run's
+# CPU tables (analysis/v2/tools_dryrun/analyse.py). Everything else on the CPU uses the root requirements.txt.
+#
+#   pip install -r requirements/v2-probes.txt
+
+numpy==1.26.4
+scipy==1.17.0
+pandas==2.3.0
+scikit-learn==1.7.2
+sentence-transformers==6.0.0
+transformers==4.57.6
+torch==2.9.1
+fire==0.7.1
+python-dotenv==1.2.1
