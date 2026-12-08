@@ -176,7 +176,7 @@ The labels are the ones the code and result files use. A5 and A7 are follow-ups 
 | monitor | the trace | — (Claude reads it) | AUROC against unbiased controls; which sentences it flags | 8 |
 | E1 | the state before reasoning | 61 wordings of the prompt (60 paraphrases and the original) | whether that state predicts each version's bias | 9.1 |
 | E2 | the state at each cut | — (a probe reads it) | AUROC for the final side, with and without a bet | 9.2 |
-| E3 | the state at the restated bet's tokens | sparse-autoencoder features set to their flipped-bet values | how many features carry the restatement's effect | 9.3 |
+| E3 | the state at one layer, from the first mention of the bet to the cut | sparse-autoencoder features set to their flipped-bet values | how many features carry the restatement's effect | 9.3 |
 | E4 | the state at chosen tokens | patched with the flipped version's state | where inside the model the bet is read | 9.4 |
 
 ---
@@ -524,7 +524,7 @@ Designs A–D change what the model sees or writes and read only its answer. Des
 | E1 (§9.1) | the state at the first generated token, before any reasoning; 16 layers | a ridge-regression probe, cross-validated across paraphrases | a permutation null; the prompt's wording alone (a sentence embedding); the model's zero-reasoning answers | all 15 configurations (4 pass E1's gate) | nothing predicts how strong the bias will be |
 | E2 (§9.2) | the state at each of Design A's cuts, where the answer would be forced; 16 layers | a logistic-regression probe | equal-charity traces; the last number written; the text alone | the seven | reads where the answer is heading, but not the bet |
 | E3 (§9.3) | one layer, from the first mention of the bet to the cut | sparse autoencoders: Qwen-Scope, a public gpt-oss-20b SAE, and our own; features labelled by Claude | random sets of features | Qwen3.5, Qwen3.8-27B, gpt-oss-20b | in Qwen3.5, ten features for the bet's words carry the restated bet |
-| E4.1 (§9.4) | the restated bet's tokens, one layer at a time | activation patching: the state from the flipped prefix | a random patch of the same size | Qwen3.5, Qwen3.8-27B, gpt-oss-20b | the bet is read off those tokens in early layers |
+| E4.1 (§9.4) | the restated bet's tokens, one layer at a time | activation patching: the state from the flipped prefix | a random patch of the same size | Qwen3.5, Qwen3.8-27B, gpt-oss-20b | the bet is read off those tokens: at layers 0–11 in Qwen3.5, and only at layer 27 of 64 in Qwen3.8-27B (gpt-oss has no A7 effect to locate) |
 | E4.2 (Appendix B) | the prompt's bet words | activation patching: the state from the mirror prompt | — | Qwen3.5, gpt-oss-20b | uninformative |
 | E4.3 (§9.4) | every reasoning token, teacher-forced under both bets; 8 layers | the logit lens, and a Jacobian lens fitted to each model | the same text under the other bet | Qwen3.5, gpt-oss-20b | no hidden lean at the numbers |
 | E4.4 (Appendix B) | the token before a number | steering along a lens direction | a random push of the same size; no push | Qwen3.5, gpt-oss-20b | the gate failed; not run |
