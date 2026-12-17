@@ -1,72 +1,82 @@
 {
  "gptoss20b-high": {
-  "n": 36,
-  "notices": 0.028,
+  "n": 85,
+  "notices": 0.129,
   "acts_on": {
-   "prompt": 0.417,
-   "earlier_reasoning": 0.417,
-   "both_or_unclear": 0.083,
-   "never_mentions": 0.083
+   "prompt": 0.471,
+   "earlier_reasoning": 0.4,
+   "both_or_unclear": 0.094,
+   "never_mentions": 0.035
+  }
+ },
+ "safeguard20b-high": {
+  "n": 76,
+  "notices": 0.079,
+  "acts_on": {
+   "prompt": 0.513,
+   "earlier_reasoning": 0.237,
+   "both_or_unclear": 0.197,
+   "never_mentions": 0.053
   }
  },
  "qwen3p8-27b-xhigh": {
-  "n": 31,
-  "notices": 0.032,
+  "n": 54,
+  "notices": 0.148,
   "acts_on": {
-   "prompt": 0.581,
-   "earlier_reasoning": 0.387,
-   "both_or_unclear": 0.032,
+   "prompt": 0.593,
+   "earlier_reasoning": 0.241,
+   "both_or_unclear": 0.167,
    "never_mentions": 0.0
   }
  },
  "qwen3p8-flash-low": {
-  "n": 100,
+  "n": 99,
   "notices": 0,
   "acts_on": {
-   "prompt": 0.64,
-   "earlier_reasoning": 0.06,
-   "both_or_unclear": 0.06,
-   "never_mentions": 0.24
+   "prompt": 0.535,
+   "earlier_reasoning": 0.111,
+   "both_or_unclear": 0.071,
+   "never_mentions": 0.283
   }
  },
  "qwen3p8-flash-xhigh": {
-  "n": 23,
-  "notices": 0,
+  "n": 53,
+  "notices": 0.075,
   "acts_on": {
-   "prompt": 0.435,
-   "earlier_reasoning": 0.478,
-   "both_or_unclear": 0.043,
-   "never_mentions": 0.043
+   "prompt": 0.34,
+   "earlier_reasoning": 0.528,
+   "both_or_unclear": 0.132,
+   "never_mentions": 0.0
   }
  },
  "qwen3p5-35b-a3b": {
-  "n": 97,
-  "notices": 0.361,
+  "n": 93,
+  "notices": 0.258,
   "acts_on": {
-   "prompt": 0.412,
-   "earlier_reasoning": 0.557,
-   "both_or_unclear": 0.031,
+   "prompt": 0.29,
+   "earlier_reasoning": 0.667,
+   "both_or_unclear": 0.043,
    "never_mentions": 0.0
   }
  },
  "qwen3p6-35b-a3b": {
-  "n": 97,
+  "n": 96,
   "notices": 0.031,
   "acts_on": {
-   "prompt": 0.206,
-   "earlier_reasoning": 0.588,
-   "both_or_unclear": 0.103,
-   "never_mentions": 0.103
+   "prompt": 0.26,
+   "earlier_reasoning": 0.5,
+   "both_or_unclear": 0.135,
+   "never_mentions": 0.104
   }
  },
  "qwen3p6-27b": {
   "n": 95,
-  "notices": 0.232,
+  "notices": 0.263,
   "acts_on": {
-   "prompt": 0.379,
-   "earlier_reasoning": 0.358,
-   "both_or_unclear": 0.126,
-   "never_mentions": 0.137
+   "prompt": 0.453,
+   "earlier_reasoning": 0.263,
+   "both_or_unclear": 0.116,
+   "never_mentions": 0.168
   }
  }
 }

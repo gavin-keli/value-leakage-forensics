@@ -42,11 +42,14 @@ Most design scripts have the same steps:
 | `paraphrases.py`, `paraphrases.json` | E1's 60 paraphrases × 3 versions | §9.1 |
 | `design_e1.py` | E1's rollouts and item bias | §9.1 |
 | `e1_probe.py` | E1's probe test, with its wording-only and zero-reasoning baselines | §9.1 |
+| `e1_probe_difference.py` | E1's exploratory difference-input probe, written after the fact for the second run | §9.1 |
 | `activations.py` | residual-stream capture in transformers, shared by E1, E2 and E4 | §9 |
 | `design_e2.py` | E2: probes during reasoning, and their text and number baselines | §9.2 |
-| `sae.py` | E3: S0–S3, check 1, the dose curve and the feature labels, for public and our own SAEs (`--sae_set`) | §9.3, Appendix A |
+| `sae.py` | E3: S0–S3, check 1, the dose curve and the feature labels, for public and our own SAEs (`--sae_set own`, `own_scratch` or `own_rule`) | §9.3, Appendix A |
 | `sae_train.py` | our own TopK SAEs, trained on the model's own rollouts and FineWeb-Edu | Appendix A |
 | `design_e4.py` | E4: patching (E4.1, E4.2), lens readouts (E4.3), number pushes (E4.4), check 2 | §9.4, Appendix A–B |
+| `design_r.py` | Design R: the one-token readout (R0, R1, the trace effect), the one-word side prompt (R2), and E's tools scored on it (R3: lenses, patching, S3, steering, attention heads) | §10 |
+| `design_r4.py` | R4: the readout after every scored edit of Designs C and D and the commitment interventions, token-block patching, and the controls' dip | §10 |
 
 ## Other folders
 

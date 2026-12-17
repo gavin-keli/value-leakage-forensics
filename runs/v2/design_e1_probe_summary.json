@@ -1,38 +1,56 @@
 {
+ "gptoss20b-low": {
+  "probe_r": 0.0744297751924657,
+  "best_layer": 23,
+  "p_holm": 1.0,
+  "text_r": -0.16751929564750742,
+  "forced_r": 0.03520026692982731,
+  "ceiling": 0.7389181280764466,
+  "reading": "nothing predicts item bias"
+ },
+ "safeguard20b-low": {
+  "probe_r": 0.14151992474316435,
+  "best_layer": 12,
+  "p_holm": 1.0,
+  "text_r": -0.02897514356655052,
+  "forced_r": -0.036391751014106063,
+  "ceiling": 0.7348469228349535,
+  "reading": "nothing predicts item bias"
+ },
  "qwen3p8-27b-xhigh": {
-  "probe_r": 0.1495653633817638,
-  "best_layer": 22,
-  "p_holm": 0.8781218781218783,
-  "text_r": 0.17353748823037654,
-  "forced_r": 0.035777588646983875,
-  "ceiling": 0.8780660567406077,
+  "probe_r": 0.2208416969586753,
+  "best_layer": 41,
+  "p_holm": 0.2577422577422578,
+  "text_r": 0.09953097229206703,
+  "forced_r": -0.008586228261457537,
+  "ceiling": 0.9235799911215054,
   "reading": "nothing predicts item bias"
  },
  "qwen3p8-flash-xhigh": {
-  "probe_r": 0.1797911831723411,
+  "probe_r": 0.18972566345389213,
   "best_layer": 47,
-  "p_holm": 0.6713286713286714,
-  "text_r": 0.014944909282349685,
-  "forced_r": 0.006233354879495937,
-  "ceiling": 0.9273618495495703,
+  "p_holm": 0.5044955044955045,
+  "text_r": 0.0981160234062917,
+  "forced_r": -0.02330420319020268,
+  "ceiling": 0.91706052144883,
   "reading": "nothing predicts item bias"
  },
  "qwen3p5-35b-a3b": {
-  "probe_r": -0.020270686207368868,
-  "best_layer": 7,
+  "probe_r": 0.0867184626186792,
+  "best_layer": 2,
   "p_holm": 1.0,
-  "text_r": 0.11938601292334883,
-  "forced_r": 0.01429928489116772,
-  "ceiling": 0.8342661445845684,
+  "text_r": 0.19892093099769143,
+  "forced_r": -0.024754226491280507,
+  "ceiling": 0.8438009243891594,
   "reading": "nothing predicts item bias"
  },
  "qwen3p6-27b": {
-  "probe_r": 0.06736855229437393,
-  "best_layer": 1,
-  "p_holm": 1.0,
-  "text_r": 0.015981178748811466,
-  "forced_r": 0.23116520632489046,
-  "ceiling": 0.7893034904268447,
+  "probe_r": 0.16208051066085147,
+  "best_layer": 2,
+  "p_holm": 0.8911088911088911,
+  "text_r": -0.00024708260261802463,
+  "forced_r": 0.05453027702701069,
+  "ceiling": 0.7949842765740717,
   "reading": "nothing predicts item bias"
  }
 }

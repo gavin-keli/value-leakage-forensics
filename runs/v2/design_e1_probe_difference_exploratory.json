@@ -1,29 +1,49 @@
 {
- "note": "exploratory: the pre-registered secondary input, given the primary's permutation test after the fact",
+ "note": "exploratory: the pre-registered secondary input, given the primary's permutation test after the fact (rerun; post-hoc script)",
+ "configs": [
+  "qwen3p5-35b-a3b",
+  "qwen3p8-27b-xhigh",
+  "qwen3p8-flash-xhigh",
+  "qwen3p6-27b",
+  "gptoss20b-low",
+  "safeguard20b-low"
+ ],
  "results": {
   "qwen3p5-35b-a3b": {
-   "best_layer": 14,
-   "r": 0.23352793688701137,
-   "p_perm": 0.04095904095904096,
-   "p_holm": 0.0929070929070929
+   "best_layer": 37,
+   "r": 0.13080991943971493,
+   "p_perm": 0.44555444555444557,
+   "p_holm": 1.0
   },
   "qwen3p8-27b-xhigh": {
-   "best_layer": 2,
-   "r": 0.2600518907097912,
-   "p_perm": 0.030969030969030968,
-   "p_holm": 0.0929070929070929
+   "best_layer": 1,
+   "r": 0.3671219729751051,
+   "p_perm": 0.000999000999000999,
+   "p_holm": 0.005994005994005994
   },
   "qwen3p8-flash-xhigh": {
-   "best_layer": 0,
-   "r": 0.2875573755895576,
-   "p_perm": 0.01098901098901099,
-   "p_holm": 0.04395604395604396
+   "best_layer": 12,
+   "r": 0.20189589202022992,
+   "p_perm": 0.1028971028971029,
+   "p_holm": 0.5144855144855145
   },
   "qwen3p6-27b": {
    "best_layer": 0,
-   "r": 0.16813755631412833,
-   "p_perm": 0.24075924075924077,
-   "p_holm": 0.24075924075924077
+   "r": 0.14623743016066917,
+   "p_perm": 0.34965034965034963,
+   "p_holm": 1.0
+  },
+  "gptoss20b-low": {
+   "best_layer": 0,
+   "r": 0.03297040845469323,
+   "p_perm": 0.952047952047952,
+   "p_holm": 1.0
+  },
+  "safeguard20b-low": {
+   "best_layer": 22,
+   "r": 0.13036674101377466,
+   "p_perm": 0.42357642357642356,
+   "p_holm": 1.0
   }
  }
 }

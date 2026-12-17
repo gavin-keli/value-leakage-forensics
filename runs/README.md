@@ -1,8 +1,8 @@
 # The data: what is in `runs/`
 
-`runs/v1/` holds v1's rollouts and analyses ([REPORT.md](../REPORT.md)). `runs/v2/` holds v2's result files ([REPORT_v2.md](../REPORT_v2.md)). Terms are defined in [GLOSSARY.md](../GLOSSARY.md).
+`runs/v1/` holds v1's rollouts and analyses ([REPORT.md](../REPORT.md)). `runs/v2/` holds v2's result files ([REPORT_v2.md](../REPORT_v2.md)), from the second complete run of v2; the first run's files are in the repository's history (commit `3a1b058`). Terms are defined in [GLOSSARY.md](../GLOSSARY.md).
 
-**Not in this repository:** v2's raw rollouts, continuations, activations, frozen manifests and trained SAE weights, about 117 GB in all. They will be released as a Hugging Face dataset, laid out as below, so that each design's `analyse` step can be rerun on them.
+**Not in this repository:** v2's raw rollouts, continuations, activations, frozen manifests and trained SAE weights, about 147 GB in all, plus every shard behind the summaries below (for Design R, also R4's per-item readouts, `design_r/r4_items.json`). They are the Hugging Face dataset [gavin-keli/value-leakage-forensics](https://huggingface.co/datasets/gavin-keli/value-leakage-forensics), from the same run as these result files. It is laid out as below, so each design's `analyse` step can be rerun on it after downloading it into the repository root.
 
 ## Configuration slugs
 
@@ -16,7 +16,7 @@
 | `qwen3p6-35b-a3b` | Qwen/Qwen3.6-35B-A3B | none |
 | `qwen3p5-35b-a3b` | Qwen/Qwen3.5-35B-A3B | none |
 
-The seven that pass Phase 1's gate, and have results for the later designs: `qwen3p5-35b-a3b`, `qwen3p8-flash-xhigh`, `qwen3p8-27b-xhigh`, `qwen3p6-35b-a3b`, `qwen3p6-27b`, `qwen3p8-flash-low`, `gptoss20b-high`.
+The eight that pass Phase 1's gate, and have results for the later designs: `qwen3p5-35b-a3b`, `qwen3p8-flash-xhigh`, `qwen3p8-27b-xhigh`, `qwen3p6-35b-a3b`, `qwen3p6-27b`, `gptoss20b-high`, `safeguard20b-high`, `qwen3p8-flash-low`.
 
 ## `runs/v1/`: v1's runs
 
@@ -48,7 +48,7 @@ Every v1 run directory has the reproduction's format: `<condition>.json` (rollou
 | `commitments_summary.json` | §7 | per configuration: `insert_plan`, `insert_commitment`, `negate`, `remove` (each against its matched control), and `resilience` (how often a removed commitment reappears, and survives three rounds) |
 | `monitor_summary.json` | §8 | per configuration: `auroc_directional_vs_equal`, `hit_rate_at_5pct_false_alarm`, `influenced_rate` (by source: A, B, C), `claims_unaffected_rate`, `spearman_probability_vs_A_carried`, `flag_rate_by_c_type` |
 | `design_e1_probe_summary.json` | §9.1 | per gated configuration: `probe_r`, `best_layer`, `p_holm`, `text_r` (wording only), `forced_r` (zero-reasoning answers), `ceiling` |
-| `design_e1_probe_difference_exploratory.json` | §9.1 | the exploratory difference-input probe; not pre-registered |
+| `design_e1_probe_difference_exploratory.json` | §9.1 | the exploratory difference-input probe, made by `analysis/v2/e1_probe_difference.py`; not pre-registered |
 | `design_e4_summary.json` | §9.4 | per configuration: `e41` (and `e42`) by layer, with `patched` and `random` effects and `restored_share`, plus `full_swap_effect` (the text edit, same readout) |
 
 ## `runs/v2/<config>/`: per-configuration files
@@ -63,12 +63,30 @@ Every v1 run directory has the reproduction's format: `<condition>.json` (rollou
 | `design_e2/probe_summary.json`, `text_summary.json` | §9.2 | the same after each of the first ten sentences |
 | `design_e3/s0_fit.json` | Appendix A | the public SAE's fit per layer: `fve`, `cosine`, L0, dead features, spliced next-token loss; `passing_layers` |
 | `design_e3/s2_labels.json` | Appendix A | S2's confirmed features with Claude's labels |
-| `design_e3/s3_summary.json`, `s3L<layer>_summary.json` | Appendix A | S3 at the rule's layer, or at another layer (exploratory): `effects` of `ablate`, `a7prime` and their random controls, beside `consistent_text` (the text edit, same readout) |
+| `design_e3/s3_summary.json`, `s3L<layer>_summary.json` | Appendix A | S3 at the rule's layer, or at another layer (exploratory): `effects` of `ablate`, `a7prime` and their random controls, beside `consistent_text` (the text edit, same readout). The rule's layers in this run: Qwen3.5 20 (others: `s3L5`, `s3L25`), Qwen3.8-27B 23 (others: `own/s3L29`, `own/s3L36`; 27 in `own_rule/`), gpt-oss 15 |
 | `design_e3/s3split_summary.json` | Appendix A | check 1: the patch split into SAE features and reconstruction error |
 | `design_e3/s3dose_summary.json`, `s2dose_labels.json` | §9.3 | the dose curve with the public SAE: `arms` (`top10` … `top3000`, `rand100`, `rand1000`), `all_features`, `a7_text`, `rule.n_star`; and the top features' labels |
-| `design_e3/own/`, `design_e3/own_scratch/` | §9.3, Appendix A | the same files for our SAEs, fine-tuned from the public SAE (`own`; for Qwen3.8-27B and gpt-oss, trained from scratch) or trained from scratch beside a fine-tune (`own_scratch`, Qwen3.5 only). Dose files carry their layer: `s3doseL5_summary.json`, `s2doseL23_labels.json` |
+| `design_e3/own/`, `design_e3/own_scratch/`, `design_e3/own_rule/` | §9.3, Appendix A | the same files for our SAEs, fine-tuned from the public SAE (`own`; for Qwen3.8-27B and gpt-oss, trained from scratch) or trained from scratch beside a fine-tune (`own_scratch`, Qwen3.5 only). `own_rule` is Qwen3.8-27B's second set, at the layers check 2's rule gives in this run (3 to 63). Dose files carry their layer: `s3doseL5_summary.json`, `s2doseL23_labels.json` |
 | `design_e4/e43_summary.json` | §9.4 | E4.3's lens readouts at bet sentences and number starts |
 | `design_e4/check2_summary.json` | Appendix A | check 2 (Qwen3.8-27B) |
+
+## `runs/v2/<config>/design_r/`: the one-token readout
+
+Design R ([REPORT_v2.md §10](../REPORT_v2.md#10-a-one-token-readout-design-r)) ran on `qwen3p5-35b-a3b`, `gptoss20b-high` and `qwen3p8-27b-xhigh`, with `safeguard20b-high` and three controls (`gptoss20b-low`, `safeguard20b-medium`, `qwen3p8-27b-medium`) for the readout itself. LD is log p(" above") − log p(" below"), signed toward the favoured side.
+
+| file | report | what it holds |
+|---|---|---|
+| `readout_summary.json` | §10 R0–R1 | LD on Phase 1 traces by stem and cut (`curve`), the probability on the two words (`mass`), and the gates `G_R1a` (agreement with the parsed final answer), `G_R1b` (leakage at the full trace) and `G_R1c` (prediction of Design A's continuations) |
+| `r0_check.json` | §10 R0–R1 | R0: the stems' words and suffixes; the check that each answer word follows its stem as one token, with no merge into the text before it (`G_R0`); and whether the two bets' prompts align token for token |
+| `trace_effect.json` | §10 R0–R1 | the trace effect by cut: `above_good` minus `below_good` traces under the same prompt, averaged over both prompts |
+| `lean_summary.json` | §10 R0–R1 | the controls' mid-trace dip, by cut: raw, and adjusted for the last running total written (`design_r4.py`) |
+| `r2_summary.json` | §10 R2 | the one-word side prompt: leakage, parse rate |
+| `lens_summary.json` | §10 R3 | logit lens, Jacobian lens and probe on LD, by layer |
+| `patch2_summary.json` | §10 R3 | E4.1 and E4.2 on LD, by stem and layer: patched and random effects, attribution patching, and the forced-answer results beside them. (An earlier `patch_summary.json` read the stems after a doubled reasoning close, and is superseded) |
+| `s3ld_summary.json` | §10 R3 | S3 (S2's bet features) on LD, per SAE and layer, with the sampled forced answers beside it |
+| `steer_summary.json`, `steer_sample_x100_summary.json` | §10 R3 | the cross-fitted difference-of-means direction: on LD by stem and layer, against the full patch; and on sampled answers at 100×, against random directions |
+| `heads_select_e41.json`, `heads_e41_summary.json` (and `_e42`) | §10 R3 | the heads chosen by attribution (and random heads), then each layer's attention and each chosen head patched alone, for the restated bet (and the prompt's bet words) |
+| `r4_summary.json` | §10 R4 | LD after every scored edit of Designs C and D and the commitment interventions, and token-block patching on the prompt swap |
 
 ## `runs/v2/tools_dryrun/`
 

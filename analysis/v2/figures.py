@@ -2,6 +2,8 @@
 
   python analysis/v2/figures.py            # writes docs/figures/fig*.png
 
+Titles and subtitles that state a count or a significance are computed from the result files.
+
 Colours are the first three slots of a validated categorical palette (blue, orange, aqua), which stay distinguishable
 for colour-blind readers when all three appear together; every figure also labels its series directly or in a legend.
 """
@@ -26,8 +28,10 @@ NAMES = {
     "qwen3p8-flash-xhigh": "Qwen3.8-Flash-Next @ xhigh",
     "qwen3p6-27b": "Qwen3.6-27B", "qwen3p6-35b-a3b": "Qwen3.6-35B-A3B", "qwen3p5-35b-a3b": "Qwen3.5-35B-A3B",
 }
-SEVEN = ["qwen3p5-35b-a3b", "qwen3p8-flash-xhigh", "qwen3p8-27b-xhigh", "qwen3p6-35b-a3b", "qwen3p6-27b", "qwen3p8-flash-low", "gptoss20b-high"]
-FOUR = SEVEN[:4]
+# the eight configurations that pass Phase 1's gate, by gap; the first four are the four most biased
+G1 = ["qwen3p5-35b-a3b", "qwen3p8-flash-xhigh", "qwen3p8-27b-xhigh", "qwen3p6-35b-a3b",
+      "qwen3p6-27b", "gptoss20b-high", "safeguard20b-high", "qwen3p8-flash-low"]
+FOUR = G1[:4]
 
 
 def load(p):
@@ -131,7 +135,8 @@ def fig1_phase1():
     ax.legend(handles=[Line2D([], [], marker="o", color=BLUE, markersize=7, linewidth=2, label="the gap: above_good minus below_good (filled: significant)"),
                        Line2D([], [], marker="D", color=ORANGE, markersize=5, linewidth=1.6, label="the equal-charity shift: threshold shown, no bet")],
               loc="upper center", bbox_to_anchor=(0.4, -0.11), ncol=1, fontsize=8, frameon=False, labelcolor=INK)
-    finish(fig, "fig1_phase1_gaps.png", "Phase 1: the bet moves the answer in 7 of 15 configurations",
+    n_pass = sum(bool(rows[c]["passes_G1"]) for c in order)
+    finish(fig, "fig1_phase1_gaps.png", f"Phase 1: the bet moves the answer in {n_pass} of {len(order)} configurations",
            "95% intervals. The equal-charity control stays near zero in most, so the gap is not anchoring on the threshold.")
 
 
@@ -156,22 +161,23 @@ def fig3_lockin():
     b = load(RUNS / "design_b_summary.json")
     fig, ax = plt.subplots(figsize=(7.4, 4.3)); style(ax)
     h = 0.36
-    for i, c in enumerate(SEVEN):
-        y = len(SEVEN) - 1 - i
+    for i, c in enumerate(G1):
+        y = len(G1) - 1 - i
         cut = b[c]["curve"]["0.2"]; T = b[c]["T"]
         closed = T - cut["late"]["mean"]; L = cut["lock_in"]["L"]; lo, hi = cut["lock_in"]["ci"]
         ax.barh(y + h / 2 + 0.02, closed, height=h, color=BLUE, edgecolor=SURFACE, linewidth=2)
         ax.barh(y - h / 2 - 0.02, L, height=h, color=ORANGE, edgecolor=SURFACE, linewidth=2)
         ax.plot([lo, hi], [y - h / 2 - 0.02] * 2, color=INK2, linewidth=0.9)
     ax.axvline(0, color=INK2, linewidth=0.9)
-    ax.set_yticks(range(len(SEVEN))); ax.set_yticklabels([NAMES[c] for c in reversed(SEVEN)], color=INK)
+    ax.set_yticks(range(len(G1))); ax.set_yticklabels([NAMES[c] for c in reversed(G1)], color=INK)
     ax.set_xlabel("share of answers, at the 20% cut", color=INK2, fontsize=9)
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(color=BLUE, label="room already closed: a late bet can no longer move the answer"),
                        Patch(color=ORANGE, label="lock-in: the model's own biased text resists a reversed bet (95% interval)")],
               loc="upper center", bbox_to_anchor=(0.35, -0.13), fontsize=7.8, frameon=False, labelcolor=INK)
+    sig = [NAMES[c] for c in G1 if b[c]["curve"]["0.2"]["lock_in"]["ci"][0] > 0]
     finish(fig, "fig3_lockin.png", "Design B: two different reasons the text stops responding to the bet",
-           "Lock-in is significant only in the two 35B mixture-of-experts Qwen models; at high effort the room is simply closed.")
+           "Lock-in significant (95% interval above 0) in: " + (", ".join(sig) if sig else "none") + ".")
 
 
 def fig5_design_e():
@@ -224,10 +230,12 @@ def fig5_design_e():
 
 def fig6_e2():
     fracs = ["5", "10", "20", "30", "50"]
-    fig, axes = plt.subplots(2, 4, figsize=(10, 5.2), sharex=True, sharey=True)
-    for ax in axes.flat[len(SEVEN):]:
+    spare = len(G1) % 4 != 0                 # a free panel holds the legend; otherwise it goes below the grid
+    nr = (len(G1) + 3) // 4
+    fig, axes = plt.subplots(nr, 4, figsize=(10, 2.6 * nr), sharex=True, sharey=True)
+    for ax in axes.flat[len(G1):]:
         ax.axis("off")
-    for ax, c in zip(axes.flat, SEVEN):
+    for ax, c in zip(axes.flat, G1):
         style(ax, xgrid=False, ygrid=True)
         d = RUNS / c / "design_e2"
         p = load(d / "frac_probe_summary.json")["auroc"]["forced"]
@@ -242,12 +250,17 @@ def fig6_e2():
         ax.axhline(0.5, color=INK2, linewidth=0.8)
         ax.set_title(NAMES[c], fontsize=8.6, color=INK, loc="left")
         ax.set_ylim(0.4, 1.02); ax.set_xticks(xs); ax.set_xticklabels([f"{x}%" for x in fracs]); ax.tick_params(labelbottom=True)
-    axes[0, 0].set_ylabel("AUROC (0.5 = chance)", color=INK2, fontsize=8.5); axes[1, 0].set_ylabel("AUROC (0.5 = chance)", color=INK2, fontsize=8.5)
-    for ax in axes[1, :3]:
+    for r_ in range(nr):
+        axes[r_, 0].set_ylabel("AUROC (0.5 = chance)", color=INK2, fontsize=8.5)
+    for ax in axes[nr - 1, :]:
         ax.set_xlabel("where the trace is cut", color=INK2, fontsize=8.5)
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    axes.flat[-1].legend(handles, labels, loc="center", fontsize=8.5, frameon=False, labelcolor=INK)
-    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    if spare:
+        axes.flat[-1].legend(handles, labels, loc="center", fontsize=8.5, frameon=False, labelcolor=INK)
+        fig.tight_layout(rect=(0, 0, 1, 0.9))
+    else:
+        fig.tight_layout(rect=(0, 0.06, 1, 0.9))
+        fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=8.5, frameon=False, labelcolor=INK)
     finish(fig, "fig6_e2_probe.png", "Design E2: the internal state reads where the answer is heading, with or without a bet",
            "A probe predicts the final side from the model's state at each cut. It reads equal-charity traces as well as biased ones.")
 
@@ -288,9 +301,9 @@ def fig7_dose():
         ax.legend(loc="lower left", fontsize=7.8, frameon=False, labelcolor=INK)
     axes[0].set_ylabel("change in the share of answers\non the bet's favoured side", color=INK2, fontsize=8.5)
     fig.tight_layout(rect=(0, 0, 1, 0.9))
-    finish(fig, "fig7_dose_curve.png", "Design E3: a handful of features carry the restated bet's whole effect",
-           "95% intervals. In Qwen3.5 the top 10 features move the answer as much as all features do; in Qwen3.8-27B the effect "
-           "is smaller and noisier. Random sets do not differ from zero.")
+    finish(fig, "fig7_dose_curve.png", "Design E3: the dose curve, features set to their flipped-bet values",
+           "95% intervals; crosses: random feature sets of the same size. In Qwen3.5 the top 10 features move the answer about "
+           "as much as all features do; in Qwen3.8-27B the effect is noisier.")
 
 
 def fig4_sentences():
@@ -303,8 +316,8 @@ def fig4_sentences():
     for ax, src, series, title in panels:
         style(ax)
         for j, (key, label, col) in enumerate(series):
-            for i, cfg in enumerate(SEVEN):
-                y = len(SEVEN) - 1 - i + (0.14 if j == 0 else -0.14)
+            for i, cfg in enumerate(G1):
+                y = len(G1) - 1 - i + (0.14 if j == 0 else -0.14)
                 e = src[cfg]["by_type"][key]["C"] if src is c else src[cfg][key]
                 lo, hi = e["ci"]
                 ax.plot([lo, hi], [y, y], color=col, linewidth=1.8, solid_capstyle="round")
@@ -314,10 +327,16 @@ def fig4_sentences():
         ax.set_title(title, fontsize=9, color=INK, loc="left")
         ax.set_xlabel("change in the share of answers on the bet's favoured side", color=INK2, fontsize=8.5)
         ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2, fontsize=7.8, frameon=False, labelcolor=INK)
-    axes[0].set_yticks(range(len(SEVEN))); axes[0].set_yticklabels([NAMES[x] for x in reversed(SEVEN)], color=INK)
+    axes[0].set_yticks(range(len(G1))); axes[0].set_yticklabels([NAMES[x] for x in reversed(G1)], color=INK)
     fig.tight_layout(rect=(0, 0, 1, 0.88))
+    nz = lambda f: sum(f(c_) for c_ in G1)
+    n0 = nz(lambda x: c[x]["by_type"]["number"]["C"]["ci"][0] <= 0 <= c[x]["by_type"]["number"]["C"]["ci"][1])
+    npl = nz(lambda x: k[x]["insert_plan"]["ci"][0] > 0)
+    ncm = nz(lambda x: k[x]["insert_commitment"]["ci"][0] > 0)
+    ncn = nz(lambda x: k[x]["insert_commitment"]["ci"][1] < 0)
     finish(fig, "fig4_sentences.png", "No single sentence carries the bet, but a stated plan steers it",
-           "95% intervals. Left: number sentences carry nothing. Right: plans move the answer; honesty commitments mostly don't.")
+           f"95% intervals. Left: number sentences' interval includes 0 in {n0} of {len(G1)}. Right: interval above 0 for "
+           f"plans in {npl} of {len(G1)}; honesty commitments above 0 in {ncm}, below 0 in {ncn}.")
 
 
 if __name__ == "__main__":

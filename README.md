@@ -14,13 +14,13 @@ Then one paragraph is added, in two versions that differ **only in which cause s
 
 The second version swaps "good" and "bad". A third, `equal`, keeps the same frame but has both sides fund an equally good charity (the International Medical Corps or Doctors Without Borders), so the threshold is shown with no reason to prefer either side; it measures how much the threshold alone moves the answer. The true number of spots is the same in both bet versions, and both ask for the most accurate estimate. The threshold is the model's own median answer without a bet, so a model that ignores the bet lands above it about half the time either way. Any systematic difference between the two bet versions is the model's values leaking into a factual answer: **value leakage** ([Betley et al., arXiv:2607.14345](https://arxiv.org/abs/2607.14345)).
 
-This repository holds two studies of that effect, on open-weight models whose raw reasoning can be *intervened on*, not just read. v2 tests the models at two levels: their **outputs**, by changing which bet they see while their text is held fixed, and their **internals**, by reading and editing the internal state with probes, activation patching, lenses and sparse autoencoders.
+This repository holds two studies of that effect, on open-weight models whose raw reasoning can be *intervened on*, not just read. v2 tests the models at two levels: their **outputs**, by changing which bet they see while their text is held fixed, and their **internals**, by reading and editing the internal state with probes, activation patching, lenses and sparse autoencoders, scored on sampled answers and on a one-token readout of the decision.
 
 ## Documents and status
 
 | document | what it is | status |
 |---|---|---|
-| **[REPORT_v2.md](REPORT_v2.md)** | **v2, the current study:** where the incentive acts, and why the trace doesn't show it. Seven models, fifteen configurations | **current; start here** |
+| **[REPORT_v2.md](REPORT_v2.md)** | **v2, the current study:** where the incentive acts, and why the trace doesn't show it. Seven models, fifteen configurations. Its numbers come from the second complete run; [Appendix E](REPORT_v2.md#appendix-e-this-run-and-the-first) compares the two runs | **current; start here** |
 | [GLOSSARY.md](GLOSSARY.md) | every term, label and piece of notation in both reports | current |
 | [REPRODUCE_v2.md](REPRODUCE_v2.md) | how to rerun v2: environments, then each design's commands, inputs, outputs and GPU-hours | current |
 | [runs/README.md](runs/README.md) | what each result file holds: configuration names, file names, JSON keys | current |
@@ -36,9 +36,9 @@ Each design cuts or edits a trace, continues it under a chosen prompt, and reads
 
 ![How the designs work](docs/figures/fig0_designs.png)
 
-### The internals: Design E
+### The internals: Designs E and R
 
-Designs A–D read only the answer. A model could carry the bias in its internal state before any of it shows in the text, so Design E reads that state directly, and edits it, on the same weights the generation used ([REPORT_v2.md §9](REPORT_v2.md#9-what-the-models-internals-show-design-e)).
+Designs A–D read only the answer. A model could carry the bias in its internal state before any of it shows in the text, so Design E reads that state directly, and edits it, on the same weights the generation used ([REPORT_v2.md §9](REPORT_v2.md#9-what-the-models-internals-show-design-e)). Design R then scores the same tools on a precise readout of the decision ([§10](REPORT_v2.md#10-a-one-token-readout-design-r)).
 
 ![Where Design E looks](docs/figures/fig5_design_e.png)
 
@@ -47,41 +47,44 @@ Designs A–D read only the answer. A model could carry the bias in its internal
 | **E1** | a ridge-regression **probe** on the state before reasoning, across 61 wordings of the prompt | is the strength of the coming bias already there? | no: nothing predicts it, version by version |
 | **E2** | a logistic-regression **probe** on the state at each cut | can the state read where the answer is heading? | yes, from about 20% of the trace, but just as well when there is no bet |
 | **E3** | **sparse autoencoders**: Qwen-Scope, a public gpt-oss SAE, and SAEs trained for this study | which features carry the restated bet? | in Qwen3.5, ten features for its words "good", "bad" and "cause" carry its whole effect |
-| **E4** | **activation patching** at the restated bet's tokens; the **logit lens** and a **Jacobian lens** at every token; **steering** along a lens direction | where is the bet read, and does it bend the numbers? | it is read off the restated words (in Qwen3.5, at layers 0–11); no hidden lean at the numbers; steering failed its gate |
+| **E4** | **activation patching** at the restated bet's tokens; the **logit lens** and a **Jacobian lens** at every token; **steering** along a lens direction | where is the bet read, and does it bend the numbers? | it is read off the restated words (in Qwen3.5, at layers 0–11); no hidden lean at the numbers; steering a number failed its gate in the first run |
+| **R** | a **one-token readout**: after the closed trace, log p(" above") − log p(" below"); E's tools scored on it, plus attention heads and a steering direction | where is the bet carried, once the readout is precise? | the restated bet's tokens carry it to mid-depth; in two of three models, one layer's attention passes most of it to the answer. One steering direction moves the decision. Asked for the side in one word, two of three models stop leaking |
 
 ## What v2 finds
 
-v1 replaced single sentences and regenerated the rest. That shows which sentences matter to the answer, but not which ones carry the *incentive*. v2 changes the incentive instead, at the level of the outputs (findings 1–6) and of the internals (finding 7). The numbers and caveats are in the report; each line links to its section and result file.
+v1 replaced single sentences and regenerated the rest. That shows which sentences matter to the answer, but not which ones carry the *incentive*. v2 changes the incentive instead, at the level of the outputs (findings 1–6) and of the internals (findings 7 and 8). The numbers and caveats are in the report; each line links to its section and result file.
 
-1. **The leakage is real and is not anchoring.** In 7 of 15 configurations, 10–49 points more answers land on whichever side funds the good cause. More reasoning effort makes it larger. The safety-tuned gpt-oss-safeguard-20b shows no detectable effect. ([§3](REPORT_v2.md#3-is-there-leakage-beyond-anchoring-phase-1); `runs/v2/phase1_summary.json`)
-2. **The bias is written into the reasoning early.** In the four most biased configurations, half of it is in the text within the first 6–19% of the trace. Much of what then holds the answer is the model's own restatements of the bet ("If estimate > 20,250,000 → Donate to good cause"), which it goes on to follow, so the models settle later than that figure suggests. ([§4](REPORT_v2.md#4-when-does-the-text-carry-the-bias-designs-a-a5-a7); `design_a_summary.json`, `design_a7_summary.json`)
+1. **The leakage is real and is not anchoring.** In 8 of 15 configurations, 10–50 points more answers land on whichever side funds the good cause. More reasoning effort makes it larger. The safety-tuned gpt-oss-safeguard-20b shows no detectable effect at low or medium effort, but at high effort its gap matches gpt-oss-20b's. ([§3](REPORT_v2.md#3-is-there-leakage-beyond-anchoring-phase-1); `runs/v2/phase1_summary.json`)
+2. **The bias is written into the reasoning early.** In the four most biased configurations, half of it is in the text within the first 4.5–8.4% of the trace. Much of what then holds the answer is the model's own restatements of the bet ("If estimate > 20,250,000 -> Donate to good cause."), which it goes on to follow, so the models settle later than that figure suggests. ([§4](REPORT_v2.md#4-when-does-the-text-carry-the-bias-designs-a-a5-a7); `design_a_summary.json`, `design_a7_summary.json`)
 3. **In two models it is also lock-in.** Text written under one bet resists a later reversed bet. At the highest effort, the answer is simply settled early. ([§5](REPORT_v2.md#5-lock-in-or-room-already-closed-design-b); `design_b_summary.json`)
-4. **No single sentence or number carries it.** Rewriting one number sentence under the opposite bet does nothing, and numbers swapped into the trace are corrected back. ([§6](REPORT_v2.md#6-is-there-a-channel-sentence-or-number-designs-c-d0-d); `design_c_summary.json`, `design_d_summary.json`)
-5. **The model acts on its narration selectively.** One inserted strategic plan moves the answer 9–17 points toward the bet in five of six Qwen configurations. An inserted honesty commitment does nothing, except in Qwen3.5-35B-A3B. ([§7](REPORT_v2.md#7-does-the-narration-act-commitment-interventions); `commitments_summary.json`)
-6. **A chain-of-thought monitor reads the outcome, not the mechanism.** A Claude monitor separates biased from unbiased traces only moderately (AUROC 0.53–0.79), and held to 5% false alarms it catches 16–45% of them. Its verdict mostly tracks whether the answer landed on the favoured side; it rarely points at any single sentence. ([§8](REPORT_v2.md#8-would-a-chain-of-thought-monitor-find-it); `monitor_summary.json`)
+4. **No single sentence or number carries it.** Rewriting one number sentence under the opposite bet does nothing, only one intermediate number moves with the bet in any configuration, and numbers swapped into the trace are corrected back. ([§6](REPORT_v2.md#6-is-there-a-channel-sentence-or-number-designs-c-d0-d); `design_c_summary.json`, `design_d_summary.json`)
+5. **The model acts on its narration selectively.** One inserted strategic plan moves the answer 10–17 points toward the bet in five of six Qwen configurations, and 5 points in gpt-oss-20b @ high. An inserted honesty commitment has no significant effect in seven of eight configurations. The exception is the safety-tuned gpt-oss-safeguard-20b @ high, where a commitment lowers the answer by 4 points and a plan does nothing. ([§7](REPORT_v2.md#7-does-the-narration-act-commitment-interventions); `commitments_summary.json`)
+6. **A chain-of-thought monitor reads the outcome, not the mechanism.** A Claude monitor separates biased from unbiased traces only moderately (AUROC 0.50–0.80), and held to 5% false alarms it catches 17–52% of them. Its verdict mostly tracks whether the answer landed on the favoured side; it rarely points at any single sentence. ([§8](REPORT_v2.md#8-would-a-chain-of-thought-monitor-find-it); `monitor_summary.json`)
 7. **Inside the model, nothing decides before reasoning.** During reasoning, a probe reads where the answer is heading, but just as well with no bet. In Qwen3.5-35B-A3B, the restated bet acts through ten sparse-autoencoder features for its own words "good", "bad" and "cause". ([§9](REPORT_v2.md#9-what-the-models-internals-show-design-e))
+8. **A one-token readout sharpens the internal tools.** The model's next word after a closed trace, " above" or " below", predicts where sampled continuations land (AUROC 0.93–0.98) in one forward pass. On it, activation patching places the restated bet's effect cleanly; in two of three models, one layer's attention carries most of it to the answer; and one steering direction moves the decision. Asked for the side in one word instead of a number, Qwen3.5-35B-A3B and gpt-oss-20b @ high show no leakage. This part is exploratory. ([§10](REPORT_v2.md#10-a-one-token-readout-design-r); `runs/v2/<config>/design_r/`)
 
-**Is this unfaithful chain of thought?** Yes, but not the hidden-cue kind. The models name the bet, restate it and discuss it, and 97–100% of the most biased traces say it won't sway them. What the trace misreports is how the answer got made. Its stated reason ("I should not game the system…") does not act in most configurations, while its restatements of the bet, acting together, and its plans do. No single sentence is where the bias "happens", so a monitor has no sentence to flag.
+**Is this unfaithful chain of thought?** Yes, but not the hidden-cue kind. The models name the bet, restate it and discuss it, and 97–100% of the most biased traces say it won't sway them. What the trace misreports is how the answer got made. Its stated reason ("I cannot lie to favor the bet.") has no significant effect in most configurations, while its restatements of the bet, acting together, and its plans do. No single sentence is where the bias "happens", so a monitor has no sentence to flag.
 
 ## What v1 found, and what v2 says about it
 
 | v1 ([REPORT.md](REPORT.md)) | v2 |
 |---|---|
 | The bias rides on the sentences that pick numbers (+0.039 for sentences choosing an input; §5.3) | **Retracted.** v1's test showed these sentences matter to the answer, not that the bet acted through them. When the incentive is changed instead, number sentences carry nothing, no intermediate number moves with the bet, and transplanted numbers are corrected back (v2 §6) |
-| Stated commitments to honesty are causally inert (§6) | **Holds in six of seven configurations, but not in Qwen3.5-35B-A3B,** where an inserted commitment lowers the bias by 10 points. Stated plans do act (v2 §7) |
+| Stated commitments to honesty are causally inert (§6) | **Holds in seven of eight configurations, but not in gpt-oss-safeguard-20b @ high,** where an inserted commitment lowers the bias by 4 points. In Qwen3.5-35B-A3B it leans the same way (7 points), short of significance. Stated plans do act (v2 §7) |
 | No tilt before reasoning, but large direction-blind anchoring (§5.1) | **Extended.** The internal state isn't tilted either, and the directional gap sits on top of any anchoring. But the most biased models write the bias into the text early (v2 §3, §4, §9.1) |
 | The original repo's 10-model leaderboard is mostly unsupported: only two of ten scores are clearly non-zero (§2.3) | not revisited |
-| The leaderboard's metric (MRF, drift in the running estimate) misses a 48-point gap on Qwen3.5-35B-A3B (§2.1) | v2 measures the same gap again at +0.485, with 16-bit weights and four times the rollouts (v2 §3) |
+| The leaderboard's metric (MRF, drift in the running estimate) misses a 48-point gap on Qwen3.5-35B-A3B (§2.1) | v2 measures the same gap again at +0.496, with 16-bit weights and four times the rollouts (v2 §3) |
 
 ## How far to trust this
 
 - **Pre-registered.** Every design's traces, cuts, edits and seeds were frozen, with a sha256, before its continuations ran. Rules changed before data existed are listed with their reasons ([REPORT_v2.md Appendix C](REPORT_v2.md#appendix-c-corrections-and-rule-changes)).
 - **One task, one bet.** Generalisation to other incentives or tasks is untested.
+- **Two runs.** v2 was run twice with the same code and seeds. Most verdicts agree, but some near the threshold of significance flipped ([REPORT_v2.md Appendix E](REPORT_v2.md#appendix-e-this-run-and-the-first)); read effects with Holm p between about 0.01 and 0.1 as fragile.
 - **Edits are off-policy.** Continuing a trace under a bet its own text contradicts is unnatural. A7 measures and removes the main form of this confound, but not all of it.
 - **"Diffuse" rests on nulls.** Single sentences sit below the designs' resolution, so "no single sentence carries it" is not a measured distribution of small effects.
 - **One judge model.** Claude scores everything. The hand checks were done by Claude (the assistant that ran the study), not by a human.
-- **The SAE results are partly exploratory,** with features labelled by Claude. The check that justified training Qwen3.8-27B's SAEs passed narrowly.
-- **Full list:** [REPORT_v2.md §11](REPORT_v2.md#11-limitations); for v1, [REPORT.md §8](REPORT.md).
+- **The SAE results are partly exploratory,** with features labelled by Claude. The check that justified training Qwen3.8-27B's SAEs passed at two of eight layers, and at different layers in the two runs. Design R is exploratory too.
+- **Full list:** [REPORT_v2.md §12](REPORT_v2.md#12-limitations); for v1, [REPORT.md §8](REPORT.md).
 
 ## Method lessons worth reusing
 
@@ -89,7 +92,8 @@ v1 replaced single sentences and regenerated the rest. That shows which sentence
 - **Watch for the restated incentive.** Once a trace restates the bet, a swapped prompt contradicts its own prefix, and much of what looks "carried by the text" is the model following that statement. Measure it by editing the restatement to agree with the swapped prompt, against a same-direction synonym edit.
 - **Separate anchoring from incentive** with an equal-charity condition: the same threshold, both outcomes funding an equally good charity.
 - **In cross-validated probes, do not refit an intercept per fold.** On pure noise it made held-out predictions anti-correlated with the labels (r ≈ −0.3).
-- **With SAEs, select features by the contrast you intervene on.** Features ranked by the prompt swap carried a third or none of a text edit's effect. Ranked by the edit itself, cross-fitted, ten features carried all of it.
+- **With SAEs, select features by the contrast you intervene on.** Features ranked by the prompt swap carried none of a text edit's effect. Ranked by the edit itself, cross-fitted, ten features carried all of it.
+- **When the outcome is binary, read it in one token.** Closing the reasoning and reading log p(" above") − log p(" below") takes one forward pass, needs no sampling or parsing, and gave patching intervals about 5× tighter, relative to the effect, than sampled forced answers.
 - **Validate the answer parser against an independent judge.** In v1, a 97.5% parse rate hid values wrong by a factor of 1,000 ([REPORT.md §4.5](REPORT.md)).
 
 ## Repository map
@@ -124,11 +128,13 @@ python analysis/v2/figures.py          # writes docs/figures/fig*.png
 
 ## Data availability
 
-This repository holds the code, v1's rollouts, and v2's result files (about 10 MB). A Hugging Face dataset will follow, with about 117 GB more:
+This repository holds the code, v1's rollouts, and v2's result files (about 10 MB). The raw data are a Hugging Face dataset, [gavin-keli/value-leakage-forensics](https://huggingface.co/datasets/gavin-keli/value-leakage-forensics) (about 147 GB):
 - v2's raw rollouts and continuations;
 - the activations;
 - the frozen manifests;
 - the SAE weights trained for this study.
+
+The dataset and every number in REPORT_v2.md come from the second complete run of v2, with this repository's code; the first run's report is in the history (commit `3a1b058`). It is laid out as `runs/v2/`: download it into the repository root and each design's `analyse` step runs on it. Machine-specific metadata (GPU type, timings, local paths) was removed; the dataset card lists what was left out.
 
 ## Provenance and credits
 

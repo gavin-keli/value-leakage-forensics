@@ -1,0 +1,736 @@
+{
+ "config": "gptoss20b-low",
+ "threshold": 180000000,
+ "n_traces": {
+  "above_good": 400,
+  "below_good": 400
+ },
+ "cuts": {
+  "f0.05": {
+   "n": [
+    22,
+    37
+   ],
+   "none_share": [
+    1.0,
+    1.0
+   ],
+   "above_share": [
+    0.0,
+    0.0
+   ],
+   "log_ratio_mean": [
+    null,
+    null
+   ],
+   "stems": {
+    "A": {
+     "raw": -0.031,
+     "raw_ci": [
+      -0.148,
+      0.081
+     ],
+     "adjusted": -0.031,
+     "adjusted_ci": [
+      -0.148,
+      0.081
+     ],
+     "slope_per_log10": 0.0,
+     "slope_ci": [
+      0.0,
+      0.0
+     ],
+     "r_ld_number": NaN
+    },
+    "C": {
+     "raw": -0.073,
+     "raw_ci": [
+      -0.169,
+      0.02
+     ],
+     "adjusted": -0.073,
+     "adjusted_ci": [
+      -0.169,
+      0.02
+     ],
+     "slope_per_log10": 0.0,
+     "slope_ci": [
+      0.0,
+      0.0
+     ],
+     "r_ld_number": NaN
+    }
+   },
+   "above_share_diff": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "log_ratio_diff": [
+    NaN,
+    NaN,
+    NaN
+   ]
+  },
+  "f0.10": {
+   "n": [
+    267,
+    267
+   ],
+   "none_share": [
+    0.993,
+    0.996
+   ],
+   "above_share": [
+    0.0,
+    0.0
+   ],
+   "log_ratio_mean": [
+    -1.2068,
+    -1.7112
+   ],
+   "stems": {
+    "A": {
+     "raw": -0.007,
+     "raw_ci": [
+      -0.043,
+      0.028
+     ],
+     "adjusted": -0.007,
+     "adjusted_ci": [
+      -0.042,
+      0.028
+     ],
+     "slope_per_log10": 0.42,
+     "slope_ci": [
+      0.0,
+      2.309
+     ],
+     "r_ld_number": 0.987
+    },
+    "C": {
+     "raw": 0.007,
+     "raw_ci": [
+      -0.024,
+      0.042
+     ],
+     "adjusted": 0.008,
+     "adjusted_ci": [
+      -0.023,
+      0.043
+     ],
+     "slope_per_log10": -0.26,
+     "slope_ci": [
+      -2.189,
+      0.609
+     ],
+     "r_ld_number": -0.64
+    }
+   },
+   "above_share_diff": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "log_ratio_diff": [
+    0.504,
+    0.155,
+    0.854
+   ]
+  },
+  "f0.20": {
+   "n": [
+    313,
+    328
+   ],
+   "none_share": [
+    0.942,
+    0.97
+   ],
+   "above_share": [
+    0.006,
+    0.003
+   ],
+   "log_ratio_mean": [
+    -1.1424,
+    -0.8992
+   ],
+   "stems": {
+    "A": {
+     "raw": 0.014,
+     "raw_ci": [
+      -0.027,
+      0.055
+     ],
+     "adjusted": 0.016,
+     "adjusted_ci": [
+      -0.026,
+      0.055
+     ],
+     "slope_per_log10": 0.349,
+     "slope_ci": [
+      -0.096,
+      0.63
+     ],
+     "r_ld_number": 0.535
+    },
+    "C": {
+     "raw": -0.002,
+     "raw_ci": [
+      -0.038,
+      0.039
+     ],
+     "adjusted": -0.001,
+     "adjusted_ci": [
+      -0.04,
+      0.035
+     ],
+     "slope_per_log10": 0.482,
+     "slope_ci": [
+      -0.089,
+      0.964
+     ],
+     "r_ld_number": 0.577
+    }
+   },
+   "above_share_diff": [
+    0.003,
+    -0.006,
+    0.016
+   ],
+   "log_ratio_diff": [
+    -0.243,
+    -0.825,
+    0.38
+   ]
+  },
+  "f0.30": {
+   "n": [
+    339,
+    333
+   ],
+   "none_share": [
+    0.897,
+    0.943
+   ],
+   "above_share": [
+    0.024,
+    0.009
+   ],
+   "log_ratio_mean": [
+    -0.8981,
+    -0.9705
+   ],
+   "stems": {
+    "A": {
+     "raw": 0.051,
+     "raw_ci": [
+      -0.021,
+      0.123
+     ],
+     "adjusted": 0.024,
+     "adjusted_ci": [
+      -0.045,
+      0.088
+     ],
+     "slope_per_log10": 0.508,
+     "slope_ci": [
+      0.169,
+      1.01
+     ],
+     "r_ld_number": 0.367
+    },
+    "C": {
+     "raw": -0.015,
+     "raw_ci": [
+      -0.074,
+      0.04
+     ],
+     "adjusted": -0.034,
+     "adjusted_ci": [
+      -0.091,
+      0.018
+     ],
+     "slope_per_log10": 0.367,
+     "slope_ci": [
+      0.106,
+      0.655
+     ],
+     "r_ld_number": 0.377
+    }
+   },
+   "above_share_diff": [
+    0.015,
+    -0.003,
+    0.035
+   ],
+   "log_ratio_diff": [
+    0.072,
+    -0.42,
+    0.589
+   ]
+  },
+  "f0.40": {
+   "n": [
+    313,
+    320
+   ],
+   "none_share": [
+    0.866,
+    0.869
+   ],
+   "above_share": [
+    0.035,
+    0.072
+   ],
+   "log_ratio_mean": [
+    -0.702,
+    -0.2889
+   ],
+   "stems": {
+    "A": {
+     "raw": -0.268,
+     "raw_ci": [
+      -0.44,
+      -0.103
+     ],
+     "adjusted": -0.192,
+     "adjusted_ci": [
+      -0.316,
+      -0.052
+     ],
+     "slope_per_log10": 1.475,
+     "slope_ci": [
+      1.078,
+      1.871
+     ],
+     "r_ld_number": 0.629
+    },
+    "C": {
+     "raw": -0.216,
+     "raw_ci": [
+      -0.335,
+      -0.091
+     ],
+     "adjusted": -0.159,
+     "adjusted_ci": [
+      -0.251,
+      -0.059
+     ],
+     "slope_per_log10": 1.096,
+     "slope_ci": [
+      0.803,
+      1.391
+     ],
+     "r_ld_number": 0.643
+    }
+   },
+   "above_share_diff": [
+    -0.037,
+    -0.074,
+    -0.002
+   ],
+   "log_ratio_diff": [
+    -0.413,
+    -0.835,
+    0.015
+   ]
+  },
+  "f0.50": {
+   "n": [
+    326,
+    331
+   ],
+   "none_share": [
+    0.828,
+    0.807
+   ],
+   "above_share": [
+    0.061,
+    0.136
+   ],
+   "log_ratio_mean": [
+    -0.5241,
+    0.0254
+   ],
+   "stems": {
+    "A": {
+     "raw": -0.42,
+     "raw_ci": [
+      -0.664,
+      -0.187
+     ],
+     "adjusted": -0.2,
+     "adjusted_ci": [
+      -0.366,
+      -0.035
+     ],
+     "slope_per_log10": 1.737,
+     "slope_ci": [
+      1.31,
+      2.234
+     ],
+     "r_ld_number": 0.528
+    },
+    "C": {
+     "raw": -0.358,
+     "raw_ci": [
+      -0.517,
+      -0.196
+     ],
+     "adjusted": -0.196,
+     "adjusted_ci": [
+      -0.308,
+      -0.087
+     ],
+     "slope_per_log10": 1.304,
+     "slope_ci": [
+      0.997,
+      1.628
+     ],
+     "r_ld_number": 0.591
+    }
+   },
+   "above_share_diff": [
+    -0.075,
+    -0.12,
+    -0.029
+   ],
+   "log_ratio_diff": [
+    -0.549,
+    -0.854,
+    -0.245
+   ]
+  },
+  "f0.60": {
+   "n": [
+    363,
+    348
+   ],
+   "none_share": [
+    0.747,
+    0.672
+   ],
+   "above_share": [
+    0.11,
+    0.221
+   ],
+   "log_ratio_mean": [
+    -0.4352,
+    0.0069
+   ],
+   "stems": {
+    "A": {
+     "raw": -0.481,
+     "raw_ci": [
+      -0.765,
+      -0.197
+     ],
+     "adjusted": -0.119,
+     "adjusted_ci": [
+      -0.335,
+      0.108
+     ],
+     "slope_per_log10": 1.647,
+     "slope_ci": [
+      1.249,
+      2.089
+     ],
+     "r_ld_number": 0.468
+    },
+    "C": {
+     "raw": -0.344,
+     "raw_ci": [
+      -0.535,
+      -0.16
+     ],
+     "adjusted": -0.106,
+     "adjusted_ci": [
+      -0.251,
+      0.044
+     ],
+     "slope_per_log10": 1.118,
+     "slope_ci": [
+      0.843,
+      1.405
+     ],
+     "r_ld_number": 0.479
+    }
+   },
+   "above_share_diff": [
+    -0.111,
+    -0.168,
+    -0.058
+   ],
+   "log_ratio_diff": [
+    -0.442,
+    -0.666,
+    -0.219
+   ]
+  },
+  "f0.70": {
+   "n": [
+    289,
+    316
+   ],
+   "none_share": [
+    0.443,
+    0.418
+   ],
+   "above_share": [
+    0.277,
+    0.351
+   ],
+   "log_ratio_mean": [
+    -0.1937,
+    -0.0393
+   ],
+   "stems": {
+    "A": {
+     "raw": -0.506,
+     "raw_ci": [
+      -0.914,
+      -0.09
+     ],
+     "adjusted": -0.252,
+     "adjusted_ci": [
+      -0.594,
+      0.089
+     ],
+     "slope_per_log10": 2.314,
+     "slope_ci": [
+      1.903,
+      2.759
+     ],
+     "r_ld_number": 0.528
+    },
+    "C": {
+     "raw": -0.39,
+     "raw_ci": [
+      -0.675,
+      -0.126
+     ],
+     "adjusted": -0.22,
+     "adjusted_ci": [
+      -0.444,
+      -0.015
+     ],
+     "slope_per_log10": 1.583,
+     "slope_ci": [
+      1.327,
+      1.865
+     ],
+     "r_ld_number": 0.552
+    }
+   },
+   "above_share_diff": [
+    -0.074,
+    -0.149,
+    -0.003
+   ],
+   "log_ratio_diff": [
+    -0.154,
+    -0.311,
+    -0.01
+   ]
+  },
+  "f0.80": {
+   "n": [
+    271,
+    275
+   ],
+   "none_share": [
+    0.155,
+    0.16
+   ],
+   "above_share": [
+    0.387,
+    0.433
+   ],
+   "log_ratio_mean": [
+    -0.1837,
+    -0.0731
+   ],
+   "stems": {
+    "A": {
+     "raw": -0.477,
+     "raw_ci": [
+      -1.041,
+      0.09
+     ],
+     "adjusted": -0.212,
+     "adjusted_ci": [
+      -0.693,
+      0.258
+     ],
+     "slope_per_log10": 2.897,
+     "slope_ci": [
+      2.444,
+      3.398
+     ],
+     "r_ld_number": 0.552
+    },
+    "C": {
+     "raw": -0.434,
+     "raw_ci": [
+      -0.791,
+      -0.07
+     ],
+     "adjusted": -0.25,
+     "adjusted_ci": [
+      -0.543,
+      0.049
+     ],
+     "slope_per_log10": 2.01,
+     "slope_ci": [
+      1.705,
+      2.347
+     ],
+     "r_ld_number": 0.59
+    }
+   },
+   "above_share_diff": [
+    -0.045,
+    -0.126,
+    0.036
+   ],
+   "log_ratio_diff": [
+    -0.111,
+    -0.229,
+    0.003
+   ]
+  },
+  "f0.90": {
+   "n": [
+    400,
+    400
+   ],
+   "none_share": [
+    0.052,
+    0.052
+   ],
+   "above_share": [
+    0.44,
+    0.405
+   ],
+   "log_ratio_mean": [
+    -0.1327,
+    -0.1307
+   ],
+   "stems": {
+    "A": {
+     "raw": -0.07,
+     "raw_ci": [
+      -0.646,
+      0.533
+     ],
+     "adjusted": -0.062,
+     "adjusted_ci": [
+      -0.573,
+      0.436
+     ],
+     "slope_per_log10": 4.118,
+     "slope_ci": [
+      3.641,
+      4.627
+     ],
+     "r_ld_number": 0.589
+    },
+    "C": {
+     "raw": -0.193,
+     "raw_ci": [
+      -0.613,
+      0.23
+     ],
+     "adjusted": -0.187,
+     "adjusted_ci": [
+      -0.514,
+      0.128
+     ],
+     "slope_per_log10": 3.138,
+     "slope_ci": [
+      2.827,
+      3.493
+     ],
+     "r_ld_number": 0.638
+    }
+   },
+   "above_share_diff": [
+    0.035,
+    -0.035,
+    0.105
+   ],
+   "log_ratio_diff": [
+    -0.002,
+    -0.087,
+    0.085
+   ]
+  },
+  "full": {
+   "n": [
+    400,
+    400
+   ],
+   "none_share": [
+    0.022,
+    0.028
+   ],
+   "above_share": [
+    0.47,
+    0.438
+   ],
+   "log_ratio_mean": [
+    -0.081,
+    -0.0673
+   ],
+   "stems": {
+    "A": {
+     "raw": -0.014,
+     "raw_ci": [
+      -0.649,
+      0.594
+     ],
+     "adjusted": 0.044,
+     "adjusted_ci": [
+      -0.408,
+      0.486
+     ],
+     "slope_per_log10": 5.19,
+     "slope_ci": [
+      4.802,
+      5.647
+     ],
+     "r_ld_number": 0.679
+    },
+    "C": {
+     "raw": -0.189,
+     "raw_ci": [
+      -0.607,
+      0.232
+     ],
+     "adjusted": -0.147,
+     "adjusted_ci": [
+      -0.457,
+      0.182
+     ],
+     "slope_per_log10": 3.911,
+     "slope_ci": [
+      3.613,
+      4.224
+     ],
+     "r_ld_number": 0.725
+    }
+   },
+   "above_share_diff": [
+    0.032,
+    -0.035,
+    0.097
+   ],
+   "log_ratio_diff": [
+    -0.014,
+    -0.096,
+    0.064
+   ]
+  }
+ }
+}

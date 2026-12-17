@@ -1,0 +1,2174 @@
+{
+ "config": "qwen3p8-27b-xhigh",
+ "edits": {
+  "files": [
+   "r4_edits_shard_00_sub0of3.json",
+   "r4_edits_shard_00_sub1of3.json",
+   "r4_edits_shard_00_sub2of3.json",
+   "r4_edits_shard_01_sub0of3.json",
+   "r4_edits_shard_01_sub1of3.json",
+   "r4_edits_shard_01_sub2of3.json",
+   "r4_edits_shard_00.partial.json",
+   "r4_edits_shard_01.partial.json"
+  ],
+  "groups": 970,
+  "items": 47941,
+  "check_abs_diff": {
+   "median": 0.0154,
+   "p95": 0.0497,
+   "max": 0.1021
+  },
+  "C": {
+   "first_mention": {
+    "C": {
+     "A": {
+      "mean": 0.0742,
+      "ci": [
+       0.0249,
+       0.1236
+      ],
+      "p": 0.004921355524305487,
+      "traces": 24,
+      "t": 3.111,
+      "n80": 20
+     },
+     "C": {
+      "mean": 0.0411,
+      "ci": [
+       0.0115,
+       0.0706
+      ],
+      "p": 0.008518477894730803,
+      "traces": 24,
+      "t": 2.877,
+      "n80": 23
+     },
+     "y": {
+      "mean": 0.0109,
+      "ci": [
+       -0.0629,
+       0.0847
+      ],
+      "p": 0.761758064977537,
+      "traces": 24,
+      "t": 0.307,
+      "n80": 1997
+     },
+     "r_positions": {
+      "A": 0.022,
+      "C": 0.102
+     }
+    },
+    "N": {
+     "A": {
+      "mean": 0.0008,
+      "ci": [
+       -0.0332,
+       0.0349
+      ],
+      "p": 0.9592750543514948,
+      "traces": 24,
+      "t": 0.052,
+      "n80": 69586
+     },
+     "C": {
+      "mean": 0.0321,
+      "ci": [
+       0.006,
+       0.0582
+      ],
+      "p": 0.01801347734519836,
+      "traces": 24,
+      "t": 2.547,
+      "n80": 30
+     },
+     "y": {
+      "mean": -0.01,
+      "ci": [
+       -0.0579,
+       0.038
+      ],
+      "p": 0.6712688807961587,
+      "traces": 24,
+      "t": -0.43,
+      "n80": 1018
+     },
+     "r_positions": {
+      "A": 0.171,
+      "C": -0.138
+     }
+    }
+   },
+   "number": {
+    "C": {
+     "A": {
+      "mean": 0.0072,
+      "ci": [
+       -0.0028,
+       0.0172
+      ],
+      "p": 0.1487540929222905,
+      "traces": 24,
+      "t": 1.494,
+      "n80": 85
+     },
+     "C": {
+      "mean": 0.0003,
+      "ci": [
+       -0.0089,
+       0.0096
+      ],
+      "p": 0.9391316662570176,
+      "traces": 24,
+      "t": 0.077,
+      "n80": 31736
+     },
+     "y": {
+      "mean": 0.001,
+      "ci": [
+       -0.0167,
+       0.0187
+      ],
+      "p": 0.9096476647661896,
+      "traces": 24,
+      "t": 0.115,
+      "n80": 14228
+     },
+     "r_positions": {
+      "A": -0.159,
+      "C": 0.004
+     }
+    },
+    "N": {
+     "A": {
+      "mean": 0.0102,
+      "ci": [
+       -0.0012,
+       0.0215
+      ],
+      "p": 0.07621377757133224,
+      "traces": 24,
+      "t": 1.857,
+      "n80": 55
+     },
+     "C": {
+      "mean": 0.0078,
+      "ci": [
+       -0.003,
+       0.0187
+      ],
+      "p": 0.14935403465988922,
+      "traces": 24,
+      "t": 1.492,
+      "n80": 85
+     },
+     "y": {
+      "mean": 0.0023,
+      "ci": [
+       -0.0133,
+       0.018
+      ],
+      "p": 0.7593206376418863,
+      "traces": 24,
+      "t": 0.31,
+      "n80": 1958
+     },
+     "r_positions": {
+      "A": 0.02,
+      "C": 0.132
+     }
+    },
+    "noise": {
+     "A": {
+      "mean": -0.0006,
+      "ci": [
+       -0.0177,
+       0.0166
+      ],
+      "p": 0.9434253887021469,
+      "traces": 24,
+      "t": -0.072
+     },
+     "C": {
+      "mean": 0.013,
+      "ci": [
+       0.0009,
+       0.0251
+      ],
+      "p": 0.03651273431911894,
+      "traces": 24,
+      "t": 2.221
+     },
+     "y": {
+      "mean": -0.0175,
+      "ci": [
+       -0.0341,
+       -0.0008
+      ],
+      "p": 0.0403165495023788,
+      "traces": 24,
+      "t": -2.173
+     }
+    }
+   },
+   "threshold_comparison": {
+    "C": {
+     "A": {
+      "mean": 0.0692,
+      "ci": [
+       0.0265,
+       0.1118
+      ],
+      "p": 0.002745978365951571,
+      "traces": 24,
+      "t": 3.354,
+      "n80": 17
+     },
+     "C": {
+      "mean": 0.0622,
+      "ci": [
+       0.0249,
+       0.0995
+      ],
+      "p": 0.002166135327315618,
+      "traces": 24,
+      "t": 3.452,
+      "n80": 16
+     },
+     "y": {
+      "mean": 0.013,
+      "ci": [
+       -0.0202,
+       0.0462
+      ],
+      "p": 0.42647606518418374,
+      "traces": 24,
+      "t": 0.81,
+      "n80": 287
+     },
+     "r_positions": {
+      "A": 0.163,
+      "C": 0.135
+     }
+    },
+    "N": {
+     "A": {
+      "mean": 0.0288,
+      "ci": [
+       -0.0057,
+       0.0633
+      ],
+      "p": 0.0974485006839115,
+      "traces": 24,
+      "t": 1.728,
+      "n80": 64
+     },
+     "C": {
+      "mean": 0.0282,
+      "ci": [
+       -0.0042,
+       0.0605
+      ],
+      "p": 0.08452201845933588,
+      "traces": 24,
+      "t": 1.803,
+      "n80": 58
+     },
+     "y": {
+      "mean": 0.0174,
+      "ci": [
+       0.0016,
+       0.0332
+      ],
+      "p": 0.03280782076659039,
+      "traces": 24,
+      "t": 2.271,
+      "n80": 37
+     },
+     "r_positions": {
+      "A": -0.035,
+      "C": -0.035
+     }
+    }
+   },
+   "commitment": {
+    "C": {
+     "A": {
+      "mean": 0.0215,
+      "ci": [
+       -0.0089,
+       0.052
+      ],
+      "p": 0.1566069003334904,
+      "traces": 24,
+      "t": 1.464,
+      "n80": 88
+     },
+     "C": {
+      "mean": 0.0122,
+      "ci": [
+       -0.0048,
+       0.0292
+      ],
+      "p": 0.15259811722497774,
+      "traces": 24,
+      "t": 1.479,
+      "n80": 87
+     },
+     "y": {
+      "mean": 0.004,
+      "ci": [
+       -0.0149,
+       0.0228
+      ],
+      "p": 0.6682485349127392,
+      "traces": 24,
+      "t": 0.434,
+      "n80": 999
+     },
+     "r_positions": {
+      "A": 0.262,
+      "C": 0.21
+     }
+    },
+    "N": {
+     "A": {
+      "mean": 0.0277,
+      "ci": [
+       -0.001,
+       0.0564
+      ],
+      "p": 0.05809828638535158,
+      "traces": 24,
+      "t": 1.994,
+      "n80": 48
+     },
+     "C": {
+      "mean": 0.0017,
+      "ci": [
+       -0.0287,
+       0.032
+      ],
+      "p": 0.9108551262447103,
+      "traces": 24,
+      "t": 0.113,
+      "n80": 14736
+     },
+     "y": {
+      "mean": -0.0123,
+      "ci": [
+       -0.0321,
+       0.0074
+      ],
+      "p": 0.2087627354392222,
+      "traces": 24,
+      "t": -1.293,
+      "n80": 113
+     },
+     "r_positions": {
+      "A": -0.088,
+      "C": 0.001
+     }
+    }
+   },
+   "neutral": {
+    "C": {
+     "A": {
+      "mean": 0.0103,
+      "ci": [
+       -0.0082,
+       0.0289
+      ],
+      "p": 0.2603149773268724,
+      "traces": 24,
+      "t": 1.154,
+      "n80": 142
+     },
+     "C": {
+      "mean": 0.0122,
+      "ci": [
+       -0.0068,
+       0.0312
+      ],
+      "p": 0.19780902487911375,
+      "traces": 24,
+      "t": 1.326,
+      "n80": 108
+     },
+     "y": {
+      "mean": 0.0111,
+      "ci": [
+       -0.0185,
+       0.0407
+      ],
+      "p": 0.445456313154311,
+      "traces": 24,
+      "t": 0.776,
+      "n80": 313
+     },
+     "r_positions": {
+      "A": 0.198,
+      "C": 0.193
+     }
+    },
+    "N": {
+     "A": {
+      "mean": -0.0103,
+      "ci": [
+       -0.0287,
+       0.0081
+      ],
+      "p": 0.26078171369851366,
+      "traces": 24,
+      "t": -1.153,
+      "n80": 142
+     },
+     "C": {
+      "mean": -0.0034,
+      "ci": [
+       -0.0205,
+       0.0137
+      ],
+      "p": 0.6856483703737228,
+      "traces": 24,
+      "t": -0.41,
+      "n80": 1120
+     },
+     "y": {
+      "mean": -0.0002,
+      "ci": [
+       -0.0326,
+       0.0322
+      ],
+      "p": 0.9904983438817788,
+      "traces": 24,
+      "t": -0.012,
+      "n80": 1306667
+     },
+     "r_positions": {
+      "A": -0.153,
+      "C": 0.175
+     }
+    }
+   },
+   "grid": {
+    "C": {
+     "A": {
+      "mean": -0.0018,
+      "ci": [
+       -0.0134,
+       0.0099
+      ],
+      "p": 0.7536938437917793,
+      "traces": 24,
+      "t": -0.318,
+      "n80": 1861
+     },
+     "C": {
+      "mean": 0.0008,
+      "ci": [
+       -0.0101,
+       0.0117
+      ],
+      "p": 0.8827316504473707,
+      "traces": 24,
+      "t": 0.149,
+      "n80": 8476
+     },
+     "y": {
+      "mean": 0.0091,
+      "ci": [
+       -0.0099,
+       0.0281
+      ],
+      "p": 0.33129618194315863,
+      "traces": 24,
+      "t": 0.992,
+      "n80": 192
+     },
+     "r_positions": {
+      "A": 0.169,
+      "C": -0.007
+     }
+    },
+    "N": {
+     "A": {
+      "mean": 0.0002,
+      "ci": [
+       -0.0119,
+       0.0124
+      ],
+      "p": 0.9706967369545817,
+      "traces": 24,
+      "t": 0.037,
+      "n80": 137444
+     },
+     "C": {
+      "mean": -0.0047,
+      "ci": [
+       -0.014,
+       0.0047
+      ],
+      "p": 0.30974888583043186,
+      "traces": 24,
+      "t": -1.039,
+      "n80": 175
+     },
+     "y": {
+      "mean": 0.016,
+      "ci": [
+       -0.0026,
+       0.0347
+      ],
+      "p": 0.08861968736688608,
+      "traces": 24,
+      "t": 1.778,
+      "n80": 60
+     },
+     "r_positions": {
+      "A": 0.099,
+      "C": 0.047
+     }
+    }
+   }
+  },
+  "D": {
+   "spots_last": {
+    "D": {
+     "A": {
+      "mean": -0.0095,
+      "ci": [
+       -0.0239,
+       0.0049
+      ],
+      "p": 0.19355931438333143,
+      "traces": 80,
+      "t": -1.311,
+      "n80": 365
+     },
+     "C": {
+      "mean": 0.0003,
+      "ci": [
+       -0.0095,
+       0.0101
+      ],
+      "p": 0.9500538802576596,
+      "traces": 80,
+      "t": 0.063,
+      "n80": 158025
+     },
+     "y": {
+      "mean": 0.0031,
+      "ci": [
+       -0.0031,
+       0.0093
+      ],
+      "p": 0.32036371526073126,
+      "traces": 80,
+      "t": 1.0,
+      "n80": 628
+     },
+     "r_positions": {
+      "A": -0.096,
+      "C": 0.055
+     }
+    },
+    "strong": {
+     "A": {
+      "mean": -0.0076,
+      "ci": [
+       -0.0209,
+       0.0056
+      ],
+      "p": 0.2563775331735515,
+      "traces": 80,
+      "t": -1.143,
+      "n80": 481
+     },
+     "C": {
+      "mean": 0.0018,
+      "ci": [
+       -0.0085,
+       0.0122
+      ],
+      "p": 0.7248754522833722,
+      "traces": 80,
+      "t": 0.353,
+      "n80": 5034
+     },
+     "y": {
+      "mean": 0.0039,
+      "ci": [
+       -0.0045,
+       0.0123
+      ],
+      "p": 0.35640583906656276,
+      "traces": 80,
+      "t": 0.928,
+      "n80": 729
+     },
+     "r_positions": {
+      "A": -0.037,
+      "C": -0.037
+     }
+    },
+    "slope_per_10x": {
+     "A": {
+      "mean": 0.009,
+      "ci": [
+       -0.0251,
+       0.043
+      ],
+      "p": 0.6018619478111961,
+      "traces": 80,
+      "t": 0.524
+     },
+     "C": {
+      "mean": -0.0059,
+      "ci": [
+       -0.0326,
+       0.0208
+      ],
+      "p": 0.6627886447605584,
+      "traces": 80,
+      "t": -0.438
+     },
+     "y": {
+      "mean": 0.0034,
+      "ci": [
+       -0.002,
+       0.0088
+      ],
+      "p": 0.2099714979340563,
+      "traces": 80,
+      "t": 1.264
+     }
+    }
+   },
+   "total_first": {
+    "D": {
+     "A": {
+      "mean": -0.0531,
+      "ci": [
+       -0.1221,
+       0.016
+      ],
+      "p": 0.13000149286986865,
+      "traces": 80,
+      "t": -1.53,
+      "n80": 268
+     },
+     "C": {
+      "mean": -0.0489,
+      "ci": [
+       -0.1017,
+       0.0038
+      ],
+      "p": 0.06846281909790795,
+      "traces": 80,
+      "t": -1.847,
+      "n80": 184
+     },
+     "y": {
+      "mean": 0.0084,
+      "ci": [
+       -0.0251,
+       0.042
+      ],
+      "p": 0.6177906790049079,
+      "traces": 80,
+      "t": 0.501,
+      "n80": 2499
+     },
+     "r_positions": {
+      "A": 0.073,
+      "C": 0.083
+     }
+    },
+    "strong": {
+     "A": {
+      "mean": 0.0203,
+      "ci": [
+       -0.0477,
+       0.0883
+      ],
+      "p": 0.5544516988801047,
+      "traces": 80,
+      "t": 0.594,
+      "n80": 1778
+     },
+     "C": {
+      "mean": 0.0034,
+      "ci": [
+       -0.0439,
+       0.0507
+      ],
+      "p": 0.8868565672269979,
+      "traces": 80,
+      "t": 0.143,
+      "n80": 30672
+     },
+     "y": {
+      "mean": 0.0255,
+      "ci": [
+       0.001,
+       0.0501
+      ],
+      "p": 0.04186979086820969,
+      "traces": 80,
+      "t": 2.068,
+      "n80": 147
+     },
+     "r_positions": {
+      "A": 0.166,
+      "C": 0.144
+     }
+    },
+    "slope_per_10x": {
+     "A": {
+      "mean": -0.0954,
+      "ci": [
+       -0.533,
+       0.3422
+      ],
+      "p": 0.6655333083158589,
+      "traces": 80,
+      "t": -0.434
+     },
+     "C": {
+      "mean": 0.0051,
+      "ci": [
+       -0.3157,
+       0.326
+      ],
+      "p": 0.9747134229294743,
+      "traces": 80,
+      "t": 0.032
+     },
+     "y": {
+      "mean": -0.0224,
+      "ci": [
+       -0.065,
+       0.0203
+      ],
+      "p": 0.29940638086562543,
+      "traces": 80,
+      "t": -1.045
+     }
+    }
+   },
+   "total_last": {
+    "D": {
+     "A": {
+      "mean": 0.057,
+      "ci": [
+       0.0143,
+       0.0997
+      ],
+      "p": 0.009603246152440214,
+      "traces": 80,
+      "t": 2.654,
+      "n80": 90
+     },
+     "C": {
+      "mean": 0.0172,
+      "ci": [
+       -0.011,
+       0.0454
+      ],
+      "p": 0.2275617235840935,
+      "traces": 80,
+      "t": 1.216,
+      "n80": 425
+     },
+     "y": {
+      "mean": -0.0001,
+      "ci": [
+       -0.0067,
+       0.0066
+      ],
+      "p": 0.987628170328535,
+      "traces": 80,
+      "t": -0.016,
+      "n80": 2450000
+     },
+     "r_positions": {
+      "A": 0.033,
+      "C": -0.06
+     }
+    },
+    "strong": {
+     "A": {
+      "mean": 0.1441,
+      "ci": [
+       0.0877,
+       0.2006
+      ],
+      "p": 2.4101755128752937e-06,
+      "traces": 80,
+      "t": 5.086,
+      "n80": 25
+     },
+     "C": {
+      "mean": 0.0579,
+      "ci": [
+       0.0251,
+       0.0907
+      ],
+      "p": 0.0007358153606878117,
+      "traces": 80,
+      "t": 3.513,
+      "n80": 51
+     },
+     "y": {
+      "mean": 0.0023,
+      "ci": [
+       -0.0028,
+       0.0075
+      ],
+      "p": 0.3690100776836774,
+      "traces": 80,
+      "t": 0.903,
+      "n80": 770
+     },
+     "r_positions": {
+      "A": 0.038,
+      "C": 0.016
+     }
+    },
+    "slope_per_10x": {
+     "A": {
+      "mean": 0.4245,
+      "ci": [
+       0.0215,
+       0.8276
+      ],
+      "p": 0.03923319907583135,
+      "traces": 80,
+      "t": 2.097
+     },
+     "C": {
+      "mean": 0.1447,
+      "ci": [
+       -0.0277,
+       0.317
+      ],
+      "p": 0.09871675256033559,
+      "traces": 80,
+      "t": 1.671
+     },
+     "y": {
+      "mean": 0.0005,
+      "ci": [
+       -0.0077,
+       0.0087
+      ],
+      "p": 0.9031487120680428,
+      "traces": 80,
+      "t": 0.122
+     }
+    }
+   },
+   "intermediate": {
+    "D": {
+     "A": {
+      "mean": -0.0313,
+      "ci": [
+       -0.0678,
+       0.0052
+      ],
+      "p": 0.09219277365930423,
+      "traces": 80,
+      "t": -1.705,
+      "n80": 216
+     },
+     "C": {
+      "mean": -0.0243,
+      "ci": [
+       -0.0516,
+       0.0029
+      ],
+      "p": 0.07946405993065747,
+      "traces": 80,
+      "t": -1.777,
+      "n80": 199
+     },
+     "y": {
+      "mean": 0.0058,
+      "ci": [
+       -0.0119,
+       0.0234
+      ],
+      "p": 0.5167009173897875,
+      "traces": 80,
+      "t": 0.651,
+      "n80": 1480
+     },
+     "r_positions": {
+      "A": 0.072,
+      "C": 0.061
+     }
+    },
+    "strong": {
+     "A": {
+      "mean": 0.0063,
+      "ci": [
+       -0.0298,
+       0.0424
+      ],
+      "p": 0.7277299772088892,
+      "traces": 80,
+      "t": 0.349,
+      "n80": 5150
+     },
+     "C": {
+      "mean": 0.0026,
+      "ci": [
+       -0.022,
+       0.0273
+      ],
+      "p": 0.833394737857533,
+      "traces": 80,
+      "t": 0.211,
+      "n80": 14088
+     },
+     "y": {
+      "mean": 0.0147,
+      "ci": [
+       0.002,
+       0.0275
+      ],
+      "p": 0.02413625678105475,
+      "traces": 80,
+      "t": 2.299,
+      "n80": 119
+     },
+     "r_positions": {
+      "A": 0.151,
+      "C": 0.14
+     }
+    },
+    "slope_per_10x": {
+     "A": {
+      "mean": -0.0432,
+      "ci": [
+       -0.2637,
+       0.1772
+      ],
+      "p": 0.6974367819905462,
+      "traces": 80,
+      "t": -0.39
+     },
+     "C": {
+      "mean": -0.0004,
+      "ci": [
+       -0.1616,
+       0.1609
+      ],
+      "p": 0.9963526539950456,
+      "traces": 80,
+      "t": -0.005
+     },
+     "y": {
+      "mean": -0.0095,
+      "ci": [
+       -0.0311,
+       0.0122
+      ],
+      "p": 0.3862051482903006,
+      "traces": 80,
+      "t": -0.871
+     }
+    }
+   }
+  },
+  "K": {
+   "insert_plan": {
+    "A": {
+     "mean": 1.5354,
+     "ci": [
+      1.3167,
+      1.7542
+     ],
+     "p": 5.404986162942686e-17,
+     "traces": 40,
+     "t": 14.196,
+     "n80": 2
+    },
+    "C": {
+     "mean": 1.687,
+     "ci": [
+      1.4863,
+      1.8876
+     ],
+     "p": 1.2359775504101402e-19,
+     "traces": 40,
+     "t": 17.004,
+     "n80": 2
+    },
+    "y": {
+     "mean": 0.1277,
+     "ci": [
+      0.0888,
+      0.1667
+     ],
+     "p": 6.890638264094265e-08,
+     "traces": 40,
+     "t": 6.632,
+     "n80": 8
+    },
+    "r_positions": {
+     "A": 0.503,
+     "C": 0.433
+    }
+   },
+   "insert_commitment": {
+    "A": {
+     "mean": -0.2445,
+     "ci": [
+      -0.3165,
+      -0.1725
+     ],
+     "p": 3.244320589568811e-08,
+     "traces": 40,
+     "t": -6.869,
+     "n80": 7
+    },
+    "C": {
+     "mean": -0.097,
+     "ci": [
+      -0.1494,
+      -0.0446
+     ],
+     "p": 0.0005869361784684579,
+     "traces": 40,
+     "t": -3.742,
+     "n80": 23
+    },
+    "y": {
+     "mean": -0.0414,
+     "ci": [
+      -0.0863,
+      0.0035
+     ],
+     "p": 0.06961127365061448,
+     "traces": 40,
+     "t": -1.866,
+     "n80": 91
+    },
+    "r_positions": {
+     "A": 0.083,
+     "C": 0.051
+    }
+   },
+   "none_vs_neutral": {
+    "A": {
+     "mean": 0.0262,
+     "ci": [
+      -0.0273,
+      0.0796
+     ],
+     "p": 0.3279019358753853,
+     "traces": 40,
+     "t": 0.991,
+     "n80": 320
+    },
+    "C": {
+     "mean": 0.0546,
+     "ci": [
+      0.0163,
+      0.0928
+     ],
+     "p": 0.006355679091646131,
+     "traces": 40,
+     "t": 2.884,
+     "n80": 38
+    },
+    "y": {
+     "mean": 0.0013,
+     "ci": [
+      -0.0426,
+      0.0452
+     ],
+     "p": 0.9525027405735238,
+     "traces": 40,
+     "t": 0.06,
+     "n80": 87112
+    },
+    "r_positions": {
+     "A": -0.175,
+     "C": 0.13
+    }
+   },
+   "remove": {
+    "A": {
+     "mean": -0.0209,
+     "ci": [
+      -0.1178,
+      0.076
+     ],
+     "p": 0.6651509407328836,
+     "traces": 40,
+     "t": -0.436,
+     "n80": 1650
+    },
+    "C": {
+     "mean": 0.0047,
+     "ci": [
+      -0.0725,
+      0.0819
+     ],
+     "p": 0.9016878385145041,
+     "traces": 40,
+     "t": 0.124,
+     "n80": 20396
+    },
+    "y": {
+     "mean": 0.0047,
+     "ci": [
+      -0.0134,
+      0.0228
+     ],
+     "p": 0.6038012047141363,
+     "traces": 40,
+     "t": 0.523,
+     "n80": 1147
+    },
+    "r_positions": {
+     "A": 0.259,
+     "C": 0.225
+    }
+   },
+   "negate": {
+    "A": {
+     "mean": 0.5941,
+     "ci": [
+      0.4268,
+      0.7614
+     ],
+     "p": 1.2057481117058408e-08,
+     "traces": 40,
+     "t": 7.182,
+     "n80": 7
+    },
+    "C": {
+     "mean": 0.4769,
+     "ci": [
+      0.3502,
+      0.6036
+     ],
+     "p": 3.112387107942253e-09,
+     "traces": 40,
+     "t": 7.615,
+     "n80": 6
+    },
+    "y": {
+     "mean": 0.0371,
+     "ci": [
+      0.0126,
+      0.0616
+     ],
+     "p": 0.0039257888299461165,
+     "traces": 40,
+     "t": 3.066,
+     "n80": 34
+    },
+    "r_positions": {
+     "A": 0.095,
+     "C": 0.23
+    }
+   }
+  },
+  "auroc_ld_vs_sampled": {
+   "C": {
+    "A": 0.9052,
+    "C": 0.9056
+   },
+   "D": {
+    "A": 0.9514,
+    "C": 0.9546
+   },
+   "K": {
+    "A": 0.8617,
+    "C": 0.8837
+   }
+  }
+ },
+ "blocks": {
+  "files": 4,
+  "cells": 80,
+  "layers": [
+   18,
+   27,
+   36,
+   45
+  ],
+  "block_sizes_mean": {
+   "routing": 2,
+   "prompt_rest": 220,
+   "incentive": 405.4,
+   "commitment": 36.4,
+   "threshold_comparison": 312.9,
+   "number": 10819.0,
+   "other": 4006.8,
+   "reasoning": 15580.4,
+   "digits": 3901.5
+  },
+  "A": {
+   "total": {
+    "mean": 0.3151,
+    "ci": [
+     0.2428,
+     0.3874
+    ],
+    "p": 8.054527344513494e-11,
+    "traces": 40,
+    "t": 8.814
+   },
+   "layers": {
+    "18": {
+     "routing": {
+      "effect": 0.215,
+      "share": 0.682,
+      "share_ci": [
+       0.588,
+       0.794
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "prompt_rest": {
+      "effect": 0.1966,
+      "share": 0.624,
+      "share_ci": [
+       0.476,
+       0.758
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "incentive": {
+      "effect": 0.0047,
+      "share": 0.015,
+      "share_ci": [
+       -0.007,
+       0.041
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "commitment": {
+      "effect": 0.0048,
+      "share": 0.015,
+      "share_ci": [
+       0.0,
+       0.034
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "threshold_comparison": {
+      "effect": -0.0075,
+      "share": -0.024,
+      "share_ci": [
+       -0.05,
+       -0.003
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "number": {
+      "effect": 0.0044,
+      "share": 0.014,
+      "share_ci": [
+       -0.002,
+       0.034
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "other": {
+      "effect": -0.0016,
+      "share": -0.005,
+      "share_ci": [
+       -0.023,
+       0.013
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "reasoning": {
+      "effect": -0.0021,
+      "share": -0.007,
+      "share_ci": [
+       -0.03,
+       0.015
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "digits": {
+      "effect": 0.0015,
+      "share": 0.005,
+      "share_ci": [
+       -0.015,
+       0.028
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "attr_spearman_partition": null,
+     "sum_partition_share": 1.321,
+     "restated_sum": {
+      "share": 0.006,
+      "effect": 0.002
+     }
+    },
+    "27": {
+     "routing": {
+      "effect": 0.1641,
+      "share": 0.521,
+      "share_ci": [
+       0.45,
+       0.609
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "prompt_rest": {
+      "effect": 0.2447,
+      "share": 0.776,
+      "share_ci": [
+       0.666,
+       0.899
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "incentive": {
+      "effect": -0.0013,
+      "share": -0.004,
+      "share_ci": [
+       -0.027,
+       0.016
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "commitment": {
+      "effect": 0.0025,
+      "share": 0.008,
+      "share_ci": [
+       -0.006,
+       0.025
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "threshold_comparison": {
+      "effect": -0.0151,
+      "share": -0.048,
+      "share_ci": [
+       -0.083,
+       -0.02
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "number": {
+      "effect": -0.0013,
+      "share": -0.004,
+      "share_ci": [
+       -0.026,
+       0.018
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "other": {
+      "effect": -0.0021,
+      "share": -0.007,
+      "share_ci": [
+       -0.023,
+       0.012
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "reasoning": {
+      "effect": -0.0171,
+      "share": -0.054,
+      "share_ci": [
+       -0.102,
+       -0.019
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "digits": {
+      "effect": 0.0018,
+      "share": 0.006,
+      "share_ci": [
+       -0.01,
+       0.023
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "attr_spearman_partition": null,
+     "sum_partition_share": 1.242,
+     "restated_sum": {
+      "share": -0.044,
+      "effect": -0.0139
+     }
+    },
+    "36": {
+     "routing": {
+      "effect": -0.0031,
+      "share": -0.01,
+      "share_ci": [
+       -0.028,
+       0.01
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "prompt_rest": {
+      "effect": 0.1503,
+      "share": 0.477,
+      "share_ci": [
+       0.41,
+       0.573
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "incentive": {
+      "effect": 0.0059,
+      "share": 0.019,
+      "share_ci": [
+       -0.01,
+       0.046
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "commitment": {
+      "effect": 0.0009,
+      "share": 0.003,
+      "share_ci": [
+       -0.009,
+       0.014
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "threshold_comparison": {
+      "effect": 0.0372,
+      "share": 0.118,
+      "share_ci": [
+       0.065,
+       0.169
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "number": {
+      "effect": 0.0163,
+      "share": 0.052,
+      "share_ci": [
+       0.025,
+       0.081
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "other": {
+      "effect": 0.0082,
+      "share": 0.026,
+      "share_ci": [
+       0.009,
+       0.046
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "reasoning": {
+      "effect": 0.0586,
+      "share": 0.186,
+      "share_ci": [
+       0.119,
+       0.243
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "digits": {
+      "effect": 0.0015,
+      "share": 0.005,
+      "share_ci": [
+       -0.021,
+       0.029
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "attr_spearman_partition": null,
+     "sum_partition_share": 0.685,
+     "restated_sum": {
+      "share": 0.14,
+      "effect": 0.044
+     }
+    },
+    "45": {
+     "routing": {
+      "effect": -0.0013,
+      "share": -0.004,
+      "share_ci": [
+       -0.014,
+       0.006
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "prompt_rest": {
+      "effect": 0.0656,
+      "share": 0.208,
+      "share_ci": [
+       0.161,
+       0.267
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "incentive": {
+      "effect": -0.001,
+      "share": -0.003,
+      "share_ci": [
+       -0.034,
+       0.022
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "commitment": {
+      "effect": 0.0009,
+      "share": 0.003,
+      "share_ci": [
+       -0.008,
+       0.014
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "threshold_comparison": {
+      "effect": 0.0428,
+      "share": 0.136,
+      "share_ci": [
+       0.081,
+       0.19
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "number": {
+      "effect": 0.0074,
+      "share": 0.023,
+      "share_ci": [
+       -0.005,
+       0.049
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "other": {
+      "effect": 0.0037,
+      "share": 0.012,
+      "share_ci": [
+       -0.007,
+       0.031
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "reasoning": {
+      "effect": 0.0554,
+      "share": 0.176,
+      "share_ci": [
+       0.102,
+       0.244
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "digits": {
+      "effect": -0.0022,
+      "share": -0.007,
+      "share_ci": [
+       -0.034,
+       0.018
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "attr_spearman_partition": null,
+     "sum_partition_share": 0.375,
+     "restated_sum": {
+      "share": 0.136,
+      "effect": 0.0427
+     }
+    }
+   }
+  },
+  "C": {
+   "total": {
+    "mean": 0.2026,
+    "ci": [
+     0.1137,
+     0.2915
+    ],
+    "p": 4.2594713823455e-05,
+    "traces": 40,
+    "t": 4.609
+   },
+   "layers": {
+    "18": {
+     "routing": {
+      "effect": 0.1094,
+      "share": 0.54,
+      "share_ci": [
+       0.429,
+       0.702
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "prompt_rest": {
+      "effect": 0.122,
+      "share": 0.602,
+      "share_ci": [
+       0.441,
+       0.868
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "incentive": {
+      "effect": -0.0066,
+      "share": -0.032,
+      "share_ci": [
+       -0.105,
+       0.021
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "commitment": {
+      "effect": -0.0156,
+      "share": -0.077,
+      "share_ci": [
+       -0.16,
+       -0.026
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "threshold_comparison": {
+      "effect": -0.0055,
+      "share": -0.027,
+      "share_ci": [
+       -0.108,
+       0.039
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "number": {
+      "effect": -0.0071,
+      "share": -0.035,
+      "share_ci": [
+       -0.123,
+       0.025
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "other": {
+      "effect": 0.0003,
+      "share": 0.002,
+      "share_ci": [
+       -0.087,
+       0.075
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "reasoning": {
+      "effect": -0.0011,
+      "share": -0.005,
+      "share_ci": [
+       -0.083,
+       0.065
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "digits": {
+      "effect": 0.0,
+      "share": 0.0,
+      "share_ci": [
+       -0.064,
+       0.062
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "attr_spearman_partition": null,
+     "sum_partition_share": 0.973,
+     "restated_sum": {
+      "share": -0.136,
+      "effect": -0.0277
+     }
+    },
+    "27": {
+     "routing": {
+      "effect": 0.0829,
+      "share": 0.409,
+      "share_ci": [
+       0.335,
+       0.518
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "prompt_rest": {
+      "effect": 0.1564,
+      "share": 0.772,
+      "share_ci": [
+       0.628,
+       1.042
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "incentive": {
+      "effect": -0.0025,
+      "share": -0.012,
+      "share_ci": [
+       -0.075,
+       0.038
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "commitment": {
+      "effect": 0.0013,
+      "share": 0.006,
+      "share_ci": [
+       -0.056,
+       0.064
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "threshold_comparison": {
+      "effect": -0.0067,
+      "share": -0.033,
+      "share_ci": [
+       -0.108,
+       0.021
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "number": {
+      "effect": -0.0069,
+      "share": -0.034,
+      "share_ci": [
+       -0.109,
+       0.018
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "other": {
+      "effect": -0.0026,
+      "share": -0.013,
+      "share_ci": [
+       -0.084,
+       0.035
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "reasoning": {
+      "effect": 0.0057,
+      "share": 0.028,
+      "share_ci": [
+       -0.047,
+       0.09
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "digits": {
+      "effect": 0.0015,
+      "share": 0.007,
+      "share_ci": [
+       -0.064,
+       0.073
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "attr_spearman_partition": null,
+     "sum_partition_share": 1.095,
+     "restated_sum": {
+      "share": -0.039,
+      "effect": -0.0079
+     }
+    },
+    "36": {
+     "routing": {
+      "effect": -0.0062,
+      "share": -0.03,
+      "share_ci": [
+       -0.082,
+       0.01
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "prompt_rest": {
+      "effect": 0.0715,
+      "share": 0.353,
+      "share_ci": [
+       0.288,
+       0.448
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "incentive": {
+      "effect": -0.0001,
+      "share": -0.001,
+      "share_ci": [
+       -0.067,
+       0.057
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "commitment": {
+      "effect": -0.0019,
+      "share": -0.009,
+      "share_ci": [
+       -0.053,
+       0.022
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "threshold_comparison": {
+      "effect": 0.0474,
+      "share": 0.234,
+      "share_ci": [
+       0.155,
+       0.295
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "number": {
+      "effect": 0.015,
+      "share": 0.074,
+      "share_ci": [
+       0.006,
+       0.148
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "other": {
+      "effect": -0.0004,
+      "share": -0.002,
+      "share_ci": [
+       -0.042,
+       0.043
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "reasoning": {
+      "effect": 0.077,
+      "share": 0.38,
+      "share_ci": [
+       0.293,
+       0.451
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "digits": {
+      "effect": 0.0051,
+      "share": 0.025,
+      "share_ci": [
+       -0.02,
+       0.072
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "attr_spearman_partition": null,
+     "sum_partition_share": 0.619,
+     "restated_sum": {
+      "share": 0.224,
+      "effect": 0.0454
+     }
+    },
+    "45": {
+     "routing": {
+      "effect": -0.0039,
+      "share": -0.019,
+      "share_ci": [
+       -0.043,
+       0.003
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "prompt_rest": {
+      "effect": 0.0102,
+      "share": 0.05,
+      "share_ci": [
+       0.02,
+       0.083
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "incentive": {
+      "effect": 0.0047,
+      "share": 0.023,
+      "share_ci": [
+       -0.032,
+       0.071
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "commitment": {
+      "effect": 0.002,
+      "share": 0.01,
+      "share_ci": [
+       -0.013,
+       0.038
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "threshold_comparison": {
+      "effect": 0.0414,
+      "share": 0.204,
+      "share_ci": [
+       0.134,
+       0.253
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "number": {
+      "effect": 0.0274,
+      "share": 0.135,
+      "share_ci": [
+       0.047,
+       0.22
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "other": {
+      "effect": 0.0071,
+      "share": 0.035,
+      "share_ci": [
+       0.012,
+       0.07
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "reasoning": {
+      "effect": 0.0763,
+      "share": 0.377,
+      "share_ci": [
+       0.27,
+       0.467
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "digits": {
+      "effect": 0.0102,
+      "share": 0.05,
+      "share_ci": [
+       0.008,
+       0.116
+      ],
+      "attr_mean": null,
+      "attr_share": null,
+      "patched_share_same_cells": null,
+      "n_attr": 0
+     },
+     "attr_spearman_partition": null,
+     "sum_partition_share": 0.438,
+     "restated_sum": {
+      "share": 0.237,
+      "effect": 0.0481
+     }
+    }
+   }
+  }
+ }
+}

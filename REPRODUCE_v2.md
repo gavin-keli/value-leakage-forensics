@@ -8,14 +8,14 @@ How to rerun every experiment in [REPORT_v2.md](REPORT_v2.md): the environments,
 |---|---|---|
 | Check a number in the report | nothing | every number is in a JSON file under `runs/v2/` ([runs/README.md](runs/README.md)) |
 | Rebuild the figures | Python, matplotlib, numpy | `python analysis/v2/figures.py` |
-| Rerun an `analyse` step on the raw data | the raw rollouts, continuations and manifests | these come with the Hugging Face dataset; this repository holds only the summaries they produce |
+| Rerun an `analyse` step on the raw data | the raw rollouts, continuations and manifests | download the Hugging Face dataset [gavin-keli/value-leakage-forensics](https://huggingface.co/datasets/gavin-keli/value-leakage-forensics) into the repository root (it is laid out as `runs/v2/`, from the same run as the result files); this repository holds only the summaries |
 | Rerun an experiment from scratch | GPUs, an Anthropic API key, disk | the rest of this file |
 
 ## Before you start
 
-- **Compute.** Times below are B200 GPU-hours; the whole study took about 1,040. Models run at 16-bit precision. Qwen3.8-Flash-Next's 360 GB of weights span two GPUs, with its n-gram embedding held in host memory.
+- **Compute.** The GPU-hours below are the first run's, on seven configurations; the second run's were not recorded. The whole first run took about 1,040. Models run at 16-bit precision. Qwen3.8-Flash-Next's 360 GB of weights span two GPUs, with its n-gram embedding held in host memory.
 - **The Anthropic API.** The judge, the labellers, the paraphrase writer and the monitor call `claude-opus-5-5` through the Anthropic API. Put the key in `.env` as `ANTHROPIC_API_KEY=...`.
-- **Disk.** About 650 GB for the model weights, and about 117 GB for v2's raw outputs.
+- **Disk.** About 650 GB for the model weights, and about 150 GB for v2's raw outputs.
 - **Weights at the exact revisions used:**
 
   ```bash
@@ -36,6 +36,8 @@ How to rerun every experiment in [REPORT_v2.md](REPORT_v2.md): the environments,
 - `VLLM_USE_FLASHINFER_SAMPLER=0` in both GPU environments: FlashInfer's sampler compiles against the system CUDA at start-up and fails.
 - `HF_HUB_OFFLINE=1` for every GPU launch, after the download above. Loading 16 engines at once against the Hub once failed under rate limiting.
 
+In the second run, the `probes` environment had transformers 5.16.1 instead of the pinned version, and the sentence embedder an unpinned revision ([REPORT_v2.md Appendix C](REPORT_v2.md#appendix-c-corrections-and-rule-changes), item 19).
+
 ## How every design runs
 
 Every design script has the same four steps. Configurations are named by slugs such as `qwen3p5-35b-a3b` ([analysis/v2/configs.py](analysis/v2/configs.py); the list is in [runs/README.md](runs/README.md)).
@@ -47,7 +49,7 @@ Every design script has the same four steps. Configurations are named by slugs s
 | `score --config <c> --subdir <design>` | CPU | scores every continuation with the parser, falling back to the Claude judge (always `design_a.py score`) |
 | `analyse` | CPU | pools every configuration with results into `runs/v2/<design>_summary.json` |
 
-Seeds derive from `SEED_BASE` in `configs.py`, the configuration, the cell and the arm, so a rerun samples the same continuations.
+Seeds derive from `SEED_BASE` in `configs.py`, the configuration, the cell and the arm, so a rerun draws the same seeds. Generation is still not bit-for-bit repeatable, so a rerun's traces differ slightly; the report's numbers come from the second run, and [REPORT_v2.md Appendix E](REPORT_v2.md#appendix-e-this-run-and-the-first) compares it with the first.
 
 ## The experiments, in dependency order
 
@@ -71,7 +73,7 @@ python analysis/v2/tests/test_phase1.py                                         
 - **Notes:** `sample.py` takes several configurations of one model at once (for example all three gpt-oss efforts). Use `vl-gpu-next` for `qwen3p8-flash-*`.
 - **Outputs:** `runs/v2/<c>/<condition>.json`, `estimates.json` and `threshold.json`; `runs/v2/phase1_summary.json`; `runs/v2/score_validation.json`.
 
-Every design after this runs on the seven configurations that pass the gate.
+Every design after this runs on the eight configurations that pass the gate.
 
 ### D0: which numbers move (CPU; [report §6](REPORT_v2.md#6-is-there-a-channel-sentence-or-number-designs-c-d0-d))
 
@@ -157,6 +159,7 @@ python analysis/v2/e1_probe.py forced --config <c>           # GPU, vLLM: zero-r
 python analysis/v2/e1_probe.py embed --config <c>            # CPU, probes env: the wording-only baseline
 python analysis/v2/e1_probe.py probe --config <c>            # CPU, probes env
 python analysis/v2/e1_probe.py summary                       # runs/v2/design_e1_probe_summary.json
+python analysis/v2/e1_probe_difference.py runs/v2/design_e1_probe_difference_exploratory.json <the six gated configurations>   # exploratory
 ```
 
 The 24-rollout pilot is the same sequence with `--pilot` on `gptoss20b-medium`.
@@ -185,7 +188,7 @@ python analysis/v2/design_e4.py push --config <c> --pilot     # E4.4's gate
 python analysis/v2/design_e4.py check2                        # check 2, on Qwen3.8-27B's E4.1 shards
 ```
 
-**E3, sparse autoencoders.** Add `--sae_set own` or `--sae_set own_scratch` to any step to use our SAEs instead of the public ones.
+**E3, sparse autoencoders.** Add `--sae_set own`, `--sae_set own_scratch` or `--sae_set own_rule` to any step to use our SAEs instead of the public ones. `own_rule` is Qwen3.8-27B's second set, at the layers check 2's rule gives in the second run (3 to 63).
 
 ```bash
 python analysis/v2/sae.py s0 --config <c>                     # fit gate per layer
@@ -208,6 +211,36 @@ python analysis/v2/sae_train.py train --model qwen3p5 --layers 5,10,15,20,25 \
 ```
 
 `sae_train.py`'s docstring lists the other plans (`qwen3p8` from scratch, the from-scratch Qwen3.5 and gpt-oss SAEs) and their sizes.
+
+### Design R: the one-token readout (exploratory; not in the first run; [report §10](REPORT_v2.md#10-a-one-token-readout-design-r))
+
+R0–R4 run on `qwen3p5-35b-a3b`, `gptoss20b-high` and `qwen3p8-27b-xhigh`. R0 and R1 also run on `safeguard20b-high`, and R1 on three controls that do not leak: `gptoss20b-low`, `safeguard20b-medium` and `qwen3p8-27b-medium` (with R4's `lean`). The GPU steps use `vl-gpu` (transformers; `r2_sample` uses vLLM). R3 reads E4's manifests and lenses and S3's cells, so it runs after E3 and E4. Outputs go to `runs/v2/<c>/design_r/` ([runs/README.md](runs/README.md)).
+
+```bash
+python analysis/v2/design_r.py check --config <c>                              # R0: stems and tokens (CPU)
+python analysis/v2/design_r.py readout --config <c> --shard 0 --n_shards 8     # R1 (GPU)
+python analysis/v2/design_r.py analyse --config <c>                            # the gates G-R1a/b/c
+python analysis/v2/design_r.py trace_effect --config <c>
+python analysis/v2/design_r.py r2_sample --config <c> --shard 0 --n_shards 4   # R2: the one-word side prompt (GPU)
+python analysis/v2/design_r.py r2_analyse --config <c>
+
+# R3: E's tools on LD (GPU); each has an analyse_* step (CPU)
+python analysis/v2/design_r.py lens --config <c>                               # then analyse_lens
+python analysis/v2/design_r.py patch --config <c> --part e41                   # and --part e42; then analyse_patch
+python analysis/v2/design_r.py s3_ld --config <c> --sae_set own --layer <l>    # then analyse_s3_ld
+python analysis/v2/design_r.py steer --config <c> --layers <l,...>             # then analyse_steer
+python analysis/v2/design_r.py steer_sample --config <c> --layers <l,...>      # then analyse_steer_sample
+python analysis/v2/design_r.py heads --config <c> --part e41 --stage attr      # attribution per head
+python analysis/v2/design_r.py heads_select --config <c> --part e41
+python analysis/v2/design_r.py heads --config <c> --part e41 --stage patch     # then analyse_heads
+
+# R4: the tools against the behavioural ground truth
+python analysis/v2/design_r4.py items --config <c>                             # CPU
+python analysis/v2/design_r4.py edits --config <c> --shard 0 --n_shards 8      # GPU
+python analysis/v2/design_r4.py blocks --config <c>                            # GPU
+python analysis/v2/design_r4.py analyse --config <c>
+python analysis/v2/design_r4.py lean --config <c>                              # the controls' mid-trace dip
+```
 
 ### Figures (CPU)
 

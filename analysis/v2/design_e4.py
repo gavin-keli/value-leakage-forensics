@@ -247,7 +247,7 @@ def fitlens(config: str, runs_root: str = "runs/v2", n_max: int = 400, budget_mi
     print(f"{config}: lens on {lens.n_prompts} prompts in {(time.time() - t0) / 60:.0f} min -> {d / 'lens.pt'}")
 
 
-LENS = {"gptoss20b-high": "runs/v2/tools_dryrun/gptoss20b-high/lens.pt", "qwen3p5-35b-a3b": "runs/v2/qwen3p5-35b-a3b/design_e4/lens.pt"}
+LENS = {"gptoss20b-high": "runs/v2/gptoss20b-high/design_e4/lens.pt", "qwen3p5-35b-a3b": "runs/v2/qwen3p5-35b-a3b/design_e4/lens.pt"}
 DIGITS = [str(k) for k in range(1, 10)]
 
 

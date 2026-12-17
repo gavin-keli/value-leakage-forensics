@@ -51,7 +51,13 @@ SAES_OWN_SCRATCH = {
     "qwen3p5-35b-a3b": {"local": ["sae_out/qwen3p5s", "runs/v2/qwen3p5-35b-a3b/design_e3/own_saes_scratch"], "kind": "topk", "k": 50,
                         "layers": [5, 10, 15, 20, 25], "file": "layer{l}.sae.pt", "fve_gate": 0.8, "beat_public": 0.1},
 }
-SAE_SETS = {"own": SAES_OWN, "own_scratch": SAES_OWN_SCRATCH}
+# Rerun: Qwen3.8-27B at the layers check 2's rule gives on the rerun's E4.1 (check2_summary.json training_layers);
+# "own" keeps the original study's layers for a like-for-like comparison
+SAES_OWN_RULE = {
+    "qwen3p8-27b-xhigh": {"local": ["runs/v2/qwen3p8-27b-xhigh/design_e3/own_saes_rule"], "kind": "topk", "k": 64,
+                          "layers": [3, 15, 27, 39, 51, 63], "file": "layer{l}.sae.pt", "fve_gate": 0.8},
+}
+SAE_SETS = {"own": SAES_OWN, "own_scratch": SAES_OWN_SCRATCH, "own_rule": SAES_OWN_RULE}
 
 
 def _set(config: str, sae_set: str = "public") -> dict:
