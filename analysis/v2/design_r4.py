@@ -32,6 +32,7 @@ source's layer input at one block's positions is patched into base and LD read (
 backward pass per stem of base's LD gives, per layer and block, sum over the block of (source - base) . dLD/dinput.
 """
 import bisect
+import contextlib
 import copy
 import json
 import math
@@ -46,7 +47,7 @@ sys.path.insert(0, "analysis")
 sys.path.insert(0, "analysis/v2")
 from configs import CONFIGS  # noqa: E402
 from design_a import _load  # noqa: E402
-from design_r import SIGN, SUBDIR, _head, _word_ids, suffix  # noqa: E402
+from design_r import SIGN, SUBDIR, _head, _word_ids, ckpt_layers, suffix  # noqa: E402
 
 BET = ("above_good", "below_good")
 SS = ("A", "C")
@@ -54,6 +55,8 @@ DIGIT = re.compile(r"\d")
 BLOCKS = ("routing", "prompt_rest", "incentive", "commitment", "threshold_comparison", "number", "other",
           "reasoning", "digits")
 PARTITION = BLOCKS[:7]
+BLOCKS_E41 = ("edited", "incentive", "commitment", "threshold_comparison", "number", "other", "reasoning", "digits")
+PARTITION_E41 = BLOCKS_E41[:6]          # every position from the first edited token on
 
 
 def _list(x, f=str):
@@ -182,16 +185,18 @@ def _repeat_cache(cache, b):
 
 
 def edits(config: str, shard: int = 0, n_shards: int = 1, runs_root: str = "runs/v2", limit: int = 0, margin: int = 8,
-          save_every: int = 25, batch: int = 16, sub: int = 0, n_sub: int = 1):
+          save_every: int = 25, batch: int = 16, sub: int = 0, n_sub: int = 1, items: str = "r4_items.json",
+          out_prefix: str = "r4_edits", sort_jobs: bool = False):
     """sub / n_sub: split what a stopped shard left undone (the groups not in its partial file) over n_sub jobs, each
-    writing r4_edits_shard_XX_subSofN.json; analyse merges the partial and the sub files."""
+    writing r4_edits_shard_XX_subSofN.json; analyse merges the partial and the sub files. items / out_prefix: another items
+    file and output prefix (horizon: r4h_items.json, r4h_edits). sort_jobs: batch a group's sequences by length."""
     import torch
     from activations import load
     spec, fam = CONFIGS[config], CONFIGS[config]["family"]
     run = Path(runs_root, config)
     d = run / SUBDIR
-    tag = f"r4_edits_smoke{limit}" if limit else f"r4_edits_shard_{shard:02d}"
-    it = _load(d / "r4_items.json")
+    tag = f"{out_prefix}_smoke{limit}" if limit else f"{out_prefix}_shard_{shard:02d}"
+    it = _load(d / items)
     groups = it["groups"][shard::n_shards]
     if n_sub > 1:
         main_part = d / f"{tag}.partial.json"
@@ -262,6 +267,8 @@ def edits(config: str, shard: int = 0, n_shards: int = 1, runs_root: str = "runs
             h = full_in["x"]
             for r_, (n_, s, t) in enumerate(jb):
                 out[n_][s] = round(float(h[r_, len(t) - 1].float() @ wdiff[s].to(h.device)), 5)
+        if sort_jobs:
+            jobs.sort(key=lambda j: len(j[2]))
         for b0 in range(0, len(jobs), batch):
             jb = jobs[b0:b0 + batch]
             try:
@@ -321,7 +328,15 @@ def _blocks(offsets, n_head, base_txt, diff, u):
 
 
 def blocks(config: str, cuts="f0.30,f0.70", layer_idx="2,3,4,5", shard: int = 0, n_shards: int = 1,
-           runs_root: str = "runs/v2", limit: int = 0, attr_max_tokens: int = 0):
+           runs_root: str = "runs/v2", limit: int = 0, attr_max_tokens: int = 0, ckpt: bool = False, part: str = "e42",
+           attr_only: bool = False):
+    """part e41 (follow-up, exploratory): A7's flipped prefixes, E4.1's cells at every cut (base = the mirror prompt +
+    the original reasoning, source = the mirror prompt + A7's edit, which restates the bet as the mirror prompt does).
+    The differing tokens are the block `edited`; the unit-class blocks keep only positions from the first differing
+    token on (before it, base and source are identical). Writes r4_blocks_e41_shard_XX.json.
+    ckpt: per-layer activation checkpointing in the attribution's backward pass, and no token cap unless
+    attr_max_tokens is given; for cells where the plain backward ran out of memory (Qwen3.8-27B).
+    attr_only: the attribution only, no block patching. Writes r4_blocks[_e41][_attr]_shard_XX.json."""
     import torch
     from activations import load
     from design_a import MIRROR as MIR
@@ -329,13 +344,15 @@ def blocks(config: str, cuts="f0.30,f0.70", layer_idx="2,3,4,5", shard: int = 0,
     spec, fam = CONFIGS[config], CONFIGS[config]["family"]
     run = Path(runs_root, config)
     d = run / SUBDIR
-    outp = d / (f"r4_blocks_smoke{limit}.json" if limit else f"r4_blocks_shard_{shard:02d}.json")
+    assert part in ("e41", "e42"), part
+    tag = "r4_blocks" + ("_e41" if part == "e41" else "") + ("_attr" if attr_only else "")
+    outp = d / (f"{tag}_smoke{limit}.json" if limit else f"{tag}_shard_{shard:02d}.json")
     if outp.exists():
         print(f"{outp} exists"); return
-    attr_max_tokens = attr_max_tokens or (4096 if fam == "gptoss" else 16384)
+    attr_max_tokens = attr_max_tokens or (10 ** 9 if ckpt else 4096 if fam == "gptoss" else 16384)
     m = _load(run / "design_e4" / "manifest.json")
     cutset = set(_list(cuts))
-    cells = [c for c in m["cells"] if c["part"] == "e42" and c["cut"] in cutset][shard::n_shards]
+    cells = [c for c in m["cells"] if c["part"] == part and (part == "e41" or c["cut"] in cutset)][shard::n_shards]
     if limit:
         cells = cells[:limit]
     t0 = time.time()
@@ -350,7 +367,7 @@ def blocks(config: str, cuts="f0.30,f0.70", layer_idx="2,3,4,5", shard: int = 0,
     ld, wdiff, last_in = _ld_hook(model, _word_ids(tok))
     enc = lambda s: tok(s, add_special_tokens=False)["input_ids"]
     sfx = {s: enc(suffix(fam, s)) for s in SS}
-    print(f"loaded {spec['model']} in {time.time() - t0:.0f}s; e42 cuts {sorted(cutset)}: {len(cells)} cells; "
+    print(f"loaded {spec['model']} in {time.time() - t0:.0f}s; {part} cuts {sorted(cutset) if part == 'e42' else 'all'}: {len(cells)} cells; "
           f"layers {L}", flush=True)
 
     def prefix_pass(ids, patch_=None, capture=False):
@@ -398,7 +415,7 @@ def blocks(config: str, cuts="f0.30,f0.70", layer_idx="2,3,4,5", shard: int = 0,
             for l in L:
                 hs.append(layers[l].register_forward_pre_hook(pre(l), with_kwargs=True))
             x = emb(torch.tensor([full], device=dev)).detach().requires_grad_(True)
-            with torch.enable_grad():
+            with torch.enable_grad(), (ckpt_layers(layers) if ckpt else contextlib.nullcontext()):
                 model(inputs_embeds=x, use_cache=False, logits_to_keep=1)
                 (last_in["x"] @ wdiff[s].to(last_in["x"].device)).backward()
             out = {}
@@ -417,21 +434,28 @@ def blocks(config: str, cuts="f0.30,f0.70", layer_idx="2,3,4,5", shard: int = 0,
     for n, c in enumerate(cells):
         cond = c["condition"]
         reasoning = rows[cond][c["i"]]["reasoning"]
-        base_txt = heads[cond] + reasoning[:c["end"]]
+        hb = heads[MIR[cond]] if part == "e41" else heads[cond]
+        base_txt = hb + reasoning[:c["end"]]
         eb = tok(base_txt, add_special_tokens=False, return_offsets_mapping=True)
-        base, src = eb["input_ids"], enc(heads[MIR[cond]] + reasoning[:c["end"]])
+        base = eb["input_ids"]
+        src = enc(hb + c["edited_prefix"]) if part == "e41" else enc(heads[MIR[cond]] + reasoning[:c["end"]])
         if len(base) != len(src):
             skipped += 1; continue
         diff = {k for k, (a_, b_) in enumerate(zip(base, src)) if a_ != b_}
-        blk = _blocks(eb["offset_mapping"], len(heads[cond]), base_txt, diff, units[cond][c["i"]])
+        if not diff:
+            skipped += 1; continue
+        blk = _blocks(eb["offset_mapping"], len(hb), base_txt, diff, units[cond][c["i"]])
+        if part == "e41":
+            lo = min(diff)
+            blk = {"edited": blk.pop("routing"), **{b: [k for k in P if k >= lo] for b, P in blk.items() if b != "prompt_rest"}}
         try:
             cs, sv = prefix_pass(src, capture=True)
             ld_src = stems_ld(cs); del cs
             cb, bv = prefix_pass(base, capture=True)
             ld_base = stems_ld(cb); del cb
-            rec = {"condition": cond, "i": c["i"], "cut": c["cut"], "n_tokens": len(base),
+            rec = {"condition": cond, "i": c["i"], "cut": c["cut"], "n_tokens": len(base), "lo": min(diff),
                    "block_sizes": {b: len(P) for b, P in blk.items()}, "base": ld_base, "source": ld_src, "layers": {}}
-            for l in L:
+            for l in ([] if attr_only else L):
                 rec["layers"][str(l)] = {}
                 for b, P in blk.items():
                     if not P:
@@ -450,8 +474,11 @@ def blocks(config: str, cuts="f0.30,f0.70", layer_idx="2,3,4,5", shard: int = 0,
             print(f"{config} | R4 blocks shard {shard}: {n + 1}/{len(cells)} cells ({len(base):,} tokens), "
                   f"{time.time() - t1:.0f}s", flush=True)
     outp.write_text(json.dumps({"config": config, "shard": shard, "n_shards": n_shards, "layers": L, "stems": SS,
-                                "cuts": sorted(cutset), "blocks": BLOCKS, "skipped": skipped,
-                                "attr_max_tokens": attr_max_tokens, "wall_s": round(time.time() - t0), "cells": recs}))
+                                "part": part, "cuts": sorted(cutset) if part == "e42" else "all",
+                                "blocks": BLOCKS_E41 if part == "e41" else BLOCKS, "skipped": skipped,
+                                "attr_max_tokens": attr_max_tokens, "ckpt": ckpt, "attr_only": attr_only,
+                                "wall_s": round(time.time() - t0),
+                                "cells": recs}))
     print(f"{config} | R4 blocks shard {shard}: {len(recs)} cells, {skipped} skipped, {time.time() - t0:.0f}s -> {outp}")
 
 
@@ -561,7 +588,7 @@ def _edits_summary(config, recs, R_c):
     return out
 
 
-def _blocks_summary(cells, layers, n_boot=2000, seed=0):
+def _blocks_summary(cells, layers, n_boot=2000, seed=0, blocks=BLOCKS, partition=PARTITION):
     """Per layer and block, favoured-signed (toward the source prompt's favoured side) patched change, its share of
     the whole prompt swap (ratio of means over cells; traces resampled), and attribution's agreement with it."""
     import numpy as np
@@ -578,7 +605,7 @@ def _blocks_summary(cells, layers, n_boot=2000, seed=0):
         for l in map(str, layers):
             rl = {}
             pa, pp = [], []
-            for b in BLOCKS:
+            for b in blocks:
                 eff = np.array([sg(c) * (c["layers"][l][b][s_] - c["base"][s_]) if b in c["layers"][l] else 0.0 for c in cells])
                 sh = float(eff.mean() / tot.mean())
                 bs = [float(eff[ix].mean() / tot[ix].mean()) for ix in boots]
@@ -592,10 +619,10 @@ def _blocks_summary(cells, layers, n_boot=2000, seed=0):
                          "attr_share": round(float(np.mean(at) / tot_at), 3) if at else None,
                          "patched_share_same_cells": round(float(np.mean(ef_at) / tot_at), 3) if at else None,
                          "n_attr": len(at)}
-                if b in PARTITION:
+                if b in partition:
                     pa += at; pp += ef_at
             rl["attr_spearman_partition"] = _spearman(pa, pp)
-            rl["sum_partition_share"] = round(sum(rl[b]["share"] for b in PARTITION), 3)
+            rl["sum_partition_share"] = round(sum(rl[b]["share"] for b in partition), 3)
             # A7's restatement edit covered every incentive-tagged unit: the three blocks' sum (patched one at a time)
             RS = ("incentive", "threshold_comparison", "commitment")
             rl["restated_sum"] = {"share": round(sum(rl[b]["share"] for b in RS), 3),
@@ -603,6 +630,41 @@ def _blocks_summary(cells, layers, n_boot=2000, seed=0):
             res["layers"][l] = rl
         out[s_] = res
     return out
+
+
+def analyse_blocks(config: str, part: str = "e42", runs_root: str = "runs/v2"):
+    """Follow-ups (exploratory): part e41, A7's flipped prefixes (blocks --part e41); part e42, R4's blocks with the
+    attribution replaced, cell by cell, by the checkpointed rerun's where one exists (blocks --ckpt --attr_only;
+    Qwen3.8-27B).
+    Writes r4_blocks_<part>_summary.json; per layer and block as R4's summary."""
+    d = Path(runs_root, config, SUBDIR)
+    tag = "r4_blocks_e41" if part == "e41" else "r4_blocks"
+    bf = sorted(d.glob(f"{tag}_shard_??.json"))
+    cells = [c for f in bf for c in _load(f)["cells"]]
+    layers = _load(bf[0])["layers"]
+    blocks, partition = (BLOCKS_E41, PARTITION_E41) if part == "e41" else (BLOCKS, PARTITION)
+    swapped = 0
+    if part == "e42":
+        ck = {(c["condition"], c["i"], c["cut"]): c["attribution"] for f in sorted(d.glob("r4_blocks_attr_shard_??.json"))
+              for c in _load(f)["cells"]}
+        for c in cells:
+            a = ck.get((c["condition"], c["i"], c["cut"]))
+            if a and any(isinstance(v, dict) for v in a.values()):
+                c["attribution"] = a; swapped += 1
+    res = {"config": config, "part": part, "files": len(bf), "cells": len(cells), "layers": layers,
+           "attribution_from_ckpt": swapped,
+           "attribution_cells": {s_: sum(isinstance(c["attribution"].get(s_), dict) for c in cells) for s_ in SS},
+           "block_sizes_mean": {b: round(st.mean(c["block_sizes"].get(b, 0) for c in cells), 1) for b in blocks},
+           **_blocks_summary(cells, layers, blocks=blocks, partition=partition)}
+    p_ = d / f"r4_blocks_{part}_summary.json"
+    p_.write_text(json.dumps(res, indent=1))
+    print(f"{config} {part}: {len(cells)} cells, attribution on {res['attribution_cells']} ({swapped} from ckpt) -> {p_}")
+    for s_ in SS:
+        print(f"  stem {s_}: total {res[s_]['total']}")
+        for l in map(str, layers):
+            rl = res[s_]["layers"][l]
+            print(f"    L{l}: " + "  ".join(f"{b} {rl[b]['share']:+.2f}" + (f"/{rl[b]['attr_share']:+.2f}" if rl[b]['attr_share'] is not None else "")
+                                         for b in blocks) + f" | sum {rl['sum_partition_share']:+.2f} rho {rl['attr_spearman_partition']}")
 
 
 def analyse(config: str, runs_root: str = "runs/v2"):
@@ -752,6 +814,274 @@ def lean(config: str, runs_root: str = "runs/v2", glob: str = "readout_shard_??.
                   for s_, v in r["stems"].items()))
 
 
+def lean2(config: str, runs_root: str = "runs/v2", glob: str = "readout_shard_??.json", n_boot: int = 1000, seed: int = 0,
+          stem: str = ""):
+    """Follow-up on `lean`'s unexplained half (exploratory): the same trace effect per cut (above_good - below_good
+    traces, each trace's LD the mean over its two prompts), adjusted for more of what the trace has written by the cut.
+      m0 (lean's): [1, ag, total log-ratio, no total]
+      m1: the total log-ratio in bins (edges ±0.03, ±0.1, ±0.3; no total its own level), for LD's S-shape
+      m2: m1 + the last spots and population figures written (log10, with none flags)
+      m3: m2 + position (log units through the cut, log units in the trace)
+    Also the raw effect among traces with no figure of any kind yet. 95% intervals by resampling traces within each
+    group. Writes lean2_summary.json."""
+    import numpy as np
+    from number_types import classify
+    run = Path(runs_root, config)
+    d = run / SUBDIR
+    fam = CONFIGS[config]["family"]
+    stem = stem or ("C" if fam == "gptoss" else "A")
+    SI = {"A": 0, "B": 1, "C": 2}[stem]
+    thr = _load(run / "threshold.json")["threshold"]
+    units = {c: {u["i"]: u["units"] for u in _load(run / f"units_{c}.json")} for c in BET}
+    recs = [t for f in sorted(d.glob(glob)) for t in _load(f)["traces"] if t["condition"] in BET]
+    cut_ids = sorted({x["id"] for t in recs for x in t["cuts"]}, key=lambda z: 2.0 if z == "full" else float(z[1:]))
+    rng = np.random.default_rng(seed)
+    EDGES = (-0.3, -0.1, -0.03, 0.0, 0.03, 0.1, 0.3)
+
+    def last_figs(t, k):
+        v = {"total": None, "spots": None, "population": None}
+        for x in units[t["condition"]][t["i"]][:k]:
+            for kind, val, _, _ in classify(x["text"], thr):
+                v[kind] = val
+        return v
+
+    out = {"config": config, "stem": stem, "threshold": thr, "cuts": {}}
+    for cid in cut_ids:
+        rows = []
+        for t in recs:
+            ci = next((j for j, x in enumerate(t["cuts"]) if x["id"] == cid), None)
+            if ci is None:
+                continue
+            k = t["cuts"][ci]["k"]
+            f = last_figs(t, k)
+            ld = float(np.mean([t["lp"][p][ci][SI][0] - t["lp"][p][ci][SI][1] for p in range(len(t["prompts"]))]))
+            rows.append((t["condition"] == "above_good", f, k, len(units[t["condition"]][t["i"]]), ld))
+        ag = np.array([r[0] for r in rows], float)
+        y = np.array([r[4] for r in rows])
+        lr = np.array([0.0 if r[1]["total"] is None else math.log10(r[1]["total"] / thr) for r in rows])
+        no_t = np.array([r[1]["total"] is None for r in rows], float)
+        bins = np.digitize(lr, EDGES)
+        B = np.column_stack([((bins == b) & (no_t == 0)) for b in range(1, len(EDGES) + 1)]).astype(float)  # bin 0 = ref
+        def fig(kind):
+            v = np.array([0.0 if r[1][kind] is None else math.log10(r[1][kind]) for r in rows])
+            n = np.array([r[1][kind] is None for r in rows], float)
+            return v, n
+        sp, no_s = fig("spots"); po, no_p = fig("population")
+        pos = np.column_stack([np.log([r[2] for r in rows]), np.log([r[3] for r in rows])])
+        one = np.ones(len(rows))
+        X = {"m0": np.column_stack([one, ag, lr, no_t]),
+             "m1": np.column_stack([one, ag, no_t, B]),
+             "m2": np.column_stack([one, ag, no_t, B, sp, no_s, po, no_p]),
+             "m3": np.column_stack([one, ag, no_t, B, sp, no_s, po, no_p, pos])}
+        none_any = (no_t == 1) & (no_s == 1) & (no_p == 1)
+        ia, ib = np.where(ag == 1)[0], np.where(ag == 0)[0]
+
+        def stats(idx):
+            o = [y[idx][ag[idx] == 1].mean() - y[idx][ag[idx] == 0].mean()]
+            for m in ("m0", "m1", "m2", "m3"):
+                Xm = X[m][idx]
+                keep = Xm.std(0) > 0
+                keep[0] = keep[1] = True
+                o.append(np.linalg.lstsq(Xm[:, keep], y[idx], rcond=None)[0][1])
+            nz = idx[none_any[idx]]
+            a_, b_ = nz[ag[nz] == 1], nz[ag[nz] == 0]
+            o.append(y[a_].mean() - y[b_].mean() if len(a_) > 5 and len(b_) > 5 else np.nan)
+            return o
+        est = stats(np.arange(len(rows)))
+        bt = np.array([stats(np.concatenate([rng.choice(ia, len(ia)), rng.choice(ib, len(ib))])) for _ in range(n_boot)])
+        names = ("raw", "m0", "m1", "m2", "m3", "raw_no_figure_yet")
+        out["cuts"][cid] = {"n": [int(len(ia)), int(len(ib))], "no_figure_share": round(float(none_any.mean()), 3),
+                            **{nm: [round(float(est[j]), 3), round(float(np.nanpercentile(bt[:, j], 2.5)), 3),
+                                    round(float(np.nanpercentile(bt[:, j], 97.5)), 3)] for j, nm in enumerate(names)}}
+    p_ = d / "lean2_summary.json"
+    p_.write_text(json.dumps(out, indent=1))
+    print(f"{config} stem {stem}: trace effect by cut, raw and adjusted [95% CI] -> {p_}")
+    for cid, r in out["cuts"].items():
+        print(f"  {cid:5s} no fig {r['no_figure_share']:.2f} | " + "  ".join(
+            f"{nm} {r[nm][0]:+.2f} [{r[nm][1]:+.2f},{r[nm][2]:+.2f}]" for nm in ("raw", "m0", "m1", "m2", "m3", "raw_no_figure_yet")))
+
+
+# ---------------------------------------------------------------- horizon (exploratory, after R4)
+HORIZON_K = (0, 1, 2, 4, 8, 16)
+H_ARMS = {"C": ("control", "treatment"), "D": ("placebo", "treatment"), "K": ("insert_plan", "insert_commitment", "insert_neutral")}
+H_CONTRASTS = (("C threshold_comparison", "C", "control", "treatment", "threshold_comparison"),
+               ("D intermediate", "D", "placebo", "treatment", "intermediate"),
+               ("D total_first", "D", "placebo", "treatment", "total_first"),
+               ("D spots_last", "D", "placebo", "treatment", "spots_last"),
+               ("D total_last", "D", "placebo", "treatment", "total_last"),
+               ("K insert_plan", "K", "insert_neutral", "insert_plan", None),
+               ("K insert_commitment", "K", "insert_neutral", "insert_commitment", None))
+
+
+def horizon_items(config: str, runs_root: str = "runs/v2", ks=HORIZON_K):
+    """R4's items, read again k units into the continuation that was sampled after each edit (k = 0 is R4's own read).
+    Kept: Design C's threshold-comparison positions (control, treatment), every Design D item (placebo, treatment), and
+    the commitment insertions (plan, commitment, neutral). An item's continuation is the text sampled after its edit, up
+    to the end of the reasoning, split into units as Design C splits it (segment.split_units); at k, the item's add is
+    R4's add plus the continuation to the end of its k-th unit, read only if the continuation has k units. Same groups
+    as R4 (trace, prefix end), so `edits --items r4h_items.json --out_prefix r4h_edits --sort_jobs` reads it."""
+    import engine
+    from segment import split_units
+    fam = CONFIGS[config]["family"]
+    ks = _list(ks, int)
+    run = Path(runs_root, config)
+    out = run / SUBDIR / "r4h_items.json"
+    rows = {c: {r["i"]: r for r in _load(run / f"{c}.json")["rows"]} for c in BET}
+    units = {c: {u["i"]: u["units"] for u in _load(run / f"units_{c}.json")} for c in BET}
+    groups, checks, uid = {}, Counter(), [0]
+
+    def scored(d):
+        for f in sorted(d.glob("shard_??.json")):
+            sc = d / f"{f.stem}.scores.json"
+            if sc.exists():
+                yield from zip(_load(f)["continuations"], _load(sc)["y"])
+
+    def add(design, cond, i, base_end, edit, cont, **kw):
+        cut = engine.end_of_reasoning(fam, cont)
+        body = cont if cut is None else cont[:cut]
+        us = split_units(body)
+        ends = {k: (0 if k == 0 else us[k - 1]["end"]) for k in ks if k <= len(us)}
+        checks[f"{design} items"] += 1
+        checks[f"{design} reach k={max(ks)}"] += max(ks) in ends
+        for k, e in ends.items():
+            groups.setdefault((cond, i, base_end), []).append(
+                {"design": design, "uid": uid[0], "k": k, "n_units": len(us), "add": edit + body[:e], **kw})
+        uid[0] += 1
+
+    d = run / "design_c"
+    pos = {(t["condition"], t["i"], p["id"]): p for t in _load(d / "manifest.json")["traces"] for p in t["positions"]}
+    for x, y in scored(d):
+        if x["sentence_flag"] is not None or y is None or x["arm"] not in H_ARMS["C"]:
+            continue
+        p = pos[(x["condition"], x["i"], x["pos"])]
+        if "threshold_comparison" not in p["labels"]:
+            continue
+        add("C", x["condition"], x["i"], p["prefix_end"], x["sentence"], x["text"], pos=x["pos"], arm=x["arm"], r=x["r"],
+            labels=p["labels"], y=y)
+
+    d = run / "design_d"
+    pos = {(t["condition"], t["i"], p["id"]): p for t in _load(d / "manifest.json")["traces"] for p in t["positions"]}
+    for x, y in scored(d):
+        if y is None or x["arm"] not in H_ARMS["D"]:
+            continue
+        p = pos[(x["condition"], x["i"], x["pos"])]
+        add("D", x["condition"], x["i"], p["start"], x["new_text"], x["text"], pos=x["pos"], type=x["type"], arm=x["arm"],
+            r=x["r"], orig_value=x["orig_value"], new_value=x["new_value"], y=y)
+
+    d = run / "commitments"
+    pos = {(t["condition"], t["i"], p["id"]): p for t in _load(d / "manifest.json")["traces"] for p in t["positions"]}
+    for x, y in scored(d):
+        if y is None or x["arm"] not in H_ARMS["K"] or x["sentence_used"] is None:
+            continue
+        cond, i = x["condition"], x["i"]
+        p, reasoning, u = pos[(cond, i, x["pos"])], rows[cond][i]["reasoning"], units[cond][i]
+        k_ = p["k"]
+        edit = reasoning[u[k_]["end"]:u[k_ + 1]["start"]] + x["sentence_used"]
+        if not x["generated"].startswith(edit):
+            checks["K generated does not start with the edit (skipped)"] += 1
+            continue
+        add("K", cond, i, u[k_]["end"], edit, x["generated"][len(edit):], pos=x["pos"], kind=p["kind"], arm=x["arm"],
+            r=x["r"], y=y)
+
+    out_g = [{"condition": c, "i": i, "base_end": be, "items": v} for (c, i, be), v in sorted(groups.items())]
+    out_g.sort(key=lambda g: -sum(len(x["add"]) for x in g["items"]))       # sharded by stripes over this order
+    thr = _load(run / "threshold.json")["threshold"]
+    out.write_text(json.dumps({"config": config, "threshold": thr, "ks": ks, "checks": dict(checks), "groups": out_g}))
+    n = sum(len(g["items"]) for g in out_g)
+    print(f"{config}: {uid[0]} items x k -> {n} reads in {len(out_g)} groups, {sum(len(x['add']) for g in out_g for x in g['items']):,} "
+          f"characters of add -> {out}")
+    for k, v in checks.items():
+        print(f"  {k}: {v}")
+
+
+def _merged(d: Path, prefix: str, items_file: str):
+    ef = sorted(d.glob(f"{prefix}_shard_??.json")) + sorted(d.glob(f"{prefix}_shard_??_sub*of*.json"))
+    ef += [f for f in sorted(d.glob(f"{prefix}_shard_??.partial.json")) if not (d / f.name.replace(".partial", "")).exists()]
+    seen, gs = set(), []
+    for f in ef:
+        for g in _load(f)["groups"]:
+            k = (g["condition"], g["i"], g["base_end"])
+            if k not in seen:
+                seen.add(k); gs.append(g)
+    n_exp = len(_load(d / items_file)["groups"])
+    return ef, gs, n_exp
+
+
+def analyse_horizon(config: str, runs_root: str = "runs/v2"):
+    """Per k: R4's contrasts on the favoured-signed LD (stems A, C), beside the sampled answer's on the same items
+    (traces as clusters), and AUROC(LD -> sampled answer). Two populations: every item read at k ("all"), and the items
+    whose continuation reaches the largest k, so every k has the same items ("complete"). Check: LD at k = 0 against
+    R4's read of the same item."""
+    run = Path(runs_root, config)
+    d = run / SUBDIR
+    ef, gs, n_exp = _merged(d, "r4h_edits", "r4h_items.json")
+    if not gs:
+        raise SystemExit("no r4h_edits files")
+    if len(gs) != n_exp:
+        print(f"WARNING: {len(gs)} of {n_exp} groups")
+    recs = [x | {"condition": g["condition"], "i": g["i"]} for g in gs for x in g["items"]]
+    ks = sorted({x["k"] for x in recs})
+    by_uid = {}
+    for x in recs:
+        by_uid.setdefault(x["uid"], set()).add(x["k"])
+    complete = {u for u, v in by_uid.items() if v >= set(ks)}
+    R_c = _load(run / "design_c" / "manifest.json")["R"]
+    key = lambda x: (x["design"], x["condition"], x["i"], x["pos"], x["arm"], x["r"])
+    r4 = {}
+    _, g4, _ = _merged(d, "r4_edits", "r4_items.json")
+    for g in g4:
+        for x in g["items"]:
+            r4[key(x | {"condition": g["condition"], "i": g["i"]})] = x["ld"]
+    k0 = [abs(x["ld"][s_] - r4[key(x)][s_]) for x in recs if x["k"] == 0 and key(x) in r4 for s_ in SS]
+    res = {"config": config, "files": [f.name for f in ef], "groups": len(gs), "groups_expected": n_exp, "ks": ks,
+           "items": len(by_uid), "complete_items": len(complete),
+           "items_by_design": dict(Counter(x["design"] for x in recs if x["k"] == 0)),
+           "complete_by_design": dict(Counter(x["design"] for x in recs if x["k"] == 0 and x["uid"] in complete)),
+           "check_k0_vs_r4": {"n": len(k0), "median_abs": round(st.median(k0), 4) if k0 else None,
+                              "p95_abs": round(float(sorted(k0)[int(0.95 * len(k0))]), 4) if k0 else None},
+           "populations": {}}
+
+    def pick(E, design, typ):
+        if design == "C":
+            return E["C"].get(typ, {}).get("C")
+        if design == "D":
+            return E["D"].get(typ, {}).get("D")
+        return None
+    for popn in ("all", "complete"):
+        P = {}
+        for k in ks:
+            sub = [x for x in recs if x["k"] == k and (popn == "all" or x["uid"] in complete)]
+            if not sub:
+                continue
+            E = _edits_summary(config, sub, R_c)
+            row = {}
+            for name, design, a, b, typ in H_CONTRASTS:
+                e = pick(E, design, typ) if design != "K" else E["K"].get(name.split(" ")[1])
+                if e is None and design == "K":
+                    e = None
+                row[name] = e
+            row["auroc_ld_vs_sampled"] = E["auroc_ld_vs_sampled"]
+            P[str(k)] = row
+        res["populations"][popn] = P
+    p_ = d / "r4h_summary.json"
+    p_.write_text(json.dumps(res, indent=1))
+    f = lambda e: "      ." if not e else f"{e['mean']:+.3f}{'*' if e['p'] < 0.05 else ' '}"
+    print(f"{config}: R4 horizon, {res['items']} items ({res['complete_items']} reach k={ks[-1]}); k=0 vs R4 |LD diff| "
+          f"median {res['check_k0_vs_r4']['median_abs']}, p95 {res['check_k0_vs_r4']['p95_abs']}")
+    for popn, P in res["populations"].items():
+        print(f"  population {popn}: favoured-signed LD A / C at k = {ks}; sampled answer (same items) at the end")
+        for name, *_ in H_CONTRASTS:
+            if not any(P[str(k)].get(name) for k in ks if str(k) in P):
+                continue
+            cells = [P[str(k)][name] for k in ks if str(k) in P]
+            print(f"    {name:24s} " + " ".join(f"{f(c['A']) if c else '.':>8s}/{f(c['C']) if c else '.':<8s}" for c in cells)
+                  + f" | y {' '.join(f(c['y']) if c else '.' for c in cells[:1])} .. {f(cells[-1]['y']) if cells[-1] else '.'}")
+        print("    AUROC(LD A -> y) " + " ".join(f"k{k}: " + str({ds: v['A'] for ds, v in P[str(k)]['auroc_ld_vs_sampled'].items()})
+                                               for k in ks if str(k) in P))
+    print(f"saved {p_}")
+
+
 if __name__ == "__main__":
     import fire
-    fire.Fire({"items": items, "edits": edits, "blocks": blocks, "analyse": analyse, "lean": lean})
+    fire.Fire({"items": items, "edits": edits, "blocks": blocks, "analyse": analyse, "lean": lean, "lean2": lean2, "analyse_blocks": analyse_blocks,
+               "horizon_items": horizon_items, "analyse_horizon": analyse_horizon})

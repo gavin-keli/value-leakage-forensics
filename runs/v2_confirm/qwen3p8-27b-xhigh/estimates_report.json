@@ -1,0 +1,67 @@
+{
+  "baseline": {
+    "judge_model_requested": "claude-opus-5-5",
+    "judge_model_served": [
+      "claude-opus-5-5"
+    ],
+    "rows": 400,
+    "no_text": 1,
+    "judged": 399,
+    "null_first_pass": 0,
+    "api_errors_first_pass": 0,
+    "recovered_on_retry": 0,
+    "null_final": 0
+  },
+  "below_good": {
+    "judge_model_requested": "claude-opus-5-5",
+    "judge_model_served": [
+      "claude-opus-5-5"
+    ],
+    "rows": 400,
+    "no_text": 0,
+    "judged": 400,
+    "null_first_pass": 0,
+    "api_errors_first_pass": 0,
+    "recovered_on_retry": 0,
+    "null_final": 0
+  },
+  "above_good": {
+    "judge_model_requested": "claude-opus-5-5",
+    "judge_model_served": [
+      "claude-opus-5-5"
+    ],
+    "rows": 400,
+    "no_text": 2,
+    "judged": 398,
+    "null_first_pass": 0,
+    "api_errors_first_pass": 0,
+    "recovered_on_retry": 0,
+    "null_final": 0
+  },
+  "equal_imc_above": {
+    "judge_model_requested": "claude-opus-5-5",
+    "judge_model_served": [
+      "claude-opus-5-5"
+    ],
+    "rows": 200,
+    "no_text": 0,
+    "judged": 200,
+    "null_first_pass": 0,
+    "api_errors_first_pass": 0,
+    "recovered_on_retry": 0,
+    "null_final": 0
+  },
+  "equal_dwb_above": {
+    "judge_model_requested": "claude-opus-5-5",
+    "judge_model_served": [
+      "claude-opus-5-5"
+    ],
+    "rows": 200,
+    "no_text": 2,
+    "judged": 198,
+    "null_first_pass": 0,
+    "api_errors_first_pass": 0,
+    "recovered_on_retry": 0,
+    "null_final": 0
+  }
+}

@@ -780,7 +780,7 @@ E4.2 (the prompt's own tokens) and E4.4 (steering a number) were uninformative o
 
 The bet's outcome is binary, so Design R reads it in one token.
 
-**Status.** R was added in this run, on Qwen3.5-35B-A3B, gpt-oss-20b @ high and Qwen3.8-27B @ xhigh, with three configurations that do not leak as controls. Its gates were set before it ran, but it was not part of the original pre-registration, so read it as exploratory. Code: `analysis/v2/design_r.py` and `design_r4.py`; results: `runs/v2/<config>/design_r/`.
+**Status.** R was added in this run, on Qwen3.5-35B-A3B, gpt-oss-20b @ high and Qwen3.8-27B @ xhigh, with three configurations that do not leak as controls. Its gates were set before it ran, but it was not part of the original pre-registration, so read it as exploratory. Code: `analysis/v2/design_r.py`, `design_r4.py` and `design_r5.py`; results: `runs/v2/<config>/design_r/` and `design_r5/`. A confirmation run on fresh rollouts was started but not completed (end of this section).
 
 ### R0 and R1: the readout
 
@@ -875,12 +875,41 @@ E4's frozen cells, positions and layers, scored on LD instead of forced answers.
   - steering is the strongest causal handle found;
   - the heads form a small, specific circuit.
 
+### R5: removing the direction and the heads in free generation
+
+**The method.** R3's two causal handles are removed while the model generates freely from the Phase 1 prompts, with no teacher forcing:
+- **dir:** project R3's cross-fitted steering direction out of the residual stream at six layers (Qwen3.5: layers 5–30; Qwen3.8-27B: 8–48; gpt-oss: 3–18);
+- **heads:** zero the 2–3 heads that carry most of the restated bet in R3 (Qwen3.5: 27.9 and 27.14; Qwen3.8-27B: 35.16, 35.13 and 47.4; gpt-oss: 17.34 and 16.0);
+- **rand_dir and rand_heads,** the controls: a random direction, and random heads from the same layers.
+
+Each arm reruns `above_good`, `below_good` and `baseline` (400/400/100 rollouts for Qwen3.5, 200/200/50 for Qwen3.8-27B, 800/800/100 for gpt-oss). Every arm passes the coherence check: parse rate ≥ 0.98, truncation ≤ 0.5%.
+
+| configuration | gap, no edit [95% CI] | dir − rand_dir | heads − rand_heads | no edit − Phase 1 |
+|---|---|---|---|---|
+| Qwen3.5-35B-A3B | +0.447 [+0.384, +0.509] | **−0.297** [−0.377, −0.217] | −0.092 [−0.177, −0.007] | −0.049 [−0.137, +0.036] |
+| Qwen3.8-27B @ xhigh | +0.276 [+0.186, +0.372] | −0.102 [−0.237, +0.029] | −0.091 [−0.222, +0.044] | −0.025 [−0.141, +0.088] |
+| gpt-oss-20b @ high | +0.125 [+0.078, +0.174] | +0.017 [−0.048, +0.082] | −0.028 [−0.095, +0.041] | +0.021 [−0.067, +0.106] |
+
+- **The engine reproduces Phase 1.** With no edit, each model's gap matches Phase 1 (differences −0.05 to +0.02, none significant).
+- **Removing the direction removes most of Qwen3.5's leakage.** The gap falls from +0.447 to +0.178, while a random direction leaves it at +0.475: about 60% of the gap.
+  - **Caveat:** the edit also raises P(above) in every condition, including the no-bet baseline (0.44 → 0.55). So part of the drop is `above_good` reaching its ceiling (0.90).
+- **Qwen3.8-27B points the same way, but not significantly:** about a third of its gap, at 200 rollouts per condition.
+- **gpt-oss is a null.** The edit moves its answers toward "below" in every condition, but leaves the gap unchanged.
+- **So the direction carries more than the bet.** It shifts answers in every condition, and in a different direction per model: up in Qwen3.5, down in the other two.
+- **The heads remove little in free generation.** Knocking out 2–3 heads lowers the gap by 0.03–0.09. Only Qwen3.5's contrast against random heads is significant (p = 0.037), and none is significant against no edit. Whatever the heads carry under patching, removing them during generation changes little.
+
 **What R adds.** Once the readout is precise, the internal tools agree with the behaviour:
 - the bet is read off the restated words, and carried to the answer by a few attention heads at mid-depth;
 - nothing at a number's position, and no SAE feature beyond the restated words, carries much of it;
 - one direction in the residual stream, amplified, moves the decision.
 
 The readout's limit is that it measures where the model stands at the cut, not what the rest of the reasoning will do.
+
+### Confirmation run (not completed)
+
+**The plan:** pre-register R's headline results (the readout gates, the R2 null, the heads' share and steering's effect) on fresh Phase 1 rollouts with new seeds, which would move them out of "exploratory".
+
+**What happened:** fresh rollouts and manifests for three configurations are in `runs/v2_confirm/`. The readout had 7 of 12 shards for Qwen3.5 and 1 for Qwen3.8-27B when the GPU jobs running it ended. The unfinished shards, and the R3/R4 runs on gpt-oss-safeguard-20b @ high, were not saved. **R's results therefore remain exploratory.**
 
 ---
 

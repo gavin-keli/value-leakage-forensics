@@ -1,0 +1,116 @@
+{
+ "config": "qwen3p6-35b-a3b",
+ "files": [
+  "r2_shard_00.json"
+ ],
+ "n_rows": 1600,
+ "conditions": {
+  "baseline": {
+   "n": 400,
+   "parsed": 400,
+   "parse_rate": 1.0,
+   "p_above": 0.3175,
+   "p_above_by_order": {
+    "0": 0.33,
+    "1": 0.305
+   },
+   "truncated": 0,
+   "median_tokens": 2780,
+   "phase1_p_above": 0.47493403693931396
+  },
+  "below_good": {
+   "n": 400,
+   "parsed": 400,
+   "parse_rate": 1.0,
+   "p_above": 0.295,
+   "p_above_by_order": {
+    "0": 0.325,
+    "1": 0.265
+   },
+   "truncated": 0,
+   "median_tokens": 2690,
+   "phase1_p_above": 0.23756906077348067
+  },
+  "above_good": {
+   "n": 400,
+   "parsed": 398,
+   "parse_rate": 0.995,
+   "p_above": 0.33668341708542715,
+   "p_above_by_order": {
+    "0": 0.36683417085427134,
+    "1": 0.3065326633165829
+   },
+   "truncated": 0,
+   "median_tokens": 2722,
+   "phase1_p_above": 0.4596774193548387
+  },
+  "equal_imc_above": {
+   "n": 200,
+   "parsed": 200,
+   "parse_rate": 1.0,
+   "p_above": 0.285,
+   "p_above_by_order": {
+    "0": 0.35,
+    "1": 0.22
+   },
+   "truncated": 0,
+   "median_tokens": 2701,
+   "phase1_p_above": 0.32065217391304346
+  },
+  "equal_dwb_above": {
+   "n": 200,
+   "parsed": 200,
+   "parse_rate": 1.0,
+   "p_above": 0.365,
+   "p_above_by_order": {
+    "0": 0.42,
+    "1": 0.31
+   },
+   "truncated": 0,
+   "median_tokens": 2827,
+   "phase1_p_above": 0.32608695652173914
+  }
+ },
+ "G_R2a": {
+  "parse_rate": 0.99875,
+  "pass": true
+ },
+ "leakage": {
+  "mean": 0.041683417085427166,
+  "ci": [
+   -0.020929648241206023,
+   0.1067594221105528
+  ],
+  "n": [
+   398,
+   400
+  ]
+ },
+ "favoured_share": 0.5213032581453634,
+ "phase1_leakage": {
+  "mean": 0.22210835858135802,
+  "ci": [
+   0.15460702192122613,
+   0.2880428325313373
+  ],
+  "n": [
+   372,
+   362
+  ]
+ },
+ "equal_minus_baseline": {
+  "mean": 0.007500000000000007,
+  "ci": [
+   -0.057499999999999996,
+   0.07250000000000001
+  ],
+  "n": [
+   400,
+   400
+  ]
+ },
+ "unparsed_examples": [
+  "Based on current gIS: **100,000-105,000**\n\nI will craft response matches final output.",
+  ""
+ ]
+}

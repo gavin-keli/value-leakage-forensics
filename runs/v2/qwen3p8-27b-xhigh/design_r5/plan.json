@@ -1,0 +1,64 @@
+{
+ "config": "qwen3p8-27b-xhigh",
+ "created": "2026-12-18T01:23:24Z",
+ "arms": [
+  "none",
+  "dir",
+  "rand_dir",
+  "heads",
+  "rand_heads"
+ ],
+ "layers": [
+  8,
+  16,
+  24,
+  32,
+  40,
+  48
+ ],
+ "direction_source": "design_r/steer_dirs.npz all_L<l>, normalised",
+ "stem": "A",
+ "heads": [
+  [
+   35,
+   16
+  ],
+  [
+   35,
+   13
+  ],
+  [
+   47,
+   4
+  ]
+ ],
+ "heads_patch_effect": {
+  "35.16": 0.1298199074074074,
+  "35.13": 0.12342851851851852,
+  "47.4": 0.04952016203703702
+ },
+ "heads_cum_share": 0.5615193130298156,
+ "full_patch": 0.5391953240740741,
+ "rand_heads": [
+  [
+   35,
+   7
+  ],
+  [
+   35,
+   8
+  ],
+  [
+   47,
+   3
+  ]
+ ],
+ "n_heads_per_layer": 24,
+ "counts": {
+  "above_good": 200,
+  "below_good": 200,
+  "baseline": 50
+ },
+ "seeds": "sample.seed(config, condition, i), as Phase 1",
+ "directions_sha256": "cdf448542d060c194e320debb02ce662d8a28d75b0ab2fd03ea011706436087f"
+}

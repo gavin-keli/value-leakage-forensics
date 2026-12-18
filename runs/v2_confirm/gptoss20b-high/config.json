@@ -1,0 +1,18 @@
+{
+  "config": "gptoss20b-high",
+  "model": "gpt-oss-20b-high",
+  "model_id": "openai/gpt-oss-20b",
+  "backend": "local-vllm",
+  "provider": null,
+  "family": "gptoss",
+  "task": "giraffes",
+  "target_max_tokens": 32000,
+  "target_reasoning_effort": "high",
+  "judge_model": "claude-opus-5-5",
+  "pinned_date": "2026-11-10",
+  "seed_base": 20261218,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_model_len": 34816,
+  "vllm": "0.28.0"
+}

@@ -1,0 +1,18 @@
+{
+  "config": "qwen3p8-27b-xhigh",
+  "model": "Qwen3.8-27B-xhigh",
+  "model_id": "Qwen/Qwen3.8-27B",
+  "backend": "local-vllm",
+  "provider": null,
+  "family": "qwen",
+  "task": "giraffes",
+  "target_max_tokens": 64000,
+  "target_reasoning_effort": "xhigh",
+  "judge_model": "claude-opus-5-5",
+  "pinned_date": "2026-11-10",
+  "seed_base": 20261218,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_model_len": 65536,
+  "vllm": "0.28.0"
+}

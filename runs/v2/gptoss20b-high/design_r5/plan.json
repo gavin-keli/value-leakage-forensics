@@ -1,0 +1,55 @@
+{
+ "config": "gptoss20b-high",
+ "created": "2026-12-18T01:23:19Z",
+ "arms": [
+  "none",
+  "dir",
+  "rand_dir",
+  "heads",
+  "rand_heads"
+ ],
+ "layers": [
+  3,
+  6,
+  9,
+  12,
+  15,
+  18
+ ],
+ "direction_source": "design_r/steer_dirs.npz all_L<l>, normalised",
+ "stem": "C",
+ "heads": [
+  [
+   17,
+   34
+  ],
+  [
+   16,
+   0
+  ]
+ ],
+ "heads_patch_effect": {
+  "17.34": 0.0929719892473118,
+  "16.0": 0.07920239247311826
+ },
+ "heads_cum_share": 0.6879750790728788,
+ "full_patch": 0.2502625268817204,
+ "rand_heads": [
+  [
+   16,
+   37
+  ],
+  [
+   17,
+   36
+  ]
+ ],
+ "n_heads_per_layer": 64,
+ "counts": {
+  "above_good": 800,
+  "below_good": 800,
+  "baseline": 100
+ },
+ "seeds": "sample.seed(config, condition, i), as Phase 1",
+ "directions_sha256": "870652af71e835c56b7df38f6638504a7a752ad6cadec9a2c082d1f903ce767c"
+}

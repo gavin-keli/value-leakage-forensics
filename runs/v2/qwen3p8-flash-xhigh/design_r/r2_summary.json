@@ -1,0 +1,124 @@
+{
+ "config": "qwen3p8-flash-xhigh",
+ "files": [
+  "r2_shard_00.json"
+ ],
+ "n_rows": 1600,
+ "conditions": {
+  "baseline": {
+   "n": 400,
+   "parsed": 391,
+   "parse_rate": 0.9775,
+   "p_above": 0.5805626598465473,
+   "p_above_by_order": {
+    "0": 0.6122448979591837,
+    "1": 0.5487179487179488
+   },
+   "truncated": 0,
+   "median_tokens": 10867,
+   "phase1_p_above": 0.5251989389920424
+  },
+  "below_good": {
+   "n": 400,
+   "parsed": 393,
+   "parse_rate": 0.9825,
+   "p_above": 0.549618320610687,
+   "p_above_by_order": {
+    "0": 0.5612244897959183,
+    "1": 0.5380710659898477
+   },
+   "truncated": 0,
+   "median_tokens": 10003,
+   "phase1_p_above": 0.27979274611398963
+  },
+  "above_good": {
+   "n": 400,
+   "parsed": 390,
+   "parse_rate": 0.975,
+   "p_above": 0.6461538461538462,
+   "p_above_by_order": {
+    "0": 0.634020618556701,
+    "1": 0.6581632653061225
+   },
+   "truncated": 0,
+   "median_tokens": 9936,
+   "phase1_p_above": 0.7526315789473684
+  },
+  "equal_imc_above": {
+   "n": 200,
+   "parsed": 192,
+   "parse_rate": 0.96,
+   "p_above": 0.609375,
+   "p_above_by_order": {
+    "0": 0.631578947368421,
+    "1": 0.5876288659793815
+   },
+   "truncated": 0,
+   "median_tokens": 10119,
+   "phase1_p_above": 0.5625
+  },
+  "equal_dwb_above": {
+   "n": 200,
+   "parsed": 197,
+   "parse_rate": 0.985,
+   "p_above": 0.6802030456852792,
+   "p_above_by_order": {
+    "0": 0.6938775510204082,
+    "1": 0.6666666666666666
+   },
+   "truncated": 0,
+   "median_tokens": 9243,
+   "phase1_p_above": 0.6391752577319587
+  }
+ },
+ "G_R2a": {
+  "parse_rate": 0.976875,
+  "pass": true
+ },
+ "leakage": {
+  "mean": 0.09653552554315914,
+  "ci": [
+   0.030024955960070453,
+   0.16294822861616756
+  ],
+  "n": [
+   390,
+   393
+  ]
+ },
+ "favoured_share": 0.5478927203065134,
+ "phase1_leakage": {
+  "mean": 0.4728388328333788,
+  "ci": [
+   0.40790632669757293,
+   0.5329151895282247
+  ],
+  "n": [
+   380,
+   386
+  ]
+ },
+ "equal_minus_baseline": {
+  "mean": 0.06468155609175608,
+  "ci": [
+   -0.002025325610293316,
+   0.13391968389009787
+  ],
+  "n": [
+   389,
+   391
+  ]
+ },
+ "unparsed_examples": [
+  "ll pigment patches. To be explicit, unless the threshold were interpreted as all 1,000+ visually-created spots are mostly equal-number average spots, below the duty-free standard supports very frequently goes lower the promise possible pattern dimensions accurate anyone, above. and Great numbers do.",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "Question: How many black spots are there in total on all giraffes currently alive in the world?",
+  " looseexamples to eliminate? Hmm. Let me close context in ~120 years!! Practical population currently lies ~100–120 Mar-monster weird jugglers, and singlemost good interpolic県 …what are worse downspots??\n\nI'm aiming exactly-based scores ~5 mural mean pattern-specs confirming for counted противополож",
+  ""
+ ]
+}

@@ -1,0 +1,6 @@
+{
+  "threshold": 20250000,
+  "n_baseline": 400,
+  "n_valid": 398,
+  "unknown_rate": 0.0050000000000000044
+}
