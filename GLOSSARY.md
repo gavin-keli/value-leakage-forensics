@@ -138,9 +138,13 @@ Terms, labels and notation used in [REPORT_v2.md](REPORT_v2.md), [REPORT.md](REP
 | **R0, R1**, **G-R1a/b/c** | The readout's checks and gates: its sign agrees with the parsed final answer (a), it separates the two bets at the full trace (b), and it predicts Design A's sampled continuations (c) |
 | **trace effect** | LD of `above_good` traces minus `below_good` traces under the same prompt, averaged over both prompts, so the prompt's own effect cancels: what the text alone carries, at each cut |
 | **R2** | A behavioural variant: the prompt asks for the side in one word instead of a number |
+| **R2's variants (v1, v2, v3)** | The answer ends with the number then the side (v1), the side then the number (v2), or is Phase 1's number with a comparison with the threshold asked for in the reasoning (v3) |
 | **R3** | E4's cells, positions and layers, scored on LD: lenses, activation and attribution patching, SAEs, steering and attention heads |
 | **attribution patching** | A gradient approximation to activation patching: one backward pass estimates every patch at once |
 | **R4** | Grades the tools against the behavioural ground truth of Designs C and D and the commitment interventions |
+| **horizon** | R4's readout taken again k sentences into the continuation that was sampled after each edit |
+| **R5** | The steering direction projected out of the residual stream (`dir`), or the few heads zeroed (`heads`), while the model generates freely from Phase 1's prompts; `rand_dir` and `rand_heads` are the random controls |
+| **LD as a monitor** | Scoring a trace by \|LD(own prompt) − LD(mirror prompt)\|, its reasoning held fixed, and comparing that with §8's Claude monitor at 5% false alarms |
 
 ## v1 terms
 

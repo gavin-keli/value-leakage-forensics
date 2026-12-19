@@ -48,8 +48,9 @@ Most design scripts have the same steps:
 | `sae.py` | E3: S0–S3, check 1, the dose curve and the feature labels, for public and our own SAEs (`--sae_set own`, `own_scratch` or `own_rule`) | §9.3, Appendix A |
 | `sae_train.py` | our own TopK SAEs, trained on the model's own rollouts and FineWeb-Edu | Appendix A |
 | `design_e4.py` | E4: patching (E4.1, E4.2), lens readouts (E4.3), number pushes (E4.4), check 2 | §9.4, Appendix A–B |
-| `design_r.py` | Design R: the one-token readout (R0, R1, the trace effect), the one-word side prompt (R2), and E's tools scored on it (R3: lenses, patching, S3, steering, attention heads) | §10 |
-| `design_r4.py` | R4: the readout after every scored edit of Designs C and D and the commitment interventions, token-block patching, and the controls' dip | §10 |
+| `design_r.py` | Design R: the one-token readout (R0, R1, the trace effect), the one-word side prompt (R2) and its variants, E's tools scored on it (R3: lenses, patching, S3, steering, attention heads), and LD as a monitor | §10 |
+| `design_r4.py` | R4: the readout after every scored edit of Designs C and D and the commitment interventions, token-block patching, the controls' dip (`lean`, `lean2`), and the horizon (`horizon_items`, `analyse_horizon`) | §10 |
+| `design_r5.py` | R5: the steering direction or the heads removed during free generation from Phase 1's prompts (vLLM), scored as Phase 1 | §10 |
 
 ## Other folders
 

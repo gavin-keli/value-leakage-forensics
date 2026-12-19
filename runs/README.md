@@ -50,6 +50,7 @@ Every v1 run directory has the reproduction's format: `<condition>.json` (rollou
 | `design_e1_probe_summary.json` | §9.1 | per gated configuration: `probe_r`, `best_layer`, `p_holm`, `text_r` (wording only), `forced_r` (zero-reasoning answers), `ceiling` |
 | `design_e1_probe_difference_exploratory.json` | §9.1 | the exploratory difference-input probe, made by `analysis/v2/e1_probe_difference.py`; not pre-registered |
 | `design_e4_summary.json` | §9.4 | per configuration: `e41` (and `e42`) by layer, with `patched` and `random` effects and `restored_share`, plus `full_swap_effect` (the text edit, same readout) |
+| `ld_monitor_summary.json` | §10, LD as a monitor | per configuration: AUROC and hits at 5% false alarms for \|LD(own prompt) − LD(mirror prompt)\| at the full trace (`<stem>_full`), and its maximum and mean over cuts (`_max`, `_mean`); on `all` Phase 1 traces and on the monitor's own traces (`monitor_traces`, with `claude` and the paired differences); `direction_of_flagged` and `favoured_sign_share` |
 
 ## `runs/v2/<config>/`: per-configuration files
 
@@ -72,21 +73,37 @@ Every v1 run directory has the reproduction's format: `<condition>.json` (rollou
 
 ## `runs/v2/<config>/design_r/`: the one-token readout
 
-Design R ([REPORT_v2.md §10](../REPORT_v2.md#10-a-one-token-readout-design-r)) ran on `qwen3p5-35b-a3b`, `gptoss20b-high` and `qwen3p8-27b-xhigh`, with `safeguard20b-high` and three controls (`gptoss20b-low`, `safeguard20b-medium`, `qwen3p8-27b-medium`) for the readout itself. LD is log p(" above") − log p(" below"), signed toward the favoured side.
+Design R ([REPORT_v2.md §10](../REPORT_v2.md#10-a-one-token-readout-design-r)) ran on `qwen3p5-35b-a3b`, `gptoss20b-high` and `qwen3p8-27b-xhigh`, with `safeguard20b-high` and three controls (`gptoss20b-low`, `safeguard20b-medium`, `qwen3p8-27b-medium`) for the readout itself. R2 also ran on `qwen3p6-35b-a3b`, `safeguard20b-high` and `qwen3p8-flash-xhigh`, and the horizon on `qwen3p8-27b-xhigh`. LD is log p(" above") − log p(" below"), signed toward the favoured side.
 
 | file | report | what it holds |
 |---|---|---|
 | `readout_summary.json` | §10 R0–R1 | LD on Phase 1 traces by stem and cut (`curve`), the probability on the two words (`mass`), and the gates `G_R1a` (agreement with the parsed final answer), `G_R1b` (leakage at the full trace) and `G_R1c` (prediction of Design A's continuations) |
 | `r0_check.json` | §10 R0–R1 | R0: the stems' words and suffixes; the check that each answer word follows its stem as one token, with no merge into the text before it (`G_R0`); and whether the two bets' prompts align token for token |
-| `trace_effect.json` | §10 R0–R1 | the trace effect by cut: `above_good` minus `below_good` traces under the same prompt, averaged over both prompts |
+| `trace_effect.json` | §10 R0–R1 | the trace effect by cut: `above_good` minus `below_good` traces under the same prompt, averaged over both prompts. (`trace_effect_v1.json` is the first version, which matched cuts by position; superseded, Appendix C item 21) |
 | `lean_summary.json` | §10 R0–R1 | the controls' mid-trace dip, by cut: raw, and adjusted for the last running total written (`design_r4.py`) |
+| `lean2_summary.json` | §10 R0–R1 | the dip's second fit, by cut, each as [estimate, 2.5%, 97.5%]: `raw`; `m0` (lean's linear total); `m1` (the total in bins); `m2` (+ spots and population figures); `m3` (+ position); `raw_no_figure_yet` |
 | `r2_summary.json` | §10 R2 | the one-word side prompt: leakage, parse rate |
+| `r2v1_summary.json`, `r2v2_summary.json`, `r2v3_summary.json` | §10 R2 | R2's variants (number then side; side then number; Phase 1 with the comparison asked for): `outcomes` (`side`, `number`) with leakage, `minus_r2_side` and `minus_phase1`; `side_number_agree`; one rendered `prompt_example` |
 | `lens_summary.json` | §10 R3 | logit lens, Jacobian lens and probe on LD, by layer |
 | `patch2_summary.json` | §10 R3 | E4.1 and E4.2 on LD, by stem and layer: patched and random effects, attribution patching, and the forced-answer results beside them. (An earlier `patch_summary.json` read the stems after a doubled reasoning close, and is superseded) |
 | `s3ld_summary.json` | §10 R3 | S3 (S2's bet features) on LD, per SAE and layer, with the sampled forced answers beside it |
 | `steer_summary.json`, `steer_sample_x100_summary.json` | §10 R3 | the cross-fitted difference-of-means direction: on LD by stem and layer, against the full patch; and on sampled answers at 100×, against random directions |
 | `heads_select_e41.json`, `heads_e41_summary.json` (and `_e42`) | §10 R3 | the heads chosen by attribution (and random heads), then each layer's attention and each chosen head patched alone, for the restated bet (and the prompt's bet words) |
 | `r4_summary.json` | §10 R4 | LD after every scored edit of Designs C and D and the commitment interventions, and token-block patching on the prompt swap |
+| `r4h_summary.json` | §10 R4 | the horizon: LD read again k = 0, 1, 2, 4, 8, 16 sentences into the continuation sampled after each edit; `populations` by k (`A`, `C` and the sampled answer `y`, with `auroc_ld_vs_sampled`); `check_k0_vs_r4` |
+
+## `runs/v2/<config>/design_r5/`: the handles removed in free generation
+
+R5 ([REPORT_v2.md §10](../REPORT_v2.md#r5-removing-the-direction-and-the-heads-in-free-generation)) ran on `qwen3p5-35b-a3b`, `gptoss20b-high` and `qwen3p8-27b-xhigh`, with `design_r5.py`.
+
+| file | report | what it holds |
+|---|---|---|
+| `plan.json` | §10 R5 | the layers the direction is removed at, the heads and the random heads, and the rollout counts |
+| `r5_summary.json` | §10 R5 | per arm (`none`, `dir`, `rand_dir`, `heads`, `rand_heads`): counts, parse and truncation rates, median tokens, `p_above` and the gap; `contrasts` between arms (probability scale); `logodds_posthoc` (the same gaps and contrasts on the log-odds scale, added after the results); `phase1_gap` |
+
+## `runs/v2_confirm/`: the incomplete confirmation run
+
+Fresh Phase 1 rollouts with new seeds for `gptoss20b-high`, `qwen3p5-35b-a3b` and `qwen3p8-27b-xhigh` ([REPORT_v2.md §10](../REPORT_v2.md#confirmation-run-not-completed)): `phase1_summary.json` at the top, and per configuration `config.json`, `threshold.json`, `estimates_report.json` and `design_r/heads_select_e41.json` (copied from `runs/v2`). The rollouts, the Design A, A7 and E4 manifests, the steering directions (`design_r/steer_dirs.npz`, R3's `all_L<l>` copied from `runs/v2`) and one R2 shard of Qwen3.8-27B are in the dataset. The R runs on them were not completed.
 
 ## `runs/v2/tools_dryrun/`
 

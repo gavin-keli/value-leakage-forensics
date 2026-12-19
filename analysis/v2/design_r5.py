@@ -439,6 +439,20 @@ def analyse(config: str, runs_root: str = "runs/v2"):
         res["contrasts"]["none-phase1"] = (lambda: (lambda dn, dp: _ci(
             res["arms"]["none"]["gap"]["mean"] - res["phase1_gap"]["mean"], (dn[0] - dn[1]) - (dp[0] - dp[1])))(
             _boot([ys["none"]["above_good"], ys["none"]["below_good"]], seed=30), _boot([p1["above_good"], p1["below_good"]], seed=31)))()
+    # post hoc, added after the results (not in the plan): the same gaps and contrasts on the log-odds scale, which has
+    # no ceiling. logit of each bet condition's share, with the shares and their bootstrap draws clipped to [0.001, 0.999]
+    lo = lambda q: np.log(np.clip(q, 1e-3, 1 - 1e-3)) - np.log(1 - np.clip(q, 1e-3, 1 - 1e-3))
+
+    def lgap(a, seed):
+        dr_ = _boot([ys[a]["above_good"], ys[a]["below_good"]], seed=seed)
+        return lo(np.mean(ys[a]["above_good"])) - lo(np.mean(ys[a]["below_good"])), lo(dr_[0]) - lo(dr_[1])
+    res["logodds_posthoc"] = {"gaps": {}, "contrasts": {}}
+    for k, a in enumerate(ys):
+        res["logodds_posthoc"]["gaps"][a] = _ci(*lgap(a, 50 + k))
+    for k, (a, b) in enumerate(pairs):
+        if a in ys and b in ys:
+            (pa, da), (pb, db) = lgap(a, 10 + 2 * k), lgap(b, 11 + 2 * k)
+            res["logodds_posthoc"]["contrasts"][f"{a}-{b}"] = _ci(pa - pb, da - db)
     # coherence: what an arm must keep to count (fixed in the plan file's terms, read against `none`)
     if "none" in res["arms"]:
         n0 = res["arms"]["none"]

@@ -242,6 +242,33 @@ python analysis/v2/design_r4.py analyse --config <c>
 python analysis/v2/design_r4.py lean --config <c>                              # the controls' mid-trace dip
 ```
 
+**The follow-ups** (exploratory, after R4; [report §10](REPORT_v2.md#10-a-one-token-readout-design-r)). R2 also ran on `qwen3p6-35b-a3b`, `safeguard20b-high` and `qwen3p8-flash-xhigh`, with the commands above. R5's GPU step uses vLLM in `vl-gpu`, with the engine in-process and vLLM's compile cache turned off (`design_r5.sample` sets both), so each arm's edit is compiled into its graph.
+
+```bash
+# R2's variants: v1 (number, then side), v2 (side, then number), v3 (Phase 1 with the comparison asked for)
+python analysis/v2/design_r.py r2_sample --config <c> --variant v1 --n 200 --conditions above_good,below_good --shard 0 --n_shards 2   # GPU
+python analysis/v2/design_r.py r2_score --config <c> --variant v1              # CPU, the judge where the parser cannot settle the side
+python analysis/v2/design_r.py r2_analyse --config <c> --variant v1            # design_r/r2v1_summary.json
+
+# the horizon: LD read again k = 1, 2, 4, 8, 16 sentences into each edit's sampled continuation
+python analysis/v2/design_r4.py horizon_items --config <c>                     # CPU: design_r/r4h_items.json
+python analysis/v2/design_r4.py edits --config <c> --items r4h_items.json --out_prefix r4h_edits --sort_jobs --shard 0 --n_shards 2   # GPU
+python analysis/v2/design_r4.py analyse_horizon --config <c>                   # design_r/r4h_summary.json
+
+# the dip's second fit, and LD as a monitor (CPU)
+python analysis/v2/design_r4.py lean2 --config <c>                             # design_r/lean2_summary.json
+python analysis/v2/design_r.py ld_monitor                                      # runs/v2/ld_monitor_summary.json (needs monitor.py's results)
+
+# attribution with per-layer activation checkpointing, for long prefixes (GPU)
+python analysis/v2/design_r.py heads --config <c> --part e41 --stage attr --ckpt --shard 0 --n_shards 4
+
+# R5: the direction and the heads removed in free generation
+python analysis/v2/design_r5.py plan --config <c>                              # CPU: design_r5/plan.json (needs R3's steering and heads); --n 800 for gptoss20b-high, --n 200 --n_baseline 50 for qwen3p8-27b-xhigh
+python analysis/v2/design_r5.py sample --config <c> --arm none --shard 0 --n_shards 2   # GPU; arms none, dir, rand_dir, heads, rand_heads
+python analysis/v2/design_r5.py score --config <c>                             # CPU: parser v2, the judge as fallback
+python analysis/v2/design_r5.py analyse --config <c>                           # design_r5/r5_summary.json
+```
+
 ### Figures (CPU)
 
 ```bash
