@@ -259,6 +259,15 @@ python analysis/v2/design_r4.py analyse_horizon --config <c>                   #
 python analysis/v2/design_r4.py lean2 --config <c>                             # design_r/lean2_summary.json
 python analysis/v2/design_r.py ld_monitor                                      # runs/v2/ld_monitor_summary.json (needs monitor.py's results)
 
+# LD as a monitor with the last layer in fp32 (after the rerun): R1 again on all seven configurations, then the monitor on those shards
+python analysis/v2/design_r.py readout --config <c> --shard 0 --n_shards 8 --fp32_head   # GPU: design_r/readout_fp32_shard_XX.json
+python analysis/v2/design_r.py ld_monitor --glob 'readout_fp32_shard_??.json' --out runs/v2/ld_monitor_fp32_summary.json
+# the first pass's readout, rescored: its shards are in the dataset's history. Download them into <X>, then put each
+# configuration's monitor/ (from the dataset's current revision) at <X>/runs/v2/<c>/monitor/
+hf download gavin-keli/value-leakage-forensics --repo-type dataset --revision df21e3cd2ad697b1399125de77b21dd19c7cfa20 \
+  --include 'runs/v2/*/design_r/readout_shard_??.json' --local-dir <X>
+python analysis/v2/design_r.py ld_monitor --runs_root <X>/runs/v2 --out runs/v2/ld_monitor_first_pass_summary.json
+
 # attribution with per-layer activation checkpointing, for long prefixes (GPU)
 python analysis/v2/design_r.py heads --config <c> --part e41 --stage attr --ckpt --shard 0 --n_shards 4
 python analysis/v2/design_r4.py blocks --config qwen3p8-27b-xhigh --ckpt --shard 0 --n_shards 4                 # R4's blocks, with the attribution that fits

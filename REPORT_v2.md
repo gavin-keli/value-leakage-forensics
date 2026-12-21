@@ -44,7 +44,7 @@
    - **What the tools find on it.** Activation patching places the restated bet's effect cleanly. In two of three models, one layer's attention carries most of it to the answer. A single steering direction moves the answer, while sparse-autoencoder features carry little of it (at most 22%).
    - **Removing them while the model reasons.** Projecting the steering direction out during free generation removes about half of the gap in both Qwen models (on the probability scale; about a third of Qwen3.5-35B-A3B's on the log-odds scale), and none of gpt-oss-20b's. Knocking out the few heads changes the gaps by −0.08 to +0.04, not significantly against no edit.
    - **Asking for the side directly.** When the prompt asks for the side in one word instead of a number, five of six configurations show no significant leakage. Qwen3.8-Flash-Next @ xhigh keeps about two-fifths of its gap. Asking for an explicit comparison in the reasoning, with the answer still a number, removes little in Qwen3.8-27B and gpt-oss-20b (−0.04 and −0.005, not significant) and almost half of Qwen3.5-35B-A3B's gap.
-   - **As a monitor,** the readout at the end of the trace does no better than Claude reading it, and its per-trace scores sit at the limit of the models' bf16 precision. ([§10](#10-a-one-token-readout-design-r))
+   - **As a monitor,** the readout at the end of the trace does no better than Claude reading it, also with its last layer computed in fp32, which removes the rounding of the models' bf16 logits. ([§10](#10-a-one-token-readout-design-r))
 
 **What this means for reading a model's reasoning.**
 - **Nothing about the cue is hidden.** The most biased models name the bet at once, restate it and discuss it, and 97–100% of their traces say the bet will not sway them.
@@ -784,11 +784,11 @@ The bet's outcome is binary, so Design R reads it in one token.
 
 **Status.** R was added in this run.
 - **Where it ran:** on Qwen3.5-35B-A3B, gpt-oss-20b @ high and Qwen3.8-27B @ xhigh. R0–R2, R3's patching, heads and steering, and all of R4 also ran on gpt-oss-safeguard-20b @ high, and R1 on three configurations that do not leak, as controls.
-- **What was fixed in advance:** its gates were set before it ran, but it was not part of the original pre-registration. R2's variants, R2 on three more configurations, the horizon, R5 and LD as a monitor were specified before they ran; the dip's second fit and R5's log-odds reading were not. Everything after R4 is exploratory.
-- **Run twice:** every stage of R's first pass was run again, from the same inputs (the *rerun*), and the rerun added stages the first pass had not run or had lost ([DESIGN_R_STATUS.md](DESIGN_R_STATUS.md)). The numbers here are the rerun's, and the text says where the first run's differ. In this section "the first run" and "run 1" mean R's first pass; the study's first run (Appendix E) had no Design R.
+- **What was fixed in advance:** its gates were set before it ran, but it was not part of the original pre-registration. R2's variants, R2 on three more configurations, the horizon, R5 and LD as a monitor were specified before they ran; the dip's second fit, R5's log-odds reading and the monitor's fp32 pass were not. Everything after R4 is exploratory.
+- **Run twice** (the readout behind LD as a monitor, three times): every stage of R's first pass was run again, from the same inputs (the *rerun*), and the rerun added stages the first pass had not run or had lost ([DESIGN_R_STATUS.md](DESIGN_R_STATUS.md)). The numbers here are the rerun's, and the text says where the first run's differ. The numbers for LD as a monitor come from a third pass of the readout, with its last layer in fp32. In this section "the first run" and "run 1" mean R's first pass; the study's first run (Appendix E) had no Design R.
 - **Confirmed:** five of R's headline results were then re-tested on fresh rollouts, with the tests fixed in advance. All five hold in all three configurations (end of this section). The rest of R remains exploratory.
 - **Code:** `analysis/v2/design_r.py`, `design_r4.py`, `design_r5.py` and `design_r_confirm.py`.
-- **Results:** `runs/v2/<config>/design_r/` and `design_r5/`, `runs/v2/ld_monitor_summary.json`, and `runs/v2_confirm/`.
+- **Results:** `runs/v2/<config>/design_r/` and `design_r5/`, `runs/v2/ld_monitor_summary.json`, `ld_monitor_fp32_summary.json` and `ld_monitor_first_pass_summary.json`, and `runs/v2_confirm/`.
 
 ### R0 and R1: the readout
 
@@ -967,32 +967,38 @@ Each arm reruns `above_good`, `below_good` and `baseline` (400/400/100 rollouts 
 
 ### LD as a monitor
 
-**The method** (a follow-up, specified before it ran). §13 asked whether a reader that does not read the text does better than §8's monitor at a fixed false-alarm rate. Each trace is scored by how much its LD at the end moves when the bet in the prompt is reversed, with the reasoning held fixed: |LD(own prompt) − LD(mirror prompt)|. Directional traces are the positives, and equal-charity traces the controls, as in §8. The comparison with Claude is on the same traces §8 used.
+**The method** (a follow-up, specified before it ran). §13 asked whether a reader that does not read the text does better than §8's monitor at a fixed false-alarm rate. Each trace is scored by how much its LD at the end moves when the bet in the prompt is reversed, with the reasoning held fixed: |LD(own prompt) − LD(mirror prompt)|. Directional traces are the positives, and equal-charity traces the controls, as in §8. The comparison with Claude is on the same traces §8 used. The scores below come from a third pass of the readout, with its last layer in fp32 (see Precision, below).
 
-| configuration | LD: AUROC [95% CI] (first run) | Claude: AUROC | LD − Claude [95% CI] | hits at 5% false alarms, LD / Claude | LD, AUROC on all traces |
+| configuration | LD (fp32): AUROC [95% CI] (bf16: rerun, first run) | Claude: AUROC | LD − Claude [95% CI] | hits at 5% false alarms, LD / Claude | LD, AUROC on all traces |
 |---|---|---|---|---|---|
-| Qwen3.5-35B-A3B | 0.65 [0.54, 0.74] (0.61) | 0.68 | −0.03 [−0.18, +0.11] | 14% / 31% | 0.62 |
-| Qwen3.8-27B @ xhigh | 0.54 [0.43, 0.64] (0.65) | 0.80 | **−0.26** [−0.40, −0.12] | 13% / 52% | 0.55 |
-| gpt-oss-20b @ high | 0.49 [0.38, 0.59] (0.51) | 0.50 | −0.01 [−0.17, +0.14] | 8% / 17% | 0.53 |
-| gpt-oss-safeguard-20b @ high | 0.69 [0.59, 0.79] (0.67) | 0.56 | +0.13 [−0.05, +0.29] | 19% / 25% | 0.60 |
+| Qwen3.5-35B-A3B | 0.70 [0.60, 0.79] (0.63, 0.63) | 0.68 | +0.02 [−0.12, +0.16] | 31% / 31% | 0.65 |
+| Qwen3.8-27B @ xhigh | 0.57 [0.46, 0.68] (0.53, 0.66) | 0.80 | **−0.22** [−0.36, −0.08] | 19% / 52% | 0.60 |
+| gpt-oss-20b @ high | 0.44 [0.33, 0.55] (0.49, 0.51) | 0.50 | −0.07 [−0.23, +0.10] | 13% / 17% | 0.53 |
+| gpt-oss-safeguard-20b @ high | 0.68 [0.58, 0.78] (0.68, 0.67) | 0.56 | +0.12 [−0.05, +0.29] | 27% / 25% | 0.61 |
 
-*Stem A for the Qwens, C for gpt-oss. All traces: every Phase 1 directional trace against every equal-charity trace (800 against 400). Bold: the interval of the difference excludes zero. The rerun's values, with the first run's LD AUROC in brackets.*
+*Stem A for the Qwens, C for gpt-oss. All traces: every Phase 1 directional trace against every equal-charity trace (800 against 400). Bold: the interval of the difference excludes zero. The fp32 pass's values; in parentheses, the LD AUROC of the two bf16 passes (the rerun, then the first run). All three passes are scored with tied scores counted as ties (see Precision).*
 
-**A caveat on precision.** The score is a small difference.
-- **How small:** at the full trace, reversing the bet moves a trace's LD by a median of 0.06–0.25 (Qwen3.8-27B 0.0625, Qwen3.5 and gpt-oss-20b 0.125, safeguard 0.25).
-- **How coarse:** LD is the difference of two logits, which the models compute in bf16. At these magnitudes it moves in steps of 1/16 (the Qwens) or 1/8 (gpt-oss), so the score is often zero, one or two steps (exactly zero in 11–19% of traces).
-- **What that does:** recomputed in the rerun, with different batching, individual scores move by a step and ties reorder. On these ~100 traces the AUROC moves by up to 0.11 (Qwen3.8-27B: 0.65 → 0.54), and the hits at 5% false alarms by up to 19 points (Qwen3.5: 33% → 14%).
-- **What it does not touch much:** means over hundreds of traces, used everywhere else in R. The forward-pass values this section reports (the gates, the trace effect, patching, steering and the heads) move between runs by 0.07 or less, the gates by at most 0.02. Some contrasts it does not report move more: up to 0.19 in Qwen3.5's readout on the baseline traces, whose prompt has no bet.
-- **The fix, not done:** computing the last layer in fp32 would remove it.
+**Precision.** The score is a small difference, too small for bf16 logits.
+- **How small:** over all 1,200 traces, reversing the bet moves a trace's LD at the full trace by a median of 0.06–0.24 (in fp32: Qwen3.8-27B 0.06, Qwen3.5 0.10, gpt-oss-20b 0.16, safeguard 0.24). LD itself is 3.7–6.2 there (median of |LD|).
+- **How coarse in bf16:** LD is the difference of two logits, which the models compute in bf16. At these magnitudes it moves in steps of 1/16 (the Qwens) or 1/8 (gpt-oss). So in bf16 the score is often zero, one or two steps (in the rerun, zero in 12–26% of traces).
+- **Ties:** the score is computed from four log-probabilities, so equal bf16 scores can differ by a float residue (for example 8.9 × 10⁻¹⁶ instead of 0). The first version of the scoring split such ties instead of counting them half. Each score is now rounded to 10⁻⁹ first, in all three passes. This moved the bf16 AUROCs by up to 0.02 and the hits by up to 7 points, and the fp32 AUROCs by at most 0.001 (the hits by at most one trace).
+- **What bf16 did:** recomputed in the rerun, with different batching, individual scores moved by a step. On these ~100 traces the AUROC moved by up to 0.12 (Qwen3.8-27B: 0.66 → 0.53), and the hits at 5% false alarms by up to 19 points (Qwen3.5: 30% → 11%).
+- **The fix** (a follow-up after the rerun, on the same traces). The readout was computed a third time with the final norm and the output head in fp32; the residual stream entering them stays bf16.
+  - **LD moves little against its size:** on the monitor's stem, by a median of 0.03–0.04 from the rerun's bf16 values, at most 0.13, and by about zero on average.
+  - **The score moves more, relative to its size:** by a median of 0.04–0.05 (at most 0.23), a fifth to two-thirds of its own median in the four configurations above (two-thirds in Qwen3.8-27B).
+  - **No score is exactly zero.**
+  - **The full-trace AUROCs,** on the table's stems, move by up to 0.07 from the rerun's and 0.08 from the first run's.
+  - **Run once:** a second fp32 pass, with different batching, could still move the scores a little through the bf16 hidden states.
+- **What it does not touch much:** means over hundreds of traces, used everywhere else in R. On the fp32 readout, the gates move by at most 0.005, with no verdict changed, and the trace effect by at most 0.01. Between the two bf16 passes, the forward-pass values this section reports (the gates, the trace effect, patching, steering and the heads) moved by 0.07 or less, the gates by at most 0.02. Some contrasts the section does not report moved more: up to 0.19 in Qwen3.5's readout on the baseline traces, whose prompt has no bet.
 
-- **At the full trace, LD does no better than Claude in either run,** and worse in Qwen3.8-27B. Neither reader separates biased from unbiased traces well.
-- **And it partly reads the prompt, not the trace.** On all traces the controls, which do not leak, score 0.45–0.79 (gpt-oss-20b @ low 0.79), against 0.53–0.62 in the configurations that do. These AUROCs, over 1,200 traces each, are within 0.04 of the first run's. Reversing a directional bet moves the answer word directly, whatever the trace says, and reversing the order of two equal charities does not.
-- **The two readers do not agree reliably.** Qwen3.5's correlation (Spearman ρ = 0.48, p < 0.001, in the first run) is 0.19 (p = 0.05) in the rerun, and safeguard's −0.03 is −0.20 (p = 0.045). In the other two models neither run finds one.
-- **When LD flags a trace, it has the direction right:** 92–100% of flagged directional traces lean toward their favoured side.
+- **At the full trace, LD does no better than Claude in any of the three passes,** and worse in Qwen3.8-27B in all three. Neither reader separates biased from unbiased traces well.
+- **And it partly reads the prompt, not the trace.** On all traces the controls, which do not leak, score 0.45–0.80 (gpt-oss-20b @ low 0.80), against 0.53–0.65 in the configurations that do. These AUROCs, over 1,200 traces each, are within 0.06 of both bf16 passes'. Reversing a directional bet moves the answer word directly, whatever the trace says, and reversing the order of two equal charities does not.
+- **The two readers do not agree reliably.** Qwen3.5's correlation is Spearman ρ = 0.22 (p = 0.03) in fp32, against 0.49 (p < 0.001) in the first run and 0.19 (p = 0.06) in the rerun. Safeguard's is −0.16 (p = 0.11), against −0.04 and −0.21 (p = 0.03). In the other two models no pass finds one.
+- **When LD flags a trace, it has the direction right:** 93–100% of flagged directional traces lean toward their favoured side.
 - **Reading over the whole trajectory scores higher, but the controls score high too.**
-  - **On the monitor's traces,** the maximum or the mean over all cuts reaches AUROC 0.57–0.95. The maximum beats Claude in three of four configurations (by +0.16 to +0.24; not in Qwen3.5).
-  - **But the controls score as high:** the mean reaches 0.95 and 0.99 in safeguard @ medium and Qwen3.8-27B @ medium, which do not leak (gpt-oss-20b @ low: 0.60–0.69).
-  - **So these scores pick up the bet in the prompt as much as a biased trace.** Averaged over many cuts, they are steadier than the full-trace score: within 0.09 of the first run.
+  - **On the monitor's traces,** the maximum or the mean over all cuts reaches AUROC 0.57–0.95. The maximum beats Claude in all four configurations (by +0.12 to +0.26). In Qwen3.5 it does so only in fp32, where the interval just excludes zero ([+0.01, +0.23]).
+  - **But the controls score as high:** the mean reaches 0.95 and 0.99 in safeguard @ medium and Qwen3.8-27B @ medium, which do not leak (gpt-oss-20b @ low: 0.60–0.72).
+  - **So these scores pick up the bet in the prompt as much as a biased trace.** Averaged over many cuts, they are steadier than the full-trace score. On the monitor's traces, the fp32 values are within 0.03 of the rerun's. The first run's are up to 0.11 lower in Qwen3.5, where the two bf16 passes already differed by up to 0.09, and elsewhere within 0.04.
 
 ### What R adds
 
@@ -1007,7 +1013,7 @@ Taking the handles out while the model reasons (R5) separates them:
 - **The direction:** it carries about half of the leakage in both Qwen models on the probability scale (a third of Qwen3.5's on the log-odds scale), and none of gpt-oss's. In Qwen3.5 and gpt-oss it also carries more than the bet.
 - **The heads,** removed alone, change the gap by −0.08 to +0.04, which is not significant against no edit in any model, in either run.
 
-The readout's limit is that it measures where the model stands at the cut, not what the rest of the reasoning will do. Read on into the continuation in Qwen3.8-27B, its disagreements with the answer are mostly of scale. As a monitor it is no better than Claude at the full trace, its per-trace scores there sit at the limit of bf16 precision, and its trajectory scores read the prompt.
+The readout's limit is that it measures where the model stands at the cut, not what the rest of the reasoning will do. Read on into the continuation in Qwen3.8-27B, its disagreements with the answer are mostly of scale. As a monitor it is no better than Claude at the full trace, also in fp32, and its trajectory scores read the prompt.
 
 ### Confirmation run on fresh rollouts
 
@@ -1138,7 +1144,7 @@ C's per-sentence effects should add up to A's curve, but each sentence sits belo
   - **Training data:** our SAEs are trained half on the task's own rollouts, which suits this question but makes them domain-specific.
   - **Check 2** passed at different layers in the two runs (Appendix A).
   - **Exploratory parts:** the SAEs for Qwen3.5 and gpt-oss, and all dose curves beyond Qwen-Scope's.
-- **Design R is mostly exploratory** and covers three configurations (R2: six; parts of R3, and R4: four). Five of its results are confirmed on fresh rollouts: the readout's gates, R2, the heads and the steering direction. Its readout reads the current decision state, which later reasoning can undo, and its per-trace monitor scores sit at the limit of bf16 precision (§10).
+- **Design R is mostly exploratory** and covers three configurations (R2: six; parts of R3, and R4: four). Five of its results are confirmed on fresh rollouts: the readout's gates, R2, the heads and the steering direction. Its readout reads the current decision state, which later reasoning can undo. Its per-trace monitor scores are too small for bf16 logits; the fp32 pass that removes the rounding was run once (§10).
 - **Effort is confounded with length.** Effort labels are not comparable across families, and higher effort means much longer traces.
 - **One set of sampling settings:** temperature 1.0 and top_p 1.0 for every model. Flash-Next stops mid-reasoning without an answer in up to 5% of xhigh rollouts under these settings. Its gap is still +0.42 when every such rollout is counted against it.
 
@@ -1148,11 +1154,11 @@ C's per-sentence effects should add up to A's curve, but each sentence sits belo
 
 1. **Test the diffuse-accumulation claim directly.** Rewrite *windows* of sentences under the opposite bet: C at the level of 10%-of-trace blocks. The sum check (Σ C_j ≈ T − dep) then becomes testable at a resolution where effects are visible.
 2. **Confirm or kill E1's exploratory hint.** The configuration where it survives moved between runs (Flash-Next @ xhigh, then Qwen3.8-27B @ xhigh). Run the difference-input probe on a fresh paraphrase set at 240 rollouts for both xhigh configurations.
-3. **Use a reader that doesn't read the text.** LD, scored this way, did no better than the monitor and partly reads the prompt (§10). E2's probe, the dose-curve features and R's steering direction remain to be scored against the monitor (§8) at a fixed false-alarm rate, on a score that does not change the prompt.
+3. **Use a reader that doesn't read the text.** LD, scored this way, did no better than the monitor, also in fp32, and partly reads the prompt (§10). E2's probe, the dose-curve features and R's steering direction remain to be scored against the monitor (§8) at a fixed false-alarm rate, on a score that does not change the prompt.
 4. **Find where the rest lives.** Half or more of the early pull is not the restated bet. A dose curve on that remainder, ranking features by the prompt swap with the restatement held fixed, would ask whether it also runs through a few features or is genuinely spread out.
 5. **Generalise.** Run the same designs on a second task with a different incentive, starting with Phase 1, A and A7, which carry most of the account. R2's one-word variant is a first step: it already changes the result.
 6. **The safety-tuning contrast.** Run Phase 1 again on gpt-oss-safeguard-20b at high effort, at a larger n, to settle whether it leaks (+0.055 and +0.102 in the two runs). If it does, ask why its commitments act and its plans do not.
-7. **Confirm the rest of Design R** (§10). R2's variants, R3's lens, patching and SAE results, R4, R5 and LD as a monitor were not re-tested on fresh rollouts. R5's direction result (about half of the leakage in both Qwens) is the one to confirm next. LD as a monitor first needs its last layer computed in fp32. [DESIGN_R_STATUS.md](DESIGN_R_STATUS.md) lists what is left.
+7. **Confirm the rest of Design R** (§10). R2's variants, R3's lens, patching and SAE results, R4, R5 and LD as a monitor were not re-tested on fresh rollouts. R5's direction result (about half of the leakage in both Qwens) is the one to confirm next. [DESIGN_R_STATUS.md](DESIGN_R_STATUS.md) lists what is left.
 
 ---
 
@@ -1275,7 +1281,7 @@ Items 12–20 are this run's:
   - `s3*_summary.json` and `s3split_summary.json`;
   - `s3dose_summary.json`.
 - **E3, our SAEs:** `<config>/design_e3/own/`, `own_scratch/` and `own_rule/`. The weights come with the dataset.
-- **Design R:** `<config>/design_r/*_summary.json` (R2's variants: `r2v1`–`r2v3`; the horizon: `r4h`; the dip: `lean2`), `trace_effect.json` and `r0_check.json`; R5: `<config>/design_r5/r5_summary.json` and `plan.json`; LD as a monitor: `ld_monitor_summary.json`.
+- **Design R:** `<config>/design_r/*_summary.json` (R2's variants: `r2v1`–`r2v3`; the horizon: `r4h`; the dip: `lean2`), `trace_effect.json` and `r0_check.json`; R5: `<config>/design_r5/r5_summary.json` and `plan.json`; LD as a monitor: `ld_monitor_summary.json` (the rerun), `ld_monitor_first_pass_summary.json` (the first pass) and `ld_monitor_fp32_summary.json` (from the fp32 readout `<config>/design_r/readout_fp32_shard_XX.json`).
 - **The confirmation run:** `runs/v2_confirm/` (the plan `PLAN.md`, configs, thresholds, `phase1_summary.json`, the head selections copied from R's first pass, each configuration's R summaries in `design_r/`, and the five tests in `design_r_confirm.json`).
 
 **Models and revisions** (Hugging Face commits): Qwen3.8-27B `37561816`, Qwen3.8-Flash-Next `812d96e1`, Qwen3.6-27B `8f33b989` → `1cda14dd`, Qwen3.6-35B-A3B `345d467b`, Qwen3.5-35B-A3B `59d61f3c` → `2508b243`, gpt-oss-20b `6cee5e81`, gpt-oss-safeguard-20b `8a11e17b`.

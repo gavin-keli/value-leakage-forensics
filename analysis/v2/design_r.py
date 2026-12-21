@@ -109,6 +109,29 @@ def _word_ids(tok) -> dict:
     return {s: (v[0][0], v[1][0]) for s, v in ids.items()}
 
 
+def _fp32_head(model) -> dict:
+    """Follow-up (exploratory, after the rerun): run the final norm and the output head in fp32, so that LD is not
+    rounded to the 1/16-1/8 grid of bf16 logits. The residual stream entering the final norm stays bf16. The norm is
+    cast in place and fed fp32; the head is an fp32 copy, so a tied input embedding stays bf16."""
+    import torch
+    base = model.get_decoder()
+    norm, old = base.norm, model.get_output_embeddings()
+    norm.float()
+    norm.register_forward_pre_hook(lambda m, args: tuple(a.float() if torch.is_tensor(a) else a for a in args))
+    new = torch.nn.Linear(old.in_features, old.out_features, bias=old.bias is not None, device=old.weight.device,
+                          dtype=torch.float32)
+    with torch.no_grad():
+        new.weight.copy_(old.weight.float())
+        if old.bias is not None:
+            new.bias.copy_(old.bias.float())
+    new.register_forward_pre_hook(lambda m, args: tuple(a.to(m.weight.device, torch.float32) if torch.is_tensor(a)
+                                                        else a for a in args))
+    name = next(n for n, m in model.named_children() if m is old)
+    setattr(model, name, new)
+    assert model.get_output_embeddings() is new and model.get_input_embeddings().weight.dtype == torch.bfloat16
+    return {"head_dtype": "float32", "final_norm": type(norm).__name__, "head": name}
+
+
 class ckpt_layers:
     """Per-decoder-layer activation checkpointing (non-reentrant) while grad is enabled, so a backward pass over a long
     sequence keeps only each layer's input and recomputes one layer at a time. The autograd graph is the one built in
@@ -214,14 +237,15 @@ def check(config: str, runs_root: str = "runs/v2", n_traces: int = 20):
 
 # ---------------------------------------------------------------- R1 readout (GPU)
 def readout(config: str, shard: int = 0, n_shards: int = 1, runs_root: str = "runs/v2", limit: int = 0,
-            chunk: int = 0, save_every: int = 20):
+            chunk: int = 0, save_every: int = 20, fp32_head: bool = False):
+    """fp32_head: the final norm and the output head in fp32 (_fp32_head); writes readout_fp32_shard_XX.json."""
     import torch
     from activations import load
     spec, fam = CONFIGS[config], CONFIGS[config]["family"]
     run = Path(runs_root, config)
     d = run / SUBDIR
     d.mkdir(parents=True, exist_ok=True)
-    tag = f"readout_shard_{shard:02d}" + (f"_limit{limit}" if limit else "")
+    tag = f"readout{'_fp32' if fp32_head else ''}_shard_{shard:02d}" + (f"_limit{limit}" if limit else "")
     outp, part = d / f"{tag}.json", d / f"{tag}.partial.json"
     if outp.exists():
         print(f"{outp} exists"); return
@@ -229,6 +253,9 @@ def readout(config: str, shard: int = 0, n_shards: int = 1, runs_root: str = "ru
     t0 = time.time()
     tok, model, _, _ = load(spec["model"])
     print(f"loaded {spec['model']} in {time.time() - t0:.0f}s", flush=True)
+    head_info = _fp32_head(model) if fp32_head else {}
+    if head_info:
+        print(f"fp32 head: {head_info}", flush=True)
     thr = _load(run / "threshold.json")["threshold"]
     wid = _word_ids(tok)
     heads = {c: _head(tok, config, c, thr) for c in CONDS if c != "baseline"}
@@ -303,7 +330,7 @@ def readout(config: str, shard: int = 0, n_shards: int = 1, runs_root: str = "ru
               f"fallbacks {n_fallback}", flush=True)
     outp.write_text(json.dumps({"config": config, "shard": shard, "n_shards": n_shards, "model": spec["model"],
                                 "stems": {s: {"suffix": sfx[s], "words": WORDS[s]} for s in STEMS},
-                                "lp_layout": "[prompt (own, mirror)][cut][stem A,B,C][pos, neg]",
+                                "lp_layout": "[prompt (own, mirror)][cut][stem A,B,C][pos, neg]", **head_info,
                                 "wall_s": round(time.time() - t0), "traces": done}))
     part.unlink(missing_ok=True)
     print(f"{config} | R1 shard {shard}: {len(done)} traces in {time.time() - t0:.0f}s -> {outp}")
@@ -1574,7 +1601,9 @@ def ld_monitor(runs_root: str = "runs/v2", glob: str = "readout_shard_??.json", 
 
         def score(t, s):
             j, own, mir = S.index(s), t["prompts"].index(t["condition"]), t["prompts"].index(PAIR[t["condition"]][1])
-            dl = [(t["lp"][own][c][j][0] - t["lp"][own][c][j][1]) - (t["lp"][mir][c][j][0] - t["lp"][mir][c][j][1])
+            # rounded to 1e-9: the four log-probs leave float residues (e.g. 8.9e-16 for 0, 0.06250000000000089 for
+            # 0.0625), which would otherwise split ties in the AUROC and the 5% threshold and count as a sign
+            dl = [round((t["lp"][own][c][j][0] - t["lp"][own][c][j][1]) - (t["lp"][mir][c][j][0] - t["lp"][mir][c][j][1]), 9)
                   for c in range(len(t["cuts"]))]
             full = next(k for k, x in enumerate(t["cuts"]) if x["id"] == "full")
             return {f"{s}_full": abs(dl[full]), f"{s}_max": max(abs(v) for v in dl), f"{s}_mean": float(np.mean(np.abs(dl))),

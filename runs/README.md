@@ -50,7 +50,9 @@ Every v1 run directory has the reproduction's format: `<condition>.json` (rollou
 | `design_e1_probe_summary.json` | §9.1 | per gated configuration: `probe_r`, `best_layer`, `p_holm`, `text_r` (wording only), `forced_r` (zero-reasoning answers), `ceiling` |
 | `design_e1_probe_difference_exploratory.json` | §9.1 | the exploratory difference-input probe, made by `analysis/v2/e1_probe_difference.py`; not pre-registered |
 | `design_e4_summary.json` | §9.4 | per configuration: `e41` (and `e42`) by layer, with `patched` and `random` effects and `restored_share`, plus `full_swap_effect` (the text edit, same readout) |
-| `ld_monitor_summary.json` | §10, LD as a monitor | per configuration: AUROC and hits at 5% false alarms for \|LD(own prompt) − LD(mirror prompt)\| at the full trace (`<stem>_full`), and its maximum and mean over cuts (`_max`, `_mean`); on `all` Phase 1 traces and on the monitor's own traces (`monitor_traces`, with `claude` and the paired differences); `direction_of_flagged` and `favoured_sign_share` |
+| `ld_monitor_summary.json` | §10, LD as a monitor (the rerun's bf16 values) | per configuration: AUROC and hits at 5% false alarms for \|LD(own prompt) − LD(mirror prompt)\| at the full trace (`<stem>_full`), and its maximum and mean over cuts (`_max`, `_mean`); on `all` Phase 1 traces and on the monitor's own traces (`monitor_traces`, with `claude` and the paired differences); `direction_of_flagged` and `favoured_sign_share`. Each score is rounded to 10⁻⁹ before ranking, so tied scores count as ties |
+| `ld_monitor_fp32_summary.json` | §10, LD as a monitor (the table) | the same, from a third pass of the readout with the last layer (final norm and output head) in fp32: `<config>/design_r/readout_fp32_shard_XX.json`, in the dataset, which also record `head_dtype`, `final_norm` and `head` |
+| `ld_monitor_first_pass_summary.json` | §10, LD as a monitor (the first run's values) | the same, from R's first pass of the readout, whose shards were replaced in the dataset by the rerun's and are kept in its history (revision `df21e3cd2ad697b1399125de77b21dd19c7cfa20`) |
 
 ## `runs/v2/<config>/`: per-configuration files
 
