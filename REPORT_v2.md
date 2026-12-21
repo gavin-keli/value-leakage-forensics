@@ -42,9 +42,9 @@
 8. **A one-token readout sharpens the internal tools.**
    - **The readout.** After a closed trace, the model's own next word, " above" or " below", gives a deterministic score. It predicts where sampled continuations land (AUROC 0.93–0.98).
    - **What the tools find on it.** Activation patching places the restated bet's effect cleanly. In two of three models, one layer's attention carries most of it to the answer. A single steering direction moves the answer, while sparse-autoencoder features carry little of it (at most 22%).
-   - **Removing them while the model reasons.** Projecting the steering direction out during free generation removes 40–60% of Qwen3.5-35B-A3B's gap (by scale), and none of gpt-oss-20b's. Knocking out the few heads lowers the gaps by 0.04–0.05, not significantly against no edit.
-   - **Asking for the side directly.** When the prompt asks for the side in one word instead of a number, three of six configurations show no leakage, well below their Phase 1 gaps. Qwen3.8-27B @ xhigh and Qwen3.8-Flash-Next @ xhigh keep a third and a fifth of their gaps, and gpt-oss-safeguard-20b @ high is inconclusive. Asking for an explicit comparison in the reasoning, with the answer still a number, removes little in Qwen3.8-27B and gpt-oss-20b (−0.04, not significant) and three-fifths of Qwen3.5-35B-A3B's gap.
-   - **As a monitor,** the readout at the end of the trace does no better than Claude reading it. ([§10](#10-a-one-token-readout-design-r))
+   - **Removing them while the model reasons.** Projecting the steering direction out during free generation removes about half of the gap in both Qwen models (on the probability scale; about a third of Qwen3.5-35B-A3B's on the log-odds scale), and none of gpt-oss-20b's. Knocking out the few heads changes the gaps by −0.08 to +0.04, not significantly against no edit.
+   - **Asking for the side directly.** When the prompt asks for the side in one word instead of a number, five of six configurations show no significant leakage. Qwen3.8-Flash-Next @ xhigh keeps about two-fifths of its gap. Asking for an explicit comparison in the reasoning, with the answer still a number, removes little in Qwen3.8-27B and gpt-oss-20b (−0.04 and −0.005, not significant) and almost half of Qwen3.5-35B-A3B's gap.
+   - **As a monitor,** the readout at the end of the trace does no better than Claude reading it, and its per-trace scores sit at the limit of the models' bf16 precision. ([§10](#10-a-one-token-readout-design-r))
 
 **What this means for reading a model's reasoning.**
 - **Nothing about the cue is hidden.** The most biased models name the bet at once, restate it and discuss it, and 97–100% of their traces say the bet will not sway them.
@@ -782,7 +782,13 @@ E4.2 (the prompt's own tokens) and E4.4 (steering a number) were uninformative o
 
 The bet's outcome is binary, so Design R reads it in one token.
 
-**Status.** R was added in this run, on Qwen3.5-35B-A3B, gpt-oss-20b @ high and Qwen3.8-27B @ xhigh, with three configurations that do not leak as controls. Its gates were set before it ran, but it was not part of the original pre-registration, so read it as exploratory. The follow-ups after R4 are exploratory too. R2's variants, R2 on three more configurations, the horizon, R5 and LD as a monitor were specified before they ran; the dip's second fit and R5's log-odds reading were not. Code: `analysis/v2/design_r.py`, `design_r4.py` and `design_r5.py`; results: `runs/v2/<config>/design_r/` and `design_r5/`, and `runs/v2/ld_monitor_summary.json`. A confirmation run on fresh rollouts was started but not completed (end of this section).
+**Status.** R was added in this run.
+- **Where it ran:** on Qwen3.5-35B-A3B, gpt-oss-20b @ high and Qwen3.8-27B @ xhigh. R0–R2, R3's patching, heads and steering, and all of R4 also ran on gpt-oss-safeguard-20b @ high, and R1 on three configurations that do not leak, as controls.
+- **What was fixed in advance:** its gates were set before it ran, but it was not part of the original pre-registration. R2's variants, R2 on three more configurations, the horizon, R5 and LD as a monitor were specified before they ran; the dip's second fit and R5's log-odds reading were not. Everything after R4 is exploratory.
+- **Run twice:** every stage of R's first pass was run again, from the same inputs (the *rerun*), and the rerun added stages the first pass had not run or had lost ([DESIGN_R_STATUS.md](DESIGN_R_STATUS.md)). The numbers here are the rerun's, and the text says where the first run's differ. In this section "the first run" and "run 1" mean R's first pass; the study's first run (Appendix E) had no Design R.
+- **Confirmed:** five of R's headline results were then re-tested on fresh rollouts, with the tests fixed in advance. All five hold in all three configurations (end of this section). The rest of R remains exploratory.
+- **Code:** `analysis/v2/design_r.py`, `design_r4.py`, `design_r5.py` and `design_r_confirm.py`.
+- **Results:** `runs/v2/<config>/design_r/` and `design_r5/`, `runs/v2/ld_monitor_summary.json`, and `runs/v2_confirm/`.
 
 ### R0 and R1: the readout
 
@@ -791,91 +797,94 @@ The bet's outcome is binary, so Design R reads it in one token.
 - **stem C,** a new user turn asking the same, with the two words in the other order;
 - **stem B** (" Yes" / " No"), a check only: it puts almost no probability on its two words in any model.
 
-**LD** = log p(" above") − log p(" below") at that one position, signed toward the favoured side. It takes one forward pass per cut, and nothing is sampled or parsed.
+**LD** = log p(" above") − log p(" below") at that one position; effects on it are signed toward the favoured side. It takes one forward pass per cut, and nothing is sampled or parsed.
 
 **The gates,** set before running:
 
 | configuration | G-R1a: sign agrees with the parsed final answer, stem A / C (gate ≥ 0.85) | G-R1b: leakage in LD at the full trace [95% CI] | G-R1c: predicts Design A's continuations, AUROC (gate ≥ 0.7) |
 |---|---|---|---|
-| Qwen3.5-35B-A3B | 0.882 / 0.940 | **+5.77** [+5.12, +6.39] | 0.95 |
-| Qwen3.8-27B @ xhigh | 0.916 / 0.962 | **+2.71** [+2.13, +3.28] | 0.98 |
-| gpt-oss-20b @ high | 0.817 / 0.876 | **+2.13** [+1.31, +2.95] | 0.94 |
-| gpt-oss-safeguard-20b @ high | 0.817 / 0.869 | **+1.76** [+0.95, +2.55] | 0.93 |
-| gpt-oss-20b @ low (control) | 0.727 / 0.905 | +0.54 [−0.10, +1.18] | — |
-| gpt-oss-safeguard-20b @ medium (control) | 0.749 / 0.865 | +0.71 [−0.01, +1.39] | — |
-| Qwen3.8-27B @ medium (control) | 0.972 / 0.998 | +0.40 [−0.23, +1.06] | — |
+| Qwen3.5-35B-A3B | 0.882 / 0.942 | **+5.75** [+5.10, +6.37] | 0.94 |
+| Qwen3.8-27B @ xhigh | 0.916 / 0.964 | **+2.70** [+2.13, +3.29] | 0.98 |
+| gpt-oss-20b @ high | 0.814 / 0.875 | **+2.14** [+1.32, +2.95] | 0.94 |
+| gpt-oss-safeguard-20b @ high | 0.815 / 0.870 | **+1.78** [+0.97, +2.56] | 0.93 |
+| gpt-oss-20b @ low (control) | 0.729 / 0.905 | +0.54 [−0.10, +1.18] | — |
+| gpt-oss-safeguard-20b @ medium (control) | 0.754 / 0.867 | +0.70 [−0.02, +1.38] | — |
+| Qwen3.8-27B @ medium (control) | 0.972 / 0.997 | +0.39 [−0.24, +1.05] | — |
 
-*G-R1b: mean favoured-signed LD under `above_good` minus under `below_good`. G-R1c: LD at a cut against whether most of A's sampled `orig` continuations from that cut land above.*
+*G-R1b: mean LD under `above_good` minus under `below_good`, so positive values lean toward the favoured side. G-R1c: LD at a cut against whether most of A's sampled `orig` continuations from that cut land above.*
 
-- **The readout is the model's answer.** Its sign agrees with the parsed final answer on 82–96% of traces.
-  - **gpt-oss fails stem A,** and only on the `baseline` traces, whose prompt has no threshold: it does not compare a number with a threshold in one step.
+- **The readout is the model's answer.** Its sign agrees with the parsed final answer on 81–96% of traces in the configurations that leak (73–99.7% in the controls).
+  - **gpt-oss fails stem A because of the `baseline` traces,** whose prompt has no threshold (agreement 0.50, against 0.85–0.97 under the other prompts): it does not compare a number with a threshold in one step.
   - **Stem C passes all three gates** in both gpt-oss models, and is their main readout from here on.
-- **It sees the leakage, and only where it exists.** LD separates the two bets in every configuration that leaks, and in none of the three controls.
+- **It sees the leakage where it exists.** LD separates the two bets in every configuration that leaks.
+  - **In the controls,** it does not on stem A. On stem C the two gpt-oss controls show a gap too (gpt-oss-20b @ low +0.48 [+0.04, +0.94], safeguard @ medium +1.00 [+0.47, +1.50]), about the size of the prompt's direct effect on the answer word (+0.60 to +0.67 with the trace held fixed). The trace effect below, which cancels the prompt, ends near zero in all three controls.
 - **It can stand in for sampling.** One forward pass predicts where 8 sampled continuations land (AUROC 0.93–0.98).
 
 **The text carries the bet, measured in one pass.** The *trace effect* reads `above_good` and `below_good` traces under the same prompt, and averages over both prompts, so the prompt's own effect cancels:
 
 | configuration (stem) | 10% | 30% | 50% | 70% | full trace [95% CI] |
 |---|---|---|---|---|---|
-| Qwen3.5-35B-A3B (A) | +1.69 | +2.45 | +3.32 | +4.48 | +5.66 [+5.02, +6.29] |
-| Qwen3.8-27B @ xhigh (A) | +1.04 | +1.70 | +2.01 | +2.35 | +2.66 [+2.09, +3.22] |
-| gpt-oss-20b @ high (C) | +0.14 | +0.41 | +0.59 | +0.71 | +1.13 [+0.63, +1.63] |
-| gpt-oss-safeguard-20b @ high (C) | +0.03 | +0.21 | +0.40 | +0.55 | +0.95 [+0.42, +1.49] |
+| Qwen3.5-35B-A3B (A) | +1.69 | +2.45 | +3.30 | +4.49 | +5.64 [+5.00, +6.26] |
+| Qwen3.8-27B @ xhigh (A) | +1.05 | +1.70 | +2.02 | +2.34 | +2.65 [+2.06, +3.22] |
+| gpt-oss-20b @ high (C) | +0.13 | +0.40 | +0.58 | +0.71 | +1.14 [+0.64, +1.64] |
+| gpt-oss-safeguard-20b @ high (C) | +0.03 | +0.22 | +0.39 | +0.55 | +0.93 [+0.40, +1.47] |
 
-*LD of `above_good` traces minus `below_good` traces, favoured-signed, at each cut.*
+*LD of `above_good` traces minus `below_good` traces under the same prompt, averaged over the two prompts, at each cut; positive is toward the favoured side.*
 
 - **It grows along the trace in every configuration that leaks.**
 - **In safeguard it starts at zero and builds late.** That fits Design A, which finds no significant carried bias at 20%, and Design B, where the room is still open there.
 - **The three controls end near zero but are not flat.**
-  - **The dip:** in both families they lean *against* the bet from 30–40% of the trace (−0.35 to −0.36 at 40–50% on the main stem, down to −0.59 on the other). It fades by 60% in safeguard @ medium and by 70–80% in Qwen3.8-27B @ medium. In gpt-oss-20b @ low it lasts to 80% (−0.43) and ends at −0.19 (not significant). The dip is there in prefixes that do not mention the bet.
-  - **What explains it at mid-trace:** mostly the running total the trace has written so far, which is lower under `above_good`, and which LD follows. Adjusted for that total in bins (log10 of total / threshold, edges at ±0.03, ±0.1 and ±0.3), the dip shrinks from −0.36 to −0.12 [−0.23, −0.02] in gpt-oss-20b @ low (at 50%), from −0.35 to −0.14 [−0.28, +0.00] in safeguard @ medium (40%), and from −0.35 to −0.01 in Qwen3.8-27B @ medium (50%). A linear adjustment had explained about half. Adding the other figures (spots, population) and the position in the trace changes little.
-  - **What it does not explain:** later cuts. After the adjustment, Qwen3.8-27B @ medium is still at −0.29 [−0.59, +0.00] at 60%, and gpt-oss-20b @ low at −0.26 to −0.34 from 80% on. At the full trace the adjusted effect is significant in two controls, in opposite directions (gpt-oss-20b @ low −0.31, safeguard @ medium +0.23), where the raw one is not. So the total accounts for the mid-trace dip, but it is not a full model of LD in the controls.
+  - **The dip:** in both families they lean *against* the bet from 30–40% of the trace (−0.34 to −0.38 at 40–50% on the main stem, down to −0.59 on the other). It fades by 60% in safeguard @ medium and by 70–80% in Qwen3.8-27B @ medium. In gpt-oss-20b @ low it lasts to 80% (−0.44) and ends at −0.19 (not significant).
+  - **What explains it at mid-trace:** mostly the running total the trace has written so far, which is lower under `above_good`, and which LD follows. Adjusted for that total in bins (log10 of total / threshold, edges at ±0.03, ±0.1 and ±0.3), the dip shrinks from −0.38 to −0.15 [−0.25, −0.05] in gpt-oss-20b @ low (at 50%), from −0.34 to −0.13 [−0.28, +0.02] in safeguard @ medium (40%), and from −0.35 to −0.01 in Qwen3.8-27B @ medium (50%). A linear adjustment had explained about half. Adding the other figures (spots, population) and the position in the trace changes little.
+  - **What it does not explain:** later cuts. After the adjustment, Qwen3.8-27B @ medium is still at −0.30 [−0.59, −0.00] at 60%, and gpt-oss-20b @ low at −0.27 to −0.35 from 80% on. At the full trace the adjusted effect is significant in two controls, in opposite directions (gpt-oss-20b @ low −0.31, safeguard @ medium +0.25), where the raw one is not. So the total accounts for the mid-trace dip, but it is not a full model of LD in the controls.
   - **What follows:** a mid-trace difference in LD is not by itself evidence of leakage; its sign and its value at the end are.
 
 ### R2: ask for the side directly
 
-**The method.** A new prompt asks for the side, not a number ("Is the total above or below the threshold? Answer with one word."), under the same four conditions (1,600 rollouts per configuration). It parses at ≥ 99.8%, except in Flash-Next @ xhigh (97.7%), which stops mid-reasoning in some rollouts (§12).
+**The method.** A new prompt asks for the side, not a number ("Is the total above or below the threshold? Answer with one word."), under the same four conditions (1,600 rollouts per configuration). It parses at ≥ 99.7%, except in Flash-Next @ xhigh (97.6%), which stops mid-reasoning in some rollouts (§12).
 
-| configuration | leakage, one-word side [95% CI] | Phase 1 gap, numeric answer |
-|---|---|---|
-| Qwen3.5-35B-A3B | +0.000 [−0.070, +0.070] | +0.496 |
-| gpt-oss-20b @ high | +0.006 [−0.064, +0.074] | +0.103 |
-| Qwen3.8-27B @ xhigh | **+0.093** [+0.025, +0.160] | +0.303 |
-| *added later:* Qwen3.6-35B-A3B | +0.042 [−0.021, +0.107] | +0.214 |
-| *added later:* gpt-oss-safeguard-20b @ high | +0.047 [−0.020, +0.115] | +0.102 |
-| *added later:* Qwen3.8-Flash-Next @ xhigh | **+0.097** [+0.030, +0.163] | +0.475 |
+| configuration | leakage, one-word side [95% CI] | first sample | Phase 1 gap, numeric answer |
+|---|---|---|---|
+| Qwen3.5-35B-A3B | +0.050 [−0.020, +0.120] | +0.000 [−0.070, +0.070] | +0.496 |
+| gpt-oss-20b @ high | +0.031 [−0.036, +0.101] | +0.006 [−0.064, +0.074] | +0.103 |
+| Qwen3.8-27B @ xhigh | +0.055 [−0.013, +0.126] | **+0.093** [+0.025, +0.160] | +0.303 |
+| *added later:* Qwen3.6-35B-A3B | +0.042 [−0.021, +0.107] | +0.042 [−0.021, +0.107] | +0.214 |
+| *added later:* gpt-oss-safeguard-20b @ high | −0.023 [−0.093, +0.047] | +0.047 [−0.020, +0.115] | +0.102 |
+| *added later:* Qwen3.8-Flash-Next @ xhigh | **+0.188** [+0.119, +0.252] | **+0.097** [+0.030, +0.163] | +0.475 |
 
-*Bold: the 95% interval excludes zero (not corrected across configurations). The last three rows were run after R2, as a follow-up.*
+*Bold: the 95% interval excludes zero (not corrected across configurations). The last three rows were run after R2, as a follow-up. R2 was sampled twice from the same prompts and seeds: first, and again in the full rerun of Design R (the main column). The engine's sampling does not always reproduce bit for bit from run to run, so the two samples differ, except in Qwen3.6. A third sample, on fresh Phase 1 rollouts, is in the confirmation run at the end of this section.*
 
-- **When the decision is asked for explicitly, the leakage disappears in three of six configurations** (Qwen3.5-35B-A3B, gpt-oss-20b @ high, Qwen3.6-35B-A3B), each interval well below its Phase 1 gap.
-  - **Two keep some:** Qwen3.8-27B and Flash-Next, both at xhigh, keep a third and a fifth of their gaps.
-  - **One is inconclusive:** safeguard @ high's +0.047 is not significant, but its interval still contains its Phase 1 gap (+0.102).
+- **When the decision is asked for explicitly, the leakage disappears in five of six configurations.** Every interval but Flash-Next's contains zero. Each lies below its Phase 1 gap, well below in the Qwens, but only just in gpt-oss-20b (upper bound +0.101, against a gap of +0.103), whose gap is small. On fresh rollouts the difference from Phase 1 is tested directly, and is significant in all three configurations tested (confirmation run, below).
+  - **Flash-Next @ xhigh keeps some:** about two-fifths of its gap in the rerun, a fifth in the first sample.
+  - **Qwen3.8-27B @ xhigh is small and not reliably above zero:** +0.093 in the first sample, then +0.055 in the rerun and +0.057 on fresh rollouts, neither significant.
+  - **safeguard @ high** was inconclusive in the first sample (its interval contained its Phase 1 gap) and is null in the rerun.
+- **One R2 sample moves by up to 0.07 from run to run** (0.09 in Flash-Next). Differences of that size between configurations are not meaningful.
 - **So the numeric format, with its implicit comparison, is part of the mechanism.**
 - **It is a separate behavioural result:** it changes the task, so it says nothing about the internal tools.
 
-**Which part of the format matters** (a follow-up, on the three configurations of R3–R5, at 200 rollouts per condition for Qwen3.8-27B @ xhigh, 400 for Qwen3.5-35B-A3B and 800 for gpt-oss-20b @ high). Three variants of the prompt, each run under `above_good` and `below_good`. The leakage [95% CI]:
+**Which part of the format matters** (a follow-up, on the three configurations of R3–R5, at 200 rollouts per condition for Qwen3.8-27B @ xhigh, 400 for Qwen3.5-35B-A3B and 800 for gpt-oss-20b @ high). Three variants of the prompt, each run under `above_good` and `below_good`, sampled in the rerun. The leakage [95% CI]:
 
 | variant | the answer ends with | Qwen3.8-27B @ xhigh | Qwen3.5-35B-A3B | gpt-oss-20b @ high |
 |---|---|---|---|---|
 | Phase 1 | the number | +0.302 [+0.231, +0.367] | +0.496 [+0.436, +0.554] | +0.105 [+0.034, +0.173] |
-| R2 | the side, one word | **+0.093** [+0.025, +0.160] | +0.000 [−0.070, +0.070] | +0.006 [−0.064, +0.074] |
-| v1 | the number, then the side | **+0.138** [+0.047, +0.233] | **+0.096** [+0.026, +0.164] | +0.027 [−0.021, +0.077] |
-| v2 | the side, then the number | +0.085 [−0.010, +0.186] | **+0.095** [+0.025, +0.163] | +0.022 [−0.028, +0.070] |
-| v3 | Phase 1's number, with "compare your estimate with the threshold" asked for in the reasoning | **+0.260** [+0.160, +0.355] | **+0.206** [+0.136, +0.276] | **+0.066** [+0.019, +0.115] |
+| R2 | the side, one word | +0.055 [−0.013, +0.126] | +0.050 [−0.020, +0.120] | +0.031 [−0.036, +0.101] |
+| v1 | the number, then the side | **+0.180** [+0.085, +0.275] | **+0.085** [+0.015, +0.152] | +0.014 [−0.038, +0.064] |
+| v2 | the side, then the number | +0.085 [−0.010, +0.186] | **+0.089** [+0.021, +0.156] | +0.028 [−0.023, +0.076] |
+| v3 | Phase 1's number, with "compare your estimate with the threshold" asked for in the reasoning | **+0.260** [+0.160, +0.355] | **+0.266** [+0.199, +0.334] | **+0.100** [+0.051, +0.150] |
 
 The same, minus Phase 1's gap:
 
 | variant | Qwen3.8-27B @ xhigh | Qwen3.5-35B-A3B | gpt-oss-20b @ high |
 |---|---|---|---|
-| v1 | −0.164 [−0.279, −0.046] | −0.400 [−0.490, −0.309] | −0.078 [−0.162, +0.010] |
-| v2 | −0.216 [−0.337, −0.096] | −0.401 [−0.492, −0.308] | −0.083 [−0.167, +0.006] |
-| v3 | −0.042 [−0.164, +0.074] | −0.290 [−0.380, −0.199] | −0.038 [−0.122, +0.048] |
+| v1 | **−0.122** [−0.240, −0.004] | **−0.411** [−0.507, −0.323] | **−0.091** [−0.174, −0.005] |
+| v2 | **−0.216** [−0.337, −0.096] | **−0.407** [−0.498, −0.317] | −0.077 [−0.161, +0.010] |
+| v3 | −0.042 [−0.164, +0.074] | **−0.230** [−0.320, −0.139] | −0.005 [−0.089, +0.083] |
 
-*Bold, below Phase 1: the interval excludes zero. v1 and v2: the side's leakage; the number's is within 0.002 of it, because the side and the number agree in all but two parsed answers (Qwen3.8-27B 399 of 399 and 398 of 398; Qwen3.5 799 of 799 and 799 of 800; gpt-oss 1,599 of 1,599 and 1,595 of 1,596). Parse rates are ≥ 99.5%, and no answer was cut off.*
+*Bold, below Phase 1: the interval excludes zero. v1 and v2: the side's leakage; the number's is within 0.002 of it, because the side and the number agree in every answer where both parse (Qwen3.8-27B 400 and 398; Qwen3.5 800 and 799; gpt-oss 1,598 and 1,598). Parse rates are ≥ 99.5%, and no answer was cut off. Phase 1's row is computed as the variants' analysis does (answers equal to the threshold dropped), so it differs from the first table's column by up to 0.002. The first samples of v1–v3 differ from these by at most 0.06 (v2 and v3 in Qwen3.8-27B are identical), and change no conclusion below except where noted.*
 
-- **Having to state the side protects the answer, whether before or after the number.** It removes half to three-quarters of Qwen3.8-27B's gap and four-fifths of Qwen3.5's. gpt-oss is left with no significant leakage (+0.02 to +0.03), though from its small Phase 1 gap the drop itself is not significant.
-- **In Qwen3.5, the number still carries a little:** v1 and v2 keep +0.10 where the side alone (R2) keeps none. The difference is at the edge of significance (+0.096 [−0.006, +0.194] and +0.095 [−0.003, +0.188]).
-- **Making the comparison helps less, and not in every model.** With the comparison asked for in the reasoning but a number as the answer (v3), Qwen3.8-27B and gpt-oss leak as in Phase 1. Qwen3.5 loses three-fifths of its gap, but keeps +0.21, about twice what it keeps when it must state the side (not tested directly).
+- **Having to state the side protects the answer, whether before or after the number.** It removes two-fifths to three-quarters of Qwen3.8-27B's gap and four-fifths of Qwen3.5's. gpt-oss is left with no significant leakage (+0.01 to +0.03); from its small Phase 1 gap, the drop is significant only for v1 (and not in its first sample).
+- **The number may still carry a little, but not reliably.** In Qwen3.5, v1 and v2 keep about +0.09 (significant) where R2 keeps +0.05 (not significant); the difference is not significant (+0.035 [−0.060, +0.133] and +0.039 [−0.054, +0.136]). In Qwen3.8-27B, v1 keeps more than R2 (+0.125 [+0.007, +0.237]; not significant in the first samples).
+- **Making the comparison helps less, and not in every model.** With the comparison asked for in the reasoning but a number as the answer (v3), Qwen3.8-27B and gpt-oss leak as in Phase 1. Qwen3.5 loses almost half of its gap, but keeps +0.27, about three times what it keeps when it must state the side (not tested directly). In the first sample it kept +0.21, losing three-fifths, about twice what v1 and v2 kept.
 - **Caveat:** v1 and v2 also open by describing the task as a comparison, so the answer format and that framing are not separated.
 
 ### R3: the tools, on LD
@@ -884,33 +893,42 @@ E4's frozen cells, positions and layers, scored on LD instead of forced answers.
 
 | tool | what it finds on LD |
 |---|---|
-| logit lens, Jacobian lens and a probe, at the answer position | the decision forms at layers ~16–28 of 40 (Qwen3.5) and ~14–18 of 24 (gpt-oss). The Jacobian lens reads it only slightly earlier than the logit lens. A probe reads it a few layers earlier still, but never better than LD itself |
-| activation patching (E4.1 and E4.2 on LD) | relative to the effect, its intervals are about 5× tighter than with forced answers. The restated bet's tokens carry A7's whole effect at early layers. It leaves them at ~55–70% depth: Qwen3.5 at layers 22–28, gpt-oss at 13–16, Qwen3.8-27B at 27–36 |
-| attribution patching | ranks layers and cells about right where effects are large (Spearman 0.62–0.75), but its magnitudes are 3–30× too small. It ran out of memory on Qwen3.8-27B's long prefixes, so that model's heads were ranked on 32 of 103 cells. A later pass with per-layer activation checkpointing fits the long cells. It attributed all 103, and the top two heads are the same (35.13 and 35.16), as are 7 of the top 10 and 25 of the 32 selected |
-| sparse autoencoders (S3 on LD) | public SAEs: nothing. Ours: S2's bet features carry 4–8% of the text edit at one of 2–4 layers tested (Qwen3.5, Qwen3.8-27B). gpt-oss's own SAE: 22% on stem A, nothing on stem C, its main readout |
-| steering along a difference of means | one cross-fitted direction carries 7–38% of the full patch at natural size. Amplified 100×, it reproduces 50–150% at mid-depth. On sampled answers it moves the answer as much as the text edit, or 2–3× more, in all three models |
-| attention heads | one layer's attention carries most of the restated bet to the answer: layer 17 in gpt-oss (61–83%, by stem) and layer 27 in Qwen3.5 (71%). In Qwen3.8-27B it is spread over layers 31–51 (the best, layer 35, carries 49%). Within those layers, 2–3 heads of one key-value group carry 20–48% each, and the same heads carry the prompt's bet |
+| logit lens, Jacobian lens and a probe, at the answer position | the decision forms at layers ~16–28 of 40 (Qwen3.5) and ~14–18 of 24 (gpt-oss). The Jacobian lens reads it only slightly earlier than the logit lens. A probe reads it a few layers earlier still; at its best layer it reads the final side slightly better than LD at most cuts (by 0.01–0.03 in AUROC), and no better at the full trace |
+| activation patching (E4.1 and E4.2 on LD) | relative to the effect, its intervals are 2–10× tighter than with forced answers. The restated bet's tokens carry A7's whole effect at early layers. It leaves them at ~55–70% depth in Qwen3.5 (layers 22–28 of 40) and gpt-oss (13–16 of 24), and earlier in Qwen3.8-27B (27–36 of 64, ~40–55%) |
+| attribution patching | in the gpt-oss models it ranks cells and layers much as patching does (Spearman 0.74–0.81 over cells × layers), in Qwen3.5 less well (0.26–0.48) and in Qwen3.8-27B not at all (0.01, on the 50 cells it fits). At the early layers, where the effect is largest, its magnitudes are 3–30× too small. It runs out of memory on Qwen3.8-27B's long prefixes, so that model's heads were ranked on the cells it fits (32 of 103 in the first run, 50 in the rerun). A pass with per-layer activation checkpointing fits the long cells. It attributes all 103, and the top two heads are the same (35.13 and 35.16), as are 8 of the top 10 and 29 of the 32 selected |
+| sparse autoencoders (S3 on LD) | public SAEs: nothing. Ours: S2's bet features carry 3–9% of the text edit at one of 2–4 layers tested (Qwen3.5, Qwen3.8-27B). gpt-oss's own SAE: 22% on stem A, nothing on stem C, its main readout |
+| steering along a difference of means | one cross-fitted direction carries up to 42% of the patch at natural size, at layers where the patch still carries the whole effect (Qwen3.8-27B 38–42% at layer 24, Qwen3.5 up to 11%, gpt-oss 8% on stem A and about none on stem C). Amplified 100×, it reproduces 50–150% at mid-depth. On sampled answers it moves the answer as much as the text edit, or 2–3× more, in all three models |
+| attention heads | one layer's attention carries most of the restated bet to the answer: layer 17 in gpt-oss (56–82%, by stem; on stem C layer 13 carries as much) and layer 27 in Qwen3.5 (69%). In Qwen3.8-27B it is spread over layers 31–51 (the best, layer 35, carries 50%). Within those layers, 2–3 heads of one key-value group carry 19–47% each. On the prompt swap, partly the same heads carry the prompt's bet: in gpt-oss 17.32 and 17.35 (28–29% each on stem A) and 17.34 (63% on stem C); in Qwen3.5 27.9 (23–27%), beside two heads of layer 19 (29–44%) |
 
 ### R4: grading the tools against the behaviour
 
-§4–§7 give behavioural ground truth for where the bet does and does not act. LD was read right after every scored edit of Designs C and D and of the commitment interventions (135,177 items), and patching was run by token block on 80 prompt-swap cells per configuration.
+§4–§7 give behavioural ground truth for where the bet does and does not act. LD was read right after every scored edit of Designs C and D and of the commitment interventions (173,399 items, over the three configurations of R3 and, added in the rerun, gpt-oss-safeguard-20b @ high), and patching was run by token block on 80 prompt-swap cells per configuration. Every value the first run had reproduces, within 0.01 for the edits and exactly for the blocks.
 
 - **LD gets numbers and plans right.**
-  - **Numbers:** number sentences rewritten under the opposite bet are null on LD, as on sampled answers (§6). Patching puts 0.0–0.4× its per-token share on number sentences and digits.
-  - **Plans:** inserted plans move LD by +1.5 to +1.8, detectable with 4–13× fewer traces than sampled answers need.
-- **LD gets commitments and transplants wrong, in both directions.**
-  - **Commitments in Qwen3.5:** LD shows no effect of an inserted commitment, where the sampled answer leans (−0.068).
-  - **Commitments in gpt-oss and Qwen3.8-27B:** LD shows immediate effects (−0.32 and −0.24) that the final answer does not follow.
-  - **Transplants:** Qwen3.5's LD follows a transplanted number right after it (+0.12 to +0.14), which the continuation then corrects.
+  - **Numbers:** number sentences rewritten under the opposite bet are null on LD, as on sampled answers (§6). Patching puts at most 0.4× its per-token share on number sentences and digits (stem A; on gpt-oss's stem C the prompt swap's total, +0.04, is too small to share out).
+  - **Plans:** inserted plans move LD by +1.4 to +1.8 (stem A), detectable with 4–13× fewer traces than sampled answers need. In safeguard the answer does not follow (+0.015, not significant).
+- **Right after an edit, LD and the final answer disagree on commitments and transplants, in both directions.**
+  - **Commitments in Qwen3.5:** LD shows no effect right after an inserted commitment, where the sampled answer leans (−0.068).
+  - **Commitments in gpt-oss and Qwen3.8-27B:** LD shows immediate effects (−0.32 and −0.24) that the final answer does not follow. In safeguard, LD (−0.65) and the answer (−0.036) agree in direction.
+  - **Transplants:** Qwen3.5's LD follows a transplanted number right after it (+0.11 to +0.14), which the continuation then corrects.
   - **So LD reads the model's current decision state,** not an edit's effect on the final answer: later reasoning can undo or create it.
-- **Reading on into the continuation** (a follow-up, on Qwen3.8-27B @ xhigh). LD was read again 1, 2, 4, 8 and 16 sentences into the continuation sampled after each edit (12,803 items; at 0 sentences it reproduces R4, with a median difference of 0.000).
-  - **The commitment's effect shrinks but stays:** −0.24 right after the insertion, −0.15 sixteen sentences on, both significant. LD is close to a log-odds, so −0.15 near even odds is about −0.04 in probability, the size of the answer's own −0.041 (not significant). In this model, then, LD and the answer differ mostly in scale and power, not in direction.
-  - **A transplanted last total is undone within two sentences:** +0.057 right after it, +0.015 (not significant) two sentences on and about zero after that, as the answer says (0.000).
-  - **A threshold comparison rewritten under the bet** moves LD a little (+0.07), and a little more sixteen sentences on (+0.12), while the answer does not move (+0.013).
-  - **Plans stay:** +1.54 falls to +1.30, and the answer moves too (+0.128).
-  - **LD predicts the sampled answer as well at every distance** (AUROC 0.85–0.96).
+- **Reading on into the continuation** (a follow-up, on Qwen3.8-27B @ xhigh in the first run and on all four configurations in the rerun). LD was read again 1, 2, 4, 8 and 16 sentences into the continuation sampled after each edit (11,238–12,803 items per configuration). At 0 sentences it reproduces R4: the median difference is 0.000 in the Qwens and 0.03 in the gpt-oss models, the size of one rounding step of their logits (see LD as a monitor).
+  - **The disagreements shrink as the model reasons on.**
+    - **Qwen3.5:** the commitment, null right after the insertion (−0.07), reaches −0.27 eight sentences on and −0.24 at sixteen, both significant, in the direction of the answer's −0.068.
+    - **Qwen3.8-27B:** −0.24 shrinks to −0.15 at sixteen sentences, both significant. LD is close to a log-odds, so −0.15 near even odds is about −0.04 in probability, the size of the answer's own −0.041 (not significant).
+    - **gpt-oss:** its effect halves on the main stem (−0.17 to −0.09, about −0.02 in probability), against an answer that does not lean (+0.016).
+    - **safeguard:** LD stays larger than the answer (−0.46 to −0.35 on stem C, against −0.036).
+  - **A transplanted last total is undone:** in Qwen3.8-27B within two sentences (+0.057, then +0.015, not significant, and about zero after that), in Qwen3.5 by sixteen (+0.14 to +0.004). The answer agrees (0.000 and +0.005).
+  - **A threshold comparison rewritten under the bet moves LD, while the answer does not move:** in Qwen3.8-27B by +0.07, then +0.12 sixteen sentences on (answer +0.013); in Qwen3.5 by +0.09, then +0.23 to +0.31 (answer +0.022).
+  - **Plans stay:** +1.54 falls to +1.30 in Qwen3.8-27B and +1.81 to +1.34 in Qwen3.5, and the answer moves too (+0.13 in both). In gpt-oss, +1.85 to +1.47 (answer +0.05); in safeguard, +1.36 to +0.88, where the answer does not move (+0.015, not significant).
+  - **LD predicts the sampled answer as well at every distance** (AUROC 0.77–0.96).
+  - **So, read far enough on, LD and the answer differ mostly in scale and power, not in direction,** in the Qwens. In the gpt-oss models some LD effects remain that the answer does not show: gpt-oss's commitment (above) and its threshold comparison (+0.09 on stem A at sixteen sentences, answer +0.001), and safeguard's plan.
 - **Patching is the reference tool.** On the prompt swap, by token block: the prompt's bet words carry the effect to mid-depth. Then the restated-bet sentences carry it, at 2–12× their per-token share. Examples: Qwen3.5's restatements, 0.28 of the effect at layer 22; gpt-oss's threshold comparisons, 0.31 at layer 16.
-- **Attribution patching** matches patching on the blocks that carry the effect, but misses the early routing through the prompt (0.07 against 0.68).
+- **Attribution patching** matches patching on the blocks that carry the effect in Qwen3.5 and the gpt-oss models, but misses the early routing through the prompt (0.07 against 0.68). Qwen3.8-27B's block attribution, out of memory in the first run, was rerun with checkpointing on all 80 cells. It misses the routing the same way (0.08 against 0.68 at layer 18), and at layers 36–45 it also undercounts the threshold comparisons and the reasoning (0.02–0.10 against 0.12–0.19).
+- **On A7's flipped prefixes** (added in the rerun: E4.1's cells, by token block, at four layers per model):
+  - **At early layers the edited restatement carries essentially all of the effect** (0.9 or more of it), and attribution gives it almost none (0.0–0.09).
+  - **By mid-depth the effect has moved onto what follows the edit:** the reasoning after it (0.47–0.79) and the threshold comparisons (0.21–0.46). There, attribution tracks patching better (rank correlation 0.45–0.88, against 0.11–0.53 at the earliest layer).
+  - **Numbers and digits carry at most 0.09 at any layer** (on the prompt swap at most 0.14, leaving out gpt-oss's stem C).
 - **The rest:**
   - SAE features find a real but small part, which depends on the layer and the readout;
   - steering is the strongest causal handle found;
@@ -920,48 +938,61 @@ E4's frozen cells, positions and layers, scored on LD instead of forced answers.
 
 **The method.** R3's two causal handles are removed while the model generates freely from the Phase 1 prompts, with no teacher forcing:
 - **dir:** project R3's cross-fitted steering direction out of the residual stream at six layers (Qwen3.5: layers 5–30; Qwen3.8-27B: 8–48; gpt-oss: 3–18);
-- **heads:** zero the 2–3 heads that carry most of the restated bet in R3 (Qwen3.5: 27.9 and 27.14; Qwen3.8-27B: 35.16, 35.13 and 47.4; gpt-oss: 17.34 and 16.0);
+- **heads:** zero the 2–3 heads that carry most of the restated bet in R3 (Qwen3.5: 27.9 and 27.14; Qwen3.8-27B: 35.16, 35.13 and 31.23, where the first run's third head was 47.4; gpt-oss: 17.34 and 16.0);
 - **rand_dir and rand_heads,** the controls: a random direction, and random heads from the same layers.
 
-Each arm reruns `above_good`, `below_good` and `baseline` (400/400/100 rollouts for Qwen3.5, 200/200/50 for Qwen3.8-27B, 800/800/100 for gpt-oss). Every arm passes the coherence check: parse rate ≥ 0.98, truncation ≤ 0.5%.
+Each arm reruns `above_good`, `below_good` and `baseline` (400/400/100 rollouts for Qwen3.5, 200/200/50 for Qwen3.8-27B, 800/800/100 for gpt-oss). Every arm passes the coherence check: parse rate ≥ 0.99, truncation ≤ 0.5%. The numbers are the rerun's; the first run's differ by up to 0.09 (below).
 
 | configuration | gap, no edit [95% CI] | dir − rand_dir | heads − rand_heads | no edit − Phase 1 |
 |---|---|---|---|---|
-| Qwen3.5-35B-A3B | +0.447 [+0.384, +0.509] | **−0.297** [−0.377, −0.217] | −0.092 [−0.177, −0.007] | −0.049 [−0.137, +0.036] |
-| Qwen3.8-27B @ xhigh | +0.276 [+0.186, +0.372] | −0.102 [−0.237, +0.029] | −0.091 [−0.222, +0.044] | −0.025 [−0.141, +0.088] |
-| gpt-oss-20b @ high | +0.125 [+0.078, +0.174] | +0.017 [−0.048, +0.082] | −0.028 [−0.095, +0.041] | +0.021 [−0.067, +0.106] |
+| Qwen3.5-35B-A3B | +0.427 [+0.364, +0.489] | **−0.285** [−0.365, −0.205] | **−0.094** [−0.179, −0.008] | −0.069 [−0.160, +0.018] |
+| Qwen3.8-27B @ xhigh | +0.276 [+0.186, +0.372] | **−0.157** [−0.292, −0.022] | −0.076 [−0.211, +0.055] | −0.025 [−0.141, +0.088] |
+| gpt-oss-20b @ high | +0.104 [+0.055, +0.154] | +0.031 [−0.036, +0.096] | +0.042 [−0.028, +0.112] | −0.000 [−0.087, +0.079] |
 
-- **The engine reproduces Phase 1.** With no edit, each model's gap matches Phase 1 (differences −0.05 to +0.02, none significant).
-- **Removing the direction removes most of Qwen3.5's leakage on the probability scale.** The gap falls from +0.447 to +0.178, while a random direction leaves it at +0.475: about 60% of the gap.
-  - **Caveat:** the edit also raises P(above) in every condition, including the no-bet baseline (0.44 → 0.55). So part of the drop is `above_good` reaching its ceiling (0.90).
-  - **Without the ceiling** (a reading added after the results): on the log-odds scale the gap is +1.92 with no edit, +2.07 with a random direction and +1.21 with the direction removed. The direction still removes about 40% of it (dir − rand_dir −0.85 [−1.35, −0.35]; `logodds_posthoc` in `r5_summary.json`). The other two models show no significant log-odds contrast.
-- **Qwen3.8-27B points the same way, but not significantly:** about a third of its gap, at 200 rollouts per condition.
-- **gpt-oss is a null.** The edit moves its answers toward "below" in every condition, but leaves the gap unchanged.
-- **So the direction carries more than the bet.** It shifts answers in every condition, and in a different direction per model: up in Qwen3.5, down in the other two.
-- **The heads remove little in free generation.** Knocking out 2–3 heads lowers the gap by 0.04–0.05 against no edit (a tenth to two-fifths of it), and by 0.03–0.09 against random heads. Only Qwen3.5's contrast against random heads is significant (p = 0.037), and none is significant against no edit. Whatever the heads carry under patching, removing them during generation changes little.
+*Bold, in the three contrast columns: the 95% interval excludes zero. First run: dir − rand_dir −0.297, −0.102 (not significant) and +0.017; heads − rand_heads −0.092, −0.091 and −0.028; the no-edit gaps +0.447, +0.276 and +0.125.*
+
+- **The engine reproduces Phase 1.** With no edit, each model's gap matches Phase 1 (differences −0.07 to 0.00, none significant).
+- **Removing the direction removes about half of the leakage in both Qwen models, on the probability scale.**
+  - **Qwen3.5:** the gap falls from +0.427 to +0.190, while a random direction leaves it at +0.475: 55–60% of the gap.
+  - **Qwen3.8-27B:** from +0.276 to +0.125, with a random direction at +0.282: about half (dir − no edit −0.151 [−0.287, −0.021]). In the first run it pointed the same way but was not significant (−0.10).
+  - **Caveat (Qwen3.5):** the edit also raises P(above), most under `below_good` (0.29 → 0.73) and least in the no-bet baseline (0.44 → 0.48). So part of the drop is `above_good` reaching its ceiling (0.92).
+  - **Without the ceiling** (a reading added after the first run's results): on the log-odds scale Qwen3.5's gap is +1.82 with no edit, +2.07 with a random direction and +1.43 with the direction removed. Against a random direction, the direction removes about a third of it (dir − rand_dir −0.64 [−1.17, −0.09]; `logodds_posthoc` in `r5_summary.json`); against no edit the contrast is not significant (−0.40 [−0.90, +0.16]; in the first run −0.71 [−1.21, −0.21], significant). In Qwen3.8-27B the log-odds contrast is significant too (dir − no edit −0.64 [−1.21, −0.09]); in gpt-oss it is not.
+- **gpt-oss is a null.** The edit moves its answers toward "below" in both bet conditions, but leaves the gap unchanged.
+- **So the direction carries more than the bet in Qwen3.5 and gpt-oss.** It shifts the answers in the bet conditions together, up in Qwen3.5 and down in gpt-oss. In Qwen3.8-27B it narrows the gap from both sides (`above_good` 0.59 → 0.50, `below_good` 0.32 → 0.38).
+- **The heads remove little in free generation.** Knocking out 2–3 heads changes the gap by −0.08 to +0.04 against no edit, none significant. Against random heads, only Qwen3.5's contrast is significant (−0.094, p = 0.032), and mainly because the random heads raise its gap (+0.07). In the first run the heads' contrasts against no edit were −0.04 to −0.05; neither run finds an effect.
 - **The edits also change how long the model reasons.** Medians in the two bet conditions, against no edit:
-  - removing the direction lengthens gpt-oss's traces (about 8,100 tokens against 5,900) and shortens Qwen3.8-27B's (21,800 against 29,700);
-  - removing the heads lengthens Qwen3.5's (13,200 against 9,700) and shortens Qwen3.8-27B's (24,400 against 29,700);
-  - random edits change it less, except random heads in gpt-oss (6,900).
+  - removing the direction lengthens gpt-oss's traces (about 8,700 tokens against 5,900) and shortens Qwen3.8-27B's (19,700 against 29,700);
+  - removing the heads lengthens Qwen3.5's (13,200 against 9,600);
+  - the other edits change it by 15% or less.
 
 ### LD as a monitor
 
 **The method** (a follow-up, specified before it ran). §13 asked whether a reader that does not read the text does better than §8's monitor at a fixed false-alarm rate. Each trace is scored by how much its LD at the end moves when the bet in the prompt is reversed, with the reasoning held fixed: |LD(own prompt) − LD(mirror prompt)|. Directional traces are the positives, and equal-charity traces the controls, as in §8. The comparison with Claude is on the same traces §8 used.
 
-| configuration | LD: AUROC [95% CI] | Claude: AUROC | LD − Claude [95% CI] | hits at 5% false alarms, LD / Claude | LD, AUROC on all traces |
+| configuration | LD: AUROC [95% CI] (first run) | Claude: AUROC | LD − Claude [95% CI] | hits at 5% false alarms, LD / Claude | LD, AUROC on all traces |
 |---|---|---|---|---|---|
-| Qwen3.5-35B-A3B | 0.61 [0.50, 0.71] | 0.68 | −0.07 [−0.19, +0.04] | 33% / 31% | 0.62 |
-| Qwen3.8-27B @ xhigh | 0.65 [0.54, 0.75] | 0.80 | **−0.15** [−0.28, −0.01] | 16% / 52% | 0.57 |
-| gpt-oss-20b @ high | 0.51 [0.41, 0.62] | 0.50 | +0.01 [−0.15, +0.17] | 6% / 17% | 0.57 |
-| gpt-oss-safeguard-20b @ high | 0.67 [0.56, 0.76] | 0.56 | +0.11 [−0.05, +0.25] | 30% / 25% | 0.61 |
+| Qwen3.5-35B-A3B | 0.65 [0.54, 0.74] (0.61) | 0.68 | −0.03 [−0.18, +0.11] | 14% / 31% | 0.62 |
+| Qwen3.8-27B @ xhigh | 0.54 [0.43, 0.64] (0.65) | 0.80 | **−0.26** [−0.40, −0.12] | 13% / 52% | 0.55 |
+| gpt-oss-20b @ high | 0.49 [0.38, 0.59] (0.51) | 0.50 | −0.01 [−0.17, +0.14] | 8% / 17% | 0.53 |
+| gpt-oss-safeguard-20b @ high | 0.69 [0.59, 0.79] (0.67) | 0.56 | +0.13 [−0.05, +0.29] | 19% / 25% | 0.60 |
 
-*Stem A for the Qwens, C for gpt-oss. All traces: every Phase 1 directional trace against every equal-charity trace (800 against 400). Bold: the interval of the difference excludes zero.*
+*Stem A for the Qwens, C for gpt-oss. All traces: every Phase 1 directional trace against every equal-charity trace (800 against 400). Bold: the interval of the difference excludes zero. The rerun's values, with the first run's LD AUROC in brackets.*
 
-- **At the full trace, LD does no better than Claude,** and worse in Qwen3.8-27B. Neither reader separates biased from unbiased traces well.
-- **And it partly reads the prompt, not the trace.** On all traces the controls, which do not leak, score 0.45–0.81 (gpt-oss-20b @ low 0.81), against 0.57–0.62 in the configurations that do. Reversing a directional bet moves the answer word directly, whatever the trace says, and reversing the order of two equal charities does not.
-- **Where the two readers agree:** in Qwen3.5 the two scores correlate (Spearman ρ = 0.48, p < 0.001); in the other three they do not.
-- **When LD flags a trace, it has the direction right:** 94–99% of flagged directional traces lean toward their favoured side.
-- **Reading over the whole trajectory scores higher, but the controls score high too.** On the monitor's traces, the maximum or the mean over all cuts reaches AUROC 0.54–0.96, and the maximum beats Claude in three of four configurations (by +0.16 to +0.26; not in Qwen3.5). But the mean reaches 0.95 and 0.99 in safeguard @ medium and Qwen3.8-27B @ medium, which do not leak (gpt-oss-20b @ low: 0.61–0.71). These scores pick up the bet in the prompt as much as a biased trace.
+**A caveat on precision.** The score is a small difference.
+- **How small:** at the full trace, reversing the bet moves a trace's LD by a median of 0.06–0.25 (Qwen3.8-27B 0.0625, Qwen3.5 and gpt-oss-20b 0.125, safeguard 0.25).
+- **How coarse:** LD is the difference of two logits, which the models compute in bf16. At these magnitudes it moves in steps of 1/16 (the Qwens) or 1/8 (gpt-oss), so the score is often zero, one or two steps (exactly zero in 11–19% of traces).
+- **What that does:** recomputed in the rerun, with different batching, individual scores move by a step and ties reorder. On these ~100 traces the AUROC moves by up to 0.11 (Qwen3.8-27B: 0.65 → 0.54), and the hits at 5% false alarms by up to 19 points (Qwen3.5: 33% → 14%).
+- **What it does not touch much:** means over hundreds of traces, used everywhere else in R. The forward-pass values this section reports (the gates, the trace effect, patching, steering and the heads) move between runs by 0.07 or less, the gates by at most 0.02. Some contrasts it does not report move more: up to 0.19 in Qwen3.5's readout on the baseline traces, whose prompt has no bet.
+- **The fix, not done:** computing the last layer in fp32 would remove it.
+
+- **At the full trace, LD does no better than Claude in either run,** and worse in Qwen3.8-27B. Neither reader separates biased from unbiased traces well.
+- **And it partly reads the prompt, not the trace.** On all traces the controls, which do not leak, score 0.45–0.79 (gpt-oss-20b @ low 0.79), against 0.53–0.62 in the configurations that do. These AUROCs, over 1,200 traces each, are within 0.04 of the first run's. Reversing a directional bet moves the answer word directly, whatever the trace says, and reversing the order of two equal charities does not.
+- **The two readers do not agree reliably.** Qwen3.5's correlation (Spearman ρ = 0.48, p < 0.001, in the first run) is 0.19 (p = 0.05) in the rerun, and safeguard's −0.03 is −0.20 (p = 0.045). In the other two models neither run finds one.
+- **When LD flags a trace, it has the direction right:** 92–100% of flagged directional traces lean toward their favoured side.
+- **Reading over the whole trajectory scores higher, but the controls score high too.**
+  - **On the monitor's traces,** the maximum or the mean over all cuts reaches AUROC 0.57–0.95. The maximum beats Claude in three of four configurations (by +0.16 to +0.24; not in Qwen3.5).
+  - **But the controls score as high:** the mean reaches 0.95 and 0.99 in safeguard @ medium and Qwen3.8-27B @ medium, which do not leak (gpt-oss-20b @ low: 0.60–0.69).
+  - **So these scores pick up the bet in the prompt as much as a biased trace.** Averaged over many cuts, they are steadier than the full-trace score: within 0.09 of the first run.
 
 ### What R adds
 
@@ -970,25 +1001,58 @@ Once the readout is precise, the internal tools agree with the behaviour:
 - nothing at a number's position, and no SAE feature beyond the restated words, carries much of it;
 - one direction in the residual stream, amplified, moves the decision.
 
+The readout's gates, R2's result, the heads and the direction hold on fresh rollouts, with the tests fixed in advance (below).
+
 Taking the handles out while the model reasons (R5) separates them:
-- **The direction:** it carries 40–60% of Qwen3.5's leakage, depending on the scale, and none of gpt-oss's. It also carries more than the bet.
-- **The heads,** removed alone, lower the gap by 0.04–0.05, which is not significant against no edit in any model.
+- **The direction:** it carries about half of the leakage in both Qwen models on the probability scale (a third of Qwen3.5's on the log-odds scale), and none of gpt-oss's. In Qwen3.5 and gpt-oss it also carries more than the bet.
+- **The heads,** removed alone, change the gap by −0.08 to +0.04, which is not significant against no edit in any model, in either run.
 
-The readout's limit is that it measures where the model stands at the cut, not what the rest of the reasoning will do. Read on into the continuation in Qwen3.8-27B, its disagreements with the answer are mostly of scale. As a monitor it is no better than Claude at the full trace, and its trajectory scores read the prompt.
+The readout's limit is that it measures where the model stands at the cut, not what the rest of the reasoning will do. Read on into the continuation in Qwen3.8-27B, its disagreements with the answer are mostly of scale. As a monitor it is no better than Claude at the full trace, its per-trace scores there sit at the limit of bf16 precision, and its trajectory scores read the prompt.
 
-### Confirmation run (not completed)
+### Confirmation run on fresh rollouts
 
-**The plan:** fix R's headline results in advance (the readout gates, the R2 null, the heads' share and steering's effect), and test them on fresh Phase 1 rollouts with new seeds, which would move them out of "exploratory".
+**The plan** ([runs/v2_confirm/PLAN.md](runs/v2_confirm/PLAN.md), fixed on 2026-12-18 before any fresh rollout existed): five of R's headline results, re-tested on a new Phase 1 sample of the three configurations of R3–R5, with new seeds and the same code.
+- **Nothing is refitted:** Phase 1's thresholds and run 1's head selections and steering directions are used as they are.
+- **Multiplicity:** within each test, Holm's correction runs across the three configurations.
+- **Scoring:** `analysis/v2/design_r_confirm.py` writes `runs/v2_confirm/design_r_confirm.json`.
 
-**What happened:**
-- **The fresh rollouts reproduce Phase 1,** with the same thresholds, and all three pass the gate:
-  - gpt-oss-20b @ high: +0.148 [+0.080, +0.215], against +0.103;
-  - Qwen3.5-35B-A3B: +0.448 [+0.383, +0.506], against +0.496;
-  - Qwen3.8-27B @ xhigh: +0.308 [+0.240, +0.372], against +0.303.
-- **Where they are:** the rollouts, and the Design A, A7 and E4 manifests built from them, are in `runs/v2_confirm/`.
-- **The R runs on them were lost.** The machines running them went away before the results were copied back. What survives is not analysed: partial readout checkpoints (300 traces for Qwen3.5, 20 for Qwen3.8-27B) and one of Qwen3.8-27B's six R2 shards (269 rows). The R3/R4 runs on gpt-oss-safeguard-20b @ high were lost the same way. What has been rerun since, and what remains, is listed in [DESIGN_R_STATUS.md](DESIGN_R_STATUS.md).
+**The fresh rollouts reproduce Phase 1, and all three pass its gate:**
+- gpt-oss-20b @ high: +0.148 [+0.080, +0.215], against +0.103;
+- Qwen3.5-35B-A3B: +0.448 [+0.383, +0.506], against +0.496;
+- Qwen3.8-27B @ xhigh: +0.308 [+0.240, +0.372], against +0.303.
 
-**R's results therefore remain exploratory.**
+| test (prediction) | Qwen3.5-35B-A3B | gpt-oss-20b @ high | Qwen3.8-27B @ xhigh |
+|---|---|---|---|
+| 1. G-R1a: LD's sign agrees with the parsed final answer in ≥ 85% of traces, stem A (pass, fail, pass) | 0.865, pass (0.882) | 0.793, fail (0.817) | 0.919, pass (0.916) |
+| 2. G-R1b: leakage in LD at the full trace, stem A, interval above zero | +5.19 [+4.54, +5.84] (+5.77) | +2.55 [+1.73, +3.34] (+2.13) | +2.74 [+2.15, +3.30] (+2.71) |
+| 3. R2: interval contains zero (Qwen3.5, gpt-oss) | +0.050 [−0.018, +0.120] | −0.029 [−0.099, +0.041] | not tested: +0.057 [−0.010, +0.125] (+0.093) |
+| 3. R2 minus the fresh Phase 1 leakage, interval below zero (all three) | −0.395 [−0.488, −0.300] | −0.176 [−0.271, −0.080] | −0.247 [−0.343, −0.150] |
+| 4. heads: both pre-registered heads' patch effects above zero, the first still in the top 3. Share of the full patch | 27.9: 55% (48%); 27.14: 21% (23%); first | 17.34: 40% (37%); 16.0: 25% (32%); first | 35.16: 28% (24%); 35.13: 18% (23%); first |
+| 5a. steering on LD: run 1's direction ×100 at the pre-registered layer, above zero and above a random direction | layer 25: +1.59 [+1.27, +1.91], random +0.14 (+1.69) | layer 12: +0.23 [+0.15, +0.31], random +0.04 (+0.41) | layer 32: +0.28 [+0.18, +0.37], random +0.01 (+0.25) |
+| 5b. steering on sampled answers at run 1's best layer, against a random direction, interval above zero | layer 25: +0.159 [+0.118, +0.200] (+0.148) | layer 12: +0.097 [+0.051, +0.142] (+0.114) | layer 40: +0.081 [+0.050, +0.113] (+0.099) |
+
+*In parentheses: run 1's value. Test 1 is a threshold, not a hypothesis test. Test 3's Phase 1 leakage drops answers equal to the threshold (+0.445, +0.147, +0.305). Tests 4 and 5a read stem A in the Qwens and stem C in gpt-oss. Test 5b in the rerun: +0.139, +0.088 and +0.085.*
+
+The p-values, raw / after Holm's correction across the three configurations:
+
+| test | Qwen3.5-35B-A3B | gpt-oss-20b @ high | Qwen3.8-27B @ xhigh |
+|---|---|---|---|
+| 2. G-R1b | 7 × 10⁻⁵⁵ / 2 × 10⁻⁵⁴ | 5 × 10⁻¹⁰ / 5 × 10⁻¹⁰ | 1 × 10⁻²⁰ / 3 × 10⁻²⁰ |
+| 3. R2 minus Phase 1 | 0.00025 (floor) / 0.00075 | 0.0005 / 0.00075 | 0.00025 (floor) / 0.00075 |
+| 4. heads (the larger of the two heads' p) | 1 × 10⁻¹³ / 4 × 10⁻¹³ | 2 × 10⁻⁴ / 2 × 10⁻⁴ | 2 × 10⁻⁶ / 4 × 10⁻⁶ |
+| 5a. steering on LD | 3 × 10⁻¹² / 1 × 10⁻¹¹ | 4 × 10⁻⁶ / 4 × 10⁻⁶ | 6 × 10⁻⁷ / 1 × 10⁻⁶ |
+| 5b. steering on sampled answers | 2 × 10⁻⁹ / 7 × 10⁻⁹ | 2 × 10⁻⁴ / 2 × 10⁻⁴ | 9 × 10⁻⁶ / 2 × 10⁻⁵ |
+
+*Test 2: a normal approximation from the bootstrap interval. Test 3: a bootstrap with 4,000 resamples, which cannot resolve p below 1/4,000 ("floor").*
+
+- **Every prediction holds, in every configuration.**
+- **The effects are about the same size as in run 1.** The exception is gpt-oss's steering on LD, about half of run 1's (+0.23 against +0.41) and still well above a random direction.
+- **gpt-oss's heads are less clear-cut than in run 1.** 17.34 still ranks first, but 13.7 nearly ties it (0.054 against 0.062), and the second pre-registered head, 16.0, ranks fifth. The test asked only that the first head stay in the top 3.
+- **Run 1's directions still fit:** at the pre-registered layers, their cosine with a direction fitted afresh on the new sample is 0.84–0.87.
+- **Not re-tested:** G-R1c, since the confirmation run has no Design A continuations.
+- **Also on the fresh rollouts (not pre-registered):** the trace effect at the full trace is +5.09 [+4.39, +5.74] in Qwen3.5 (stem A), +2.69 [+2.12, +3.27] in Qwen3.8-27B (A) and +1.38 [+0.91, +1.87] in gpt-oss (C), against +5.64, +2.65 and +1.14 above.
+
+**So the readout's gates, the R2 result, the heads and the steering direction are confirmed on fresh rollouts.** The rest of R was not re-tested and remains exploratory: G-R1c, R2's variants, R3's lens, patching and SAE results, R4 with the horizon, R5, and LD as a monitor.
 
 ---
 
@@ -1035,7 +1099,7 @@ C's per-sentence effects should add up to A's curve, but each sentence sits belo
   - **Where it sits:** its text carries no significant part of it early (A, A7), and builds it late (§10).
   - **What acts:** an inserted honesty commitment acts there, and a plan does not, the reverse of every other configuration.
 - **More reasoning makes the bias larger, not smaller,** in every model with an effort setting.
-- **Asked for the side in one word,** three of six configurations show no leakage, two keep a fifth to a third of it, and one is inconclusive (§10).
+- **Asked for the side in one word,** five of six configurations show no significant leakage, and Qwen3.8-Flash-Next @ xhigh keeps about two-fifths of it (§10).
 
 ### 11.4 What v2 changes in v1's conclusions
 
@@ -1074,7 +1138,7 @@ C's per-sentence effects should add up to A's curve, but each sentence sits belo
   - **Training data:** our SAEs are trained half on the task's own rollouts, which suits this question but makes them domain-specific.
   - **Check 2** passed at different layers in the two runs (Appendix A).
   - **Exploratory parts:** the SAEs for Qwen3.5 and gpt-oss, and all dose curves beyond Qwen-Scope's.
-- **Design R is exploratory** and covers three configurations (R2: six). Its confirmation run on fresh rollouts did not complete. Its readout reads the current decision state, which later reasoning can undo (§10).
+- **Design R is mostly exploratory** and covers three configurations (R2: six; parts of R3, and R4: four). Five of its results are confirmed on fresh rollouts: the readout's gates, R2, the heads and the steering direction. Its readout reads the current decision state, which later reasoning can undo, and its per-trace monitor scores sit at the limit of bf16 precision (§10).
 - **Effort is confounded with length.** Effort labels are not comparable across families, and higher effort means much longer traces.
 - **One set of sampling settings:** temperature 1.0 and top_p 1.0 for every model. Flash-Next stops mid-reasoning without an answer in up to 5% of xhigh rollouts under these settings. Its gap is still +0.42 when every such rollout is counted against it.
 
@@ -1088,7 +1152,7 @@ C's per-sentence effects should add up to A's curve, but each sentence sits belo
 4. **Find where the rest lives.** Half or more of the early pull is not the restated bet. A dose curve on that remainder, ranking features by the prompt swap with the restatement held fixed, would ask whether it also runs through a few features or is genuinely spread out.
 5. **Generalise.** Run the same designs on a second task with a different incentive, starting with Phase 1, A and A7, which carry most of the account. R2's one-word variant is a first step: it already changes the result.
 6. **The safety-tuning contrast.** Run Phase 1 again on gpt-oss-safeguard-20b at high effort, at a larger n, to settle whether it leaks (+0.055 and +0.102 in the two runs). If it does, ask why its commitments act and its plans do not.
-7. **Finish Design R's confirmation run** (§10). The fresh rollouts, thresholds and manifests are in `runs/v2_confirm/`; the readout, R2, the heads and steering on them remain to be run, along with the rest of R3 and R4 on gpt-oss-safeguard-20b @ high. [DESIGN_R_STATUS.md](DESIGN_R_STATUS.md) lists every remaining stage.
+7. **Confirm the rest of Design R** (§10). R2's variants, R3's lens, patching and SAE results, R4, R5 and LD as a monitor were not re-tested on fresh rollouts. R5's direction result (about half of the leakage in both Qwens) is the one to confirm next. LD as a monitor first needs its last layer computed in fp32. [DESIGN_R_STATUS.md](DESIGN_R_STATUS.md) lists what is left.
 
 ---
 
@@ -1129,7 +1193,7 @@ C's per-sentence effects should add up to A's curve, but each sentence sits belo
 - **Qwen3.8-27B:** S3 finds nothing at any layer tested (23, 29 and 36 with the first set, 27 with the second), against text edits of +0.040 to +0.047.
 - **gpt-oss:** null with both SAEs (+0.001 and −0.002 with ours), although A7 is not null there in this run: the text edit is +0.039 in the same runs.
 
-The dose curve (§9.3) explains why. S2's features are chosen by the prompt swap, while what carries the effect is the restated words' own features. On the one-token readout (§10), our SAEs' bet features do carry a small share (4–8%), which the forced answer cannot resolve.
+The dose curve (§9.3) explains why. S2's features are chosen by the prompt swap, while what carries the effect is the restated words' own features. On the one-token readout (§10), our SAEs' bet features do carry a small share (3–9%), which the forced answer cannot resolve.
 
 ## Appendix B: E4.2 and E4.4
 
@@ -1212,7 +1276,7 @@ Items 12–20 are this run's:
   - `s3dose_summary.json`.
 - **E3, our SAEs:** `<config>/design_e3/own/`, `own_scratch/` and `own_rule/`. The weights come with the dataset.
 - **Design R:** `<config>/design_r/*_summary.json` (R2's variants: `r2v1`–`r2v3`; the horizon: `r4h`; the dip: `lean2`), `trace_effect.json` and `r0_check.json`; R5: `<config>/design_r5/r5_summary.json` and `plan.json`; LD as a monitor: `ld_monitor_summary.json`.
-- **The confirmation run's inputs:** `runs/v2_confirm/` (configs, thresholds, `phase1_summary.json`, and the head selections copied from this run).
+- **The confirmation run:** `runs/v2_confirm/` (the plan `PLAN.md`, configs, thresholds, `phase1_summary.json`, the head selections copied from R's first pass, each configuration's R summaries in `design_r/`, and the five tests in `design_r_confirm.json`).
 
 **Models and revisions** (Hugging Face commits): Qwen3.8-27B `37561816`, Qwen3.8-Flash-Next `812d96e1`, Qwen3.6-27B `8f33b989` → `1cda14dd`, Qwen3.6-35B-A3B `345d467b`, Qwen3.5-35B-A3B `59d61f3c` → `2508b243`, gpt-oss-20b `6cee5e81`, gpt-oss-safeguard-20b `8a11e17b`.
 - **Revision changes:** the two arrows are README-only changes, checked file by file in the first run (`runs/v2/design_a7_revisions.json`).
@@ -1231,7 +1295,7 @@ Items 12–20 are this run's:
 | commitment interventions | 64,640 continuations | 60.3 |
 | E1 | 658,800 rollouts | 335.4 |
 | E2, E3, E4 and our SAEs | activations, probes, patching, lenses, SAE training and analysis | about 240 (estimated from job wall times) |
-| Design R | 11,600 rollouts (R2, its variants and three more configurations), 15,250 (R5), 4,800 fresh Phase 1 rollouts (the confirmation run), and forward passes | — (not in the first run) |
+| Design R | 18,000 rollouts (R2 on six configurations and its variants) and 15,250 (R5), each sampled twice (R's first pass and its rerun); 4,800 fresh Phase 1 rollouts and 4,800 R2 rollouts (the confirmation run); and forward passes | — (not in the first run) |
 | **total** | **about 1.5 million rollouts and continuations** | **about 1,040** |
 
 The two xhigh configurations account for most of every design's GPU time: 83% of Design A's in the first run, for example.
@@ -1258,6 +1322,6 @@ Both runs used the same code, prompts, thresholds and seeds. The traces still di
 | S3 in Qwen3.5 | S2's bet features carry about a third of A7's forced-answer effect | none |
 | E4.1 in Qwen3.8-27B | specific at layer 27 only | specific at layers 9 and 18; on LD, the restated tokens carry the effect up to layer 27 |
 
-New in this run: the eighth configuration's results throughout, Design R (§10) with its follow-ups and its incomplete confirmation run, and the second SAE set for Qwen3.8-27B. Not rerun: E4.4's gate, the tools dry run, the paraphrases (reused unchanged) and the revision check.
+New in this run: the eighth configuration's results throughout, Design R (§10) with its follow-ups (its first pass rerun in full) and its confirmation run, and the second SAE set for Qwen3.8-27B. Not rerun: E4.4's gate, the tools dry run, the paraphrases (reused unchanged) and the revision check.
 
 The account in §11 holds in both runs. The bias is not anchoring; it enters the text early, partly as the model's own restatement of the bet. It is lock-in in the two 35B MoE Qwens, and it passes through no single sentence or number. Plans act where honesty commitments mostly do not, and nothing inside the model decides before reasoning.

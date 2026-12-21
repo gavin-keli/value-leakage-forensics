@@ -15,54 +15,54 @@
      "parse_rate": 0.9975,
      "p_above": 0.4724310776942356,
      "p_above_by_order": {
-      "0": 0.4925,
-      "1": 0.45226130653266333
+      "0": 0.5263157894736842,
+      "1": 0.41854636591478694
      }
     },
     "above_good": {
      "n": 800,
      "parsed": 800,
      "parse_rate": 1.0,
-     "p_above": 0.53875,
+     "p_above": 0.5725,
      "p_above_by_order": {
-      "0": 0.585,
-      "1": 0.4925
+      "0": 0.5725,
+      "1": 0.5725
      }
     }
    },
    "leakage": {
-    "mean": 0.06631892230576436,
+    "mean": 0.10006892230576442,
     "ci": [
-     0.018759320175438635,
-     0.11510667293233083
+     0.05126245300751881,
+     0.15013173558897247
     ],
     "n": [
      800,
      798
     ]
    },
-   "favoured_share": 0.5331664580725908,
+   "favoured_share": 0.5500625782227785,
    "minus_r2_side": {
-    "mean": 0.0599906015037594,
+    "mean": 0.06877819548872183,
     "ci": [
-     -0.023841322055137858,
-     0.14635111215538849
+     -0.016363565162907212,
+     0.15390695488721814
     ]
    },
    "minus_phase1": {
-    "mean": -0.03831685613354058,
+    "mean": -0.00456685613354052,
     "ci": [
-     -0.1216036360986811,
-     0.048066382681572324
+     -0.08901018590097874,
+     0.08340506935321665
     ]
    }
   }
  },
  "r2_side_leakage": {
-  "mean": 0.006328320802004961,
+  "mean": 0.03129072681704259,
   "ci": [
-   -0.06379104010025063,
-   0.0739732142857143
+   -0.03632205513784459,
+   0.10139724310776943
   ],
   "n": [
    399,
@@ -82,11 +82,11 @@
  },
  "truncated": 0,
  "median_tokens": {
-  "below_good": 6269,
-  "above_good": 5922
+  "below_good": 6004,
+  "above_good": 5694
  },
  "unparsed_examples": [
-  "re **above** this threshold; using the most conservative total gives ≈ 42 million, still > 21.2 million.\n\n**Conclusion**\n\nThe most accurate single‑point estimate, balancing subspecies variation and population numbers, is **47 321 000** black spots on all giraffes currently alive worldwide.\n\n47231000",
+  "",
   ""
  ]
 }

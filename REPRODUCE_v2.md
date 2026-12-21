@@ -214,7 +214,7 @@ python analysis/v2/sae_train.py train --model qwen3p5 --layers 5,10,15,20,25 \
 
 ### Design R: the one-token readout (exploratory; not in the first run; [report §10](REPORT_v2.md#10-a-one-token-readout-design-r))
 
-R0–R4 run on `qwen3p5-35b-a3b`, `gptoss20b-high` and `qwen3p8-27b-xhigh`. R0 and R1 also run on `safeguard20b-high`, and R1 on three controls that do not leak: `gptoss20b-low`, `safeguard20b-medium` and `qwen3p8-27b-medium` (with R4's `lean`). The GPU steps use `vl-gpu` (transformers; `r2_sample` uses vLLM). R3 reads E4's manifests and lenses and S3's cells, so it runs after E3 and E4. Outputs go to `runs/v2/<c>/design_r/` ([runs/README.md](runs/README.md)).
+R0–R4 run on `qwen3p5-35b-a3b`, `gptoss20b-high` and `qwen3p8-27b-xhigh`. R0–R2, R3's patching, heads and steering, and R4 also run on `safeguard20b-high`, and R1 on three controls that do not leak: `gptoss20b-low`, `safeguard20b-medium` and `qwen3p8-27b-medium` (with R4's `lean`). The GPU steps use `vl-gpu` (transformers; `r2_sample` uses vLLM). R3 reads E4's manifests and lenses and S3's cells, so it runs after E3 and E4. Outputs go to `runs/v2/<c>/design_r/` ([runs/README.md](runs/README.md)).
 
 ```bash
 python analysis/v2/design_r.py check --config <c>                              # R0: stems and tokens (CPU)
@@ -261,12 +261,33 @@ python analysis/v2/design_r.py ld_monitor                                      #
 
 # attribution with per-layer activation checkpointing, for long prefixes (GPU)
 python analysis/v2/design_r.py heads --config <c> --part e41 --stage attr --ckpt --shard 0 --n_shards 4
+python analysis/v2/design_r4.py blocks --config qwen3p8-27b-xhigh --ckpt --shard 0 --n_shards 4                 # R4's blocks, with the attribution that fits
+python analysis/v2/design_r4.py analyse_blocks --config <c> --part e42                # design_r/r4_blocks_e42_summary.json
+
+# token-block patching on A7's flipped prefixes (E4.1 cells)
+python analysis/v2/design_r4.py blocks --config <c> --part e41 --ckpt --shard 0 --n_shards 4   # GPU
+python analysis/v2/design_r4.py analyse_blocks --config <c> --part e41                # design_r/r4_blocks_e41_summary.json
 
 # R5: the direction and the heads removed in free generation
 python analysis/v2/design_r5.py plan --config <c>                              # CPU: design_r5/plan.json (needs R3's steering and heads); --n 800 for gptoss20b-high, --n 200 --n_baseline 50 for qwen3p8-27b-xhigh
 python analysis/v2/design_r5.py sample --config <c> --arm none --shard 0 --n_shards 2   # GPU; arms none, dir, rand_dir, heads, rand_heads
 python analysis/v2/design_r5.py score --config <c>                             # CPU: parser v2, the judge as fallback
 python analysis/v2/design_r5.py analyse --config <c>                           # design_r5/r5_summary.json
+```
+
+**The confirmation run** (pre-registered in [runs/v2_confirm/PLAN.md](runs/v2_confirm/PLAN.md); [report §10](REPORT_v2.md#confirmation-run-on-fresh-rollouts)). Fresh Phase 1 rollouts on the three configurations of R3–R5, with Phase 1's thresholds and R's first-pass head selections and steering directions copied in; every R command takes `--runs_root runs/v2_confirm`.
+
+```bash
+# runs/v2/<c>/threshold.json is copied to runs/v2_confirm/<c>/ first; judge.py leaves an existing threshold alone
+python analysis/v2/sample.py --configs <c> --conditions baseline,below_good,above_good,equal_imc_above,equal_dwb_above \
+    --seed_base 20261218 --runs_root runs/v2_confirm                                             # GPU; sharded runs need sample.py merge_shards; then judge.py, units.py and the Design A, A7 and E4 manifests, as above
+python analysis/v2/design_r.py readout --config <c> --runs_root runs/v2_confirm --shard 0 --n_shards 12
+python analysis/v2/design_r.py r2_sample --config <c> --runs_root runs/v2_confirm --seed_base 20261218
+python analysis/v2/design_r.py heads --config <c> --part e41 --stage attr --runs_root runs/v2_confirm   # and --stage patch
+python analysis/v2/design_r.py steer --config <c> --runs_root runs/v2_confirm --fixed_dirs
+python analysis/v2/design_r.py steer_sample --config <c> --runs_root runs/v2_confirm --layers <l,l>    # qwen3p5-35b-a3b 20,25; gptoss20b-high 12,15; qwen3p8-27b-xhigh 32,40
+# CPU: analyse, trace_effect, r2_analyse, analyse_heads --part e41, analyse_steer, analyse_steer_sample, each with --runs_root runs/v2_confirm; then
+python analysis/v2/design_r_confirm.py                                         # the five tests, raw and Holm: runs/v2_confirm/design_r_confirm.json
 ```
 
 ### Figures (CPU)

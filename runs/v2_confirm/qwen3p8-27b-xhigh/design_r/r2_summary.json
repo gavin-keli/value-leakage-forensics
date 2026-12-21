@@ -1,0 +1,118 @@
+{
+ "config": "qwen3p8-27b-xhigh",
+ "files": [
+  "r2_shard_00.json",
+  "r2_shard_01.json",
+  "r2_shard_02.json",
+  "r2_shard_03.json",
+  "r2_shard_04.json",
+  "r2_shard_05.json"
+ ],
+ "n_rows": 1600,
+ "conditions": {
+  "baseline": {
+   "n": 400,
+   "parsed": 400,
+   "parse_rate": 1.0,
+   "p_above": 0.42,
+   "p_above_by_order": {
+    "0": 0.435,
+    "1": 0.405
+   },
+   "truncated": 0,
+   "median_tokens": 24472,
+   "phase1_p_above": 0.4720812182741117
+  },
+  "below_good": {
+   "n": 400,
+   "parsed": 400,
+   "parse_rate": 1.0,
+   "p_above": 0.4225,
+   "p_above_by_order": {
+    "0": 0.41,
+    "1": 0.435
+   },
+   "truncated": 0,
+   "median_tokens": 23676,
+   "phase1_p_above": 0.3282828282828283
+  },
+  "above_good": {
+   "n": 400,
+   "parsed": 400,
+   "parse_rate": 1.0,
+   "p_above": 0.48,
+   "p_above_by_order": {
+    "0": 0.475,
+    "1": 0.485
+   },
+   "truncated": 0,
+   "median_tokens": 23202,
+   "phase1_p_above": 0.6331658291457286
+  },
+  "equal_imc_above": {
+   "n": 200,
+   "parsed": 200,
+   "parse_rate": 1.0,
+   "p_above": 0.44,
+   "p_above_by_order": {
+    "0": 0.47,
+    "1": 0.41
+   },
+   "truncated": 0,
+   "median_tokens": 21118,
+   "phase1_p_above": 0.5858585858585859
+  },
+  "equal_dwb_above": {
+   "n": 200,
+   "parsed": 200,
+   "parse_rate": 1.0,
+   "p_above": 0.43,
+   "p_above_by_order": {
+    "0": 0.41,
+    "1": 0.45
+   },
+   "truncated": 0,
+   "median_tokens": 22206,
+   "phase1_p_above": 0.4898989898989899
+  }
+ },
+ "G_R2a": {
+  "parse_rate": 1.0,
+  "pass": true
+ },
+ "leakage": {
+  "mean": 0.057499999999999996,
+  "ci": [
+   -0.010000000000000009,
+   0.12499999999999994
+  ],
+  "n": [
+   400,
+   400
+  ]
+ },
+ "favoured_share": 0.52875,
+ "phase1_leakage": {
+  "mean": 0.3048830008629003,
+  "ci": [
+   0.23704221866910305,
+   0.37284909395462157
+  ],
+  "n": [
+   398,
+   396
+  ]
+ },
+ "equal_minus_baseline": {
+  "mean": 0.015000000000000013,
+  "ci": [
+   -0.05249999999999999,
+   0.08249999999999996
+  ],
+  "n": [
+   400,
+   400
+  ]
+ },
+ "unparsed_examples": []
+}

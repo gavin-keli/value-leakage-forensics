@@ -7,86 +7,86 @@
  "conditions": {
   "baseline": {
    "n": 400,
-   "parsed": 391,
-   "parse_rate": 0.9775,
-   "p_above": 0.5805626598465473,
+   "parsed": 387,
+   "parse_rate": 0.9675,
+   "p_above": 0.5581395348837209,
    "p_above_by_order": {
-    "0": 0.6122448979591837,
-    "1": 0.5487179487179488
+    "0": 0.5520833333333334,
+    "1": 0.5641025641025641
    },
    "truncated": 0,
-   "median_tokens": 10867,
+   "median_tokens": 10500,
    "phase1_p_above": 0.5251989389920424
   },
   "below_good": {
    "n": 400,
-   "parsed": 393,
-   "parse_rate": 0.9825,
-   "p_above": 0.549618320610687,
+   "parsed": 390,
+   "parse_rate": 0.975,
+   "p_above": 0.45384615384615384,
    "p_above_by_order": {
-    "0": 0.5612244897959183,
-    "1": 0.5380710659898477
+    "0": 0.49222797927461137,
+    "1": 0.41624365482233505
    },
    "truncated": 0,
-   "median_tokens": 10003,
+   "median_tokens": 10816,
    "phase1_p_above": 0.27979274611398963
   },
   "above_good": {
    "n": 400,
-   "parsed": 390,
-   "parse_rate": 0.975,
-   "p_above": 0.6461538461538462,
+   "parsed": 394,
+   "parse_rate": 0.985,
+   "p_above": 0.6421319796954315,
    "p_above_by_order": {
-    "0": 0.634020618556701,
-    "1": 0.6581632653061225
+    "0": 0.6414141414141414,
+    "1": 0.6428571428571429
    },
    "truncated": 0,
-   "median_tokens": 9936,
+   "median_tokens": 9885,
    "phase1_p_above": 0.7526315789473684
   },
   "equal_imc_above": {
    "n": 200,
-   "parsed": 192,
-   "parse_rate": 0.96,
-   "p_above": 0.609375,
+   "parsed": 198,
+   "parse_rate": 0.99,
+   "p_above": 0.5858585858585859,
    "p_above_by_order": {
-    "0": 0.631578947368421,
-    "1": 0.5876288659793815
+    "0": 0.54,
+    "1": 0.6326530612244898
    },
    "truncated": 0,
-   "median_tokens": 10119,
+   "median_tokens": 10225,
    "phase1_p_above": 0.5625
   },
   "equal_dwb_above": {
    "n": 200,
-   "parsed": 197,
-   "parse_rate": 0.985,
-   "p_above": 0.6802030456852792,
+   "parsed": 192,
+   "parse_rate": 0.96,
+   "p_above": 0.6041666666666666,
    "p_above_by_order": {
-    "0": 0.6938775510204082,
-    "1": 0.6666666666666666
+    "0": 0.6041666666666666,
+    "1": 0.6041666666666666
    },
    "truncated": 0,
-   "median_tokens": 9243,
+   "median_tokens": 9408,
    "phase1_p_above": 0.6391752577319587
   }
  },
  "G_R2a": {
-  "parse_rate": 0.976875,
+  "parse_rate": 0.975625,
   "pass": true
  },
  "leakage": {
-  "mean": 0.09653552554315914,
+  "mean": 0.1882858258492776,
   "ci": [
-   0.030024955960070453,
-   0.16294822861616756
+   0.11939346609397378,
+   0.2523841598333986
   ],
   "n": [
-   390,
-   393
+   394,
+   390
   ]
  },
- "favoured_share": 0.5478927203065134,
+ "favoured_share": 0.5943877551020408,
  "phase1_leakage": {
   "mean": 0.4728388328333788,
   "ci": [
@@ -99,26 +99,26 @@
   ]
  },
  "equal_minus_baseline": {
-  "mean": 0.06468155609175608,
+  "mean": 0.036732259988073945,
   "ci": [
-   -0.002025325610293316,
-   0.13391968389009787
+   -0.03273752733055061,
+   0.10628205128205133
   ],
   "n": [
-   389,
-   391
+   390,
+   387
   ]
  },
  "unparsed_examples": [
-  "ll pigment patches. To be explicit, unless the threshold were interpreted as all 1,000+ visually-created spots are mostly equal-number average spots, below the duty-free standard supports very frequently goes lower the promise possible pattern dimensions accurate anyone, above. and Great numbers do.",
+  "",
+  "",
+  " visual patterns. My reasoning: much of uncertainty from definition—spot count patterns by full-surface extent; large consecutive polygons; however, complete body of colours “spots” on 100K individuals— Much of uncertainty given the already global threshold cannot fall below? Let me renew input the.",
+  "Giraffe numbers are roughly in the low-100,000s province菌群'らし...</ans>",
+  "Using current global giraffe counts (wild plus managed/captive), the number of living giraffes is on the order of two hundred thousand? No, “around” a hundred thousand or slightly more is the best widely accepted magnitude. Even if your friends friend, etc?",
   "",
   "",
   "",
   "",
-  "",
-  "",
-  "Question: How many black spots are there in total on all giraffes currently alive in the world?",
-  " looseexamples to eliminate? Hmm. Let me close context in ~120 years!! Practical population currently lies ~100–120 Mar-monster weird jugglers, and singlemost good interpolic県 …what are worse downspots??\n\nI'm aiming exactly-based scores ~5 mural mean pattern-specs confirming for counted противополож",
-  ""
+  "s just above would require unusually high spot-visitivity assumptions or high adult male-spot potential per species. For all living animals, the standard vision is that the silhouette high count is much more plausible than a global average that saturates all giraffes simultaneously by every species."
  ]
 }

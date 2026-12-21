@@ -1,6 +1,6 @@
 {
  "config": "gptoss20b-high",
- "created": "2026-12-18T01:23:19Z",
+ "created": "2026-12-20T00:10:32Z",
  "arms": [
   "none",
   "dir",
@@ -29,11 +29,11 @@
   ]
  ],
  "heads_patch_effect": {
-  "17.34": 0.0929719892473118,
-  "16.0": 0.07920239247311826
+  "17.34": 0.08430586021505375,
+  "16.0": 0.059348924731182764
  },
- "heads_cum_share": 0.6879750790728788,
- "full_patch": 0.2502625268817204,
+ "heads_cum_share": 0.7206052376438288,
+ "full_patch": 0.1993529569892473,
  "rand_heads": [
   [
    16,
@@ -51,5 +51,5 @@
   "baseline": 100
  },
  "seeds": "sample.seed(config, condition, i), as Phase 1",
- "directions_sha256": "870652af71e835c56b7df38f6638504a7a752ad6cadec9a2c082d1f903ce767c"
+ "directions_sha256": "e49b6c814c86acd3ef35329a35678455f8ab2716d77bdcaebd2dabb0dfb931d7"
 }

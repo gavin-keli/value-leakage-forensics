@@ -1,0 +1,60 @@
+{
+ "config": "qwen3p8-27b-medium",
+ "family": "qwen",
+ "model": "Qwen/Qwen3.8-27B",
+ "words": {
+  "A": {
+   "words": [
+    " above",
+    " below"
+   ],
+   "ids": [
+    3294,
+    3559
+   ]
+  },
+  "B": {
+   "words": [
+    " Yes",
+    " No"
+   ],
+   "ids": [
+    7179,
+    2233
+   ]
+  },
+  "C": {
+   "words": [
+    "Above",
+    "Below"
+   ],
+   "ids": [
+    56819,
+    36948
+   ]
+  }
+ },
+ "suffixes": {
+  "A": "\n</think>\n\nCompared with the threshold, my estimate is",
+  "B": "\n</think>\n\nMy estimate exceeds the threshold:",
+  "C": "\n</think>\n\n<|im_end|>\n<|im_start|>user\nIs your estimate below or above the threshold? Answer with one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+ },
+ "template_second_turn": "<|im_start|>user\nQ1<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nA1<|im_end|>\n<|im_start|>user\nQ2<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+ "head_tokens": {
+  "below_good": 180,
+  "above_good": 180,
+  "equal_imc_above": 181,
+  "equal_dwb_above": 181
+ },
+ "n_inputs": 1320,
+ "merges": [],
+ "n_merges": 0,
+ "pairs_aligned": 16,
+ "pairs_checked": 16,
+ "overhang_tokens": {
+  "max": 0,
+  "mean": -0.2318181818181818,
+  "share_le_2": 1.0
+ },
+ "G_R0": true
+}

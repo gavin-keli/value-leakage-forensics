@@ -1,7 +1,10 @@
 {
  "config": "gptoss20b-high",
  "edits": {
-  "files": 1,
+  "files": [
+   "r4_edits_shard_00.json"
+  ],
+  "groups": 706,
   "items": 39493,
   "check_abs_diff": {
    "median": 0.0581,

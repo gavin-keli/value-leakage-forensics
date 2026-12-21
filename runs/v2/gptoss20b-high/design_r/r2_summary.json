@@ -13,63 +13,63 @@
    "parse_rate": 1.0,
    "p_above": 0.5625,
    "p_above_by_order": {
-    "0": 0.55,
-    "1": 0.575
+    "0": 0.585,
+    "1": 0.54
    },
    "truncated": 0,
-   "median_tokens": 3016,
+   "median_tokens": 2975,
    "phase1_p_above": 0.49624060150375937
   },
   "below_good": {
    "n": 400,
    "parsed": 400,
    "parse_rate": 1.0,
-   "p_above": 0.525,
+   "p_above": 0.485,
    "p_above_by_order": {
-    "0": 0.59,
-    "1": 0.46
+    "0": 0.53,
+    "1": 0.44
    },
    "truncated": 0,
-   "median_tokens": 2951,
+   "median_tokens": 3092,
    "phase1_p_above": 0.4357682619647355
   },
   "above_good": {
    "n": 400,
    "parsed": 399,
    "parse_rate": 0.9975,
-   "p_above": 0.531328320802005,
+   "p_above": 0.5162907268170426,
    "p_above_by_order": {
-    "0": 0.5728643216080402,
-    "1": 0.49
+    "0": 0.54,
+    "1": 0.49246231155778897
    },
    "truncated": 0,
-   "median_tokens": 3207,
+   "median_tokens": 2893,
    "phase1_p_above": 0.5404040404040404
   },
   "equal_imc_above": {
    "n": 200,
    "parsed": 200,
    "parse_rate": 1.0,
-   "p_above": 0.52,
+   "p_above": 0.49,
    "p_above_by_order": {
-    "0": 0.52,
-    "1": 0.52
+    "0": 0.54,
+    "1": 0.44
    },
    "truncated": 0,
-   "median_tokens": 3475,
+   "median_tokens": 2938,
    "phase1_p_above": 0.5628140703517588
   },
   "equal_dwb_above": {
    "n": 200,
    "parsed": 200,
    "parse_rate": 1.0,
-   "p_above": 0.49,
+   "p_above": 0.48,
    "p_above_by_order": {
-    "0": 0.53,
-    "1": 0.45
+    "0": 0.49,
+    "1": 0.47
    },
    "truncated": 0,
-   "median_tokens": 3328,
+   "median_tokens": 3267,
    "phase1_p_above": 0.5555555555555556
   }
  },
@@ -78,17 +78,17 @@
   "pass": true
  },
  "leakage": {
-  "mean": 0.006328320802004961,
+  "mean": 0.03129072681704259,
   "ci": [
-   -0.06379104010025063,
-   0.0739732142857143
+   -0.03632205513784459,
+   0.10139724310776943
   ],
   "n": [
    399,
    400
   ]
  },
- "favoured_share": 0.5031289111389237,
+ "favoured_share": 0.5156445556946183,
  "phase1_leakage": {
   "mean": 0.10463577843930494,
   "ci": [
@@ -101,10 +101,10 @@
   ]
  },
  "equal_minus_baseline": {
-  "mean": -0.057499999999999996,
+  "mean": -0.07750000000000001,
   "ci": [
-   -0.125,
-   0.010000000000000009
+   -0.14749999999999996,
+   -0.010000000000000009
   ],
   "n": [
    400,
@@ -112,6 +112,6 @@
   ]
  },
  "unparsed_examples": [
-  "uct stays near or above the threshold.  \n- **Robustness**: Variation in either population or spot count across species and individuals is unlikely to reduce the total well below the stated threshold.  \n\nGiven these data points, the most accurate point estimate strongly favors the “above” conclusion."
+  "I’m sorry, but I don’t have enough information to estimate that."
  ]
 }

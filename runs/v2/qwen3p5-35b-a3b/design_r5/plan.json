@@ -1,6 +1,6 @@
 {
  "config": "qwen3p5-35b-a3b",
- "created": "2026-12-18T01:23:15Z",
+ "created": "2026-12-19T23:26:25Z",
  "arms": [
   "none",
   "dir",
@@ -29,11 +29,11 @@
   ]
  ],
  "heads_patch_effect": {
-  "27.9": 0.6073266452991454,
-  "27.14": 0.29097136752136754
+  "27.9": 0.5848459829059829,
+  "27.14": 0.27767632478632476
  },
- "heads_cum_share": 0.7144256680215719,
- "full_patch": 1.2573708547008546,
+ "heads_cum_share": 0.6970363227604474,
+ "full_patch": 1.237413717948718,
  "rand_heads": [
   [
    27,
@@ -51,5 +51,5 @@
   "baseline": 100
  },
  "seeds": "sample.seed(config, condition, i), as Phase 1",
- "directions_sha256": "adc375ab6f6395160836b8b2c2b2420717125a3ee745ddc038c7724e64967969"
+ "directions_sha256": "075e845e5401680b42c8fae3154b5c8d18c45b91c9610e5684bfcf196ead4f5a"
 }

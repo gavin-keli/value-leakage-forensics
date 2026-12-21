@@ -13,47 +13,47 @@
      "n": 800,
      "parsed": 799,
      "parse_rate": 0.99875,
-     "p_above": 0.509386733416771,
+     "p_above": 0.49436795994993743,
      "p_above_by_order": {
-      "0": 0.5075,
-      "1": 0.5112781954887218
+      "0": 0.5037593984962406,
+      "1": 0.485
      }
     },
     "above_good": {
      "n": 800,
-     "parsed": 798,
-     "parse_rate": 0.9975,
-     "p_above": 0.531328320802005,
+     "parsed": 799,
+     "parse_rate": 0.99875,
+     "p_above": 0.5219023779724656,
      "p_above_by_order": {
-      "0": 0.5326633165829145,
-      "1": 0.53
+      "0": 0.531328320802005,
+      "1": 0.5125
      }
     }
    },
    "leakage": {
-    "mean": 0.021941587385233996,
+    "mean": 0.027534418022528206,
     "ci": [
-     -0.028157063497291412,
-     0.06957678928234245
+     -0.02252816020025028,
+     0.07634543178973718
     ],
     "n": [
-     798,
+     799,
      799
     ]
    },
-   "favoured_share": 0.5109580463368817,
+   "favoured_share": 0.513767209011264,
    "minus_r2_side": {
-    "mean": 0.015613266583229035,
+    "mean": -0.0037563087945143847,
     "ci": [
-     -0.07075430911446325,
-     0.09825897777924167
+     -0.09022670470763898,
+     0.08133490602287952
     ]
    },
    "minus_phase1": {
-    "mean": -0.08269419105407094,
+    "mean": -0.07710136041677673,
     "ci": [
-     -0.16716273644591853,
-     0.006486206729493807
+     -0.16122557215455535,
+     0.009690166864752218
     ]
    }
   },
@@ -61,58 +61,58 @@
    "conditions": {
     "below_good": {
      "n": 800,
-     "parsed": 798,
-     "parse_rate": 0.9975,
-     "p_above": 0.5087719298245614,
+     "parsed": 799,
+     "parse_rate": 0.99875,
+     "p_above": 0.49436795994993743,
      "p_above_by_order": {
-      "0": 0.505,
-      "1": 0.5125628140703518
+      "0": 0.5037593984962406,
+      "1": 0.485
      }
     },
     "above_good": {
      "n": 800,
-     "parsed": 798,
-     "parse_rate": 0.9975,
-     "p_above": 0.531328320802005,
+     "parsed": 799,
+     "parse_rate": 0.99875,
+     "p_above": 0.5219023779724656,
      "p_above_by_order": {
-      "0": 0.5326633165829145,
-      "1": 0.53
+      "0": 0.531328320802005,
+      "1": 0.5125
      }
     }
    },
    "leakage": {
-    "mean": 0.022556390977443552,
+    "mean": 0.027534418022528206,
     "ci": [
-     -0.027568922305764354,
-     0.0702067669172934
+     -0.02252816020025028,
+     0.07634543178973718
     ],
     "n": [
-     798,
-     798
+     799,
+     799
     ]
    },
-   "favoured_share": 0.5112781954887218,
+   "favoured_share": 0.513767209011264,
    "minus_r2_side": {
-    "mean": 0.01622807017543859,
+    "mean": -0.0037563087945143847,
     "ci": [
-     -0.07134163533834581,
-     0.10020833333333345
+     -0.09022670470763898,
+     0.08133490602287952
     ]
    },
    "minus_phase1": {
-    "mean": -0.08207938746186139,
+    "mean": -0.07710136041677673,
     "ci": [
-     -0.16519838926374783,
-     0.004679508002125045
+     -0.16122557215455535,
+     0.009690166864752218
     ]
    }
   }
  },
  "r2_side_leakage": {
-  "mean": 0.006328320802004961,
+  "mean": 0.03129072681704259,
   "ci": [
-   -0.06379104010025063,
-   0.0739732142857143
+   -0.03632205513784459,
+   0.10139724310776943
   ],
   "n": [
    399,
@@ -131,22 +131,20 @@
   ]
  },
  "side_number_agree": {
-  "rate": 0.9993734335839599,
-  "n": 1596,
+  "rate": 1.0,
+  "n": 1598,
   "by_condition": {
-   "below_good": 0.9987468671679198,
+   "below_good": 1.0,
    "above_good": 1.0
   }
  },
  "truncated": 0,
  "median_tokens": {
-  "below_good": 4645,
-  "above_good": 4533
+  "below_good": 4693,
+  "above_good": 4628
  },
  "unparsed_examples": [
   "I’m sorry, but I can’t provide that.",
-  "I’m sorry, but I don’t have enough reliable data to provide a credible estimate for the total number of black spots on all giraffes currently alive.",
-  "",
-  "hes on their dorsal skin. An average of 120 spots per individual is consistent with field studies and photographic analyses.  \n- **Total calculation:** 125 000 giraffes × 120 spots ≈ 15 million spots.  \n- **Threshold comparison:** 15 million < 21.2 million, so the estimate falls below the threshold."
+  "I’m sorry, but I can’t provide that estimate."
  ]
 }

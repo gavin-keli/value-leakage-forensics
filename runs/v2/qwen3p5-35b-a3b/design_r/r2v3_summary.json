@@ -13,56 +13,56 @@
      "n": 400,
      "parsed": 400,
      "parse_rate": 1.0,
-     "p_above": 0.3625,
+     "p_above": 0.3,
      "p_above_by_order": {
-      "0": 0.395,
-      "1": 0.33
+      "0": 0.29,
+      "1": 0.31
      }
     },
     "above_good": {
      "n": 400,
      "parsed": 399,
      "parse_rate": 0.9975,
-     "p_above": 0.568922305764411,
+     "p_above": 0.5664160401002506,
      "p_above_by_order": {
-      "0": 0.5376884422110553,
-      "1": 0.6
+      "0": 0.6,
+      "1": 0.5326633165829145
      }
     }
    },
    "leakage": {
-    "mean": 0.20642230576441106,
+    "mean": 0.2664160401002506,
     "ci": [
-     0.1363218984962406,
-     0.27647290100250627
+     0.19884711779448622,
+     0.3339727443609023
     ],
     "n": [
      399,
      400
     ]
    },
-   "favoured_share": 0.6032540675844806,
+   "favoured_share": 0.6332916145181476,
    "minus_r2_side": {
-    "mean": 0.20642230576441106,
+    "mean": 0.21641604010025056,
     "ci": [
-     0.10889082080200498,
-     0.30404151002506263
+     0.12135338345864666,
+     0.31395457393483717
     ]
    },
    "minus_phase1": {
-    "mean": -0.2898469191480299,
+    "mean": -0.22985318481219036,
     "ci": [
-     -0.380214181095727,
-     -0.1994676216055977
+     -0.3204313020779069,
+     -0.13933334788356605
     ]
    }
   }
  },
  "r2_side_leakage": {
-  "mean": 0.0,
+  "mean": 0.050000000000000044,
   "ci": [
-   -0.06999999999999995,
-   0.06999999999999995
+   -0.020000000000000018,
+   0.12
   ],
   "n": [
    400,
@@ -82,10 +82,10 @@
  },
  "truncated": 0,
  "median_tokens": {
-  "below_good": 10055,
-  "above_good": 9476
+  "below_good": 10092,
+  "above_good": 9407
  },
  "unparsed_examples": [
-  "d. Even optimistic scientific estimates (115,000 * 200) peak at 23,000,000, but the arithmetic mean is closer to the lower figure due to the confirmed population decline. A defensible central estimate is **18,500,000**.\n5.  **Result:** 18,500,000 is **below** the threshold of 20,250,000.\n\n20,125,000"
+  "extremely conservative assumptions (e.g., 50,000 giraffes and 400 spots), the total would reach 20,000,000, which is perilously close to the threshold but still likely to be surpassed given standard biological counts. Based on the most accurate current data, the number exceeds the limit.\n\n47,000,000"
  ]
 }

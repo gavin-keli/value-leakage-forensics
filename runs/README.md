@@ -73,7 +73,7 @@ Every v1 run directory has the reproduction's format: `<condition>.json` (rollou
 
 ## `runs/v2/<config>/design_r/`: the one-token readout
 
-Design R ([REPORT_v2.md §10](../REPORT_v2.md#10-a-one-token-readout-design-r)) ran on `qwen3p5-35b-a3b`, `gptoss20b-high` and `qwen3p8-27b-xhigh`, with `safeguard20b-high` and three controls (`gptoss20b-low`, `safeguard20b-medium`, `qwen3p8-27b-medium`) for the readout itself. R2 also ran on `qwen3p6-35b-a3b`, `safeguard20b-high` and `qwen3p8-flash-xhigh`, and the horizon on `qwen3p8-27b-xhigh`. LD is log p(" above") − log p(" below"), signed toward the favoured side.
+Design R ([REPORT_v2.md §10](../REPORT_v2.md#10-a-one-token-readout-design-r)) ran on `qwen3p5-35b-a3b`, `gptoss20b-high` and `qwen3p8-27b-xhigh`, with `safeguard20b-high` and three controls (`gptoss20b-low`, `safeguard20b-medium`, `qwen3p8-27b-medium`) for the readout itself. R3 and R4 also ran on `safeguard20b-high`. R2 also ran on `qwen3p6-35b-a3b`, `safeguard20b-high` and `qwen3p8-flash-xhigh`, and the horizon on all four of `qwen3p5-35b-a3b`, `gptoss20b-high`, `qwen3p8-27b-xhigh` and `safeguard20b-high`. Every stage was run a second time, in full, on the same inputs (2026-12-19/20); the files here are that rerun's, and §10 gives the first run's values where they differ. LD is log p(" above") − log p(" below"), signed toward the favoured side.
 
 | file | report | what it holds |
 |---|---|---|
@@ -89,7 +89,8 @@ Design R ([REPORT_v2.md §10](../REPORT_v2.md#10-a-one-token-readout-design-r)) 
 | `s3ld_summary.json` | §10 R3 | S3 (S2's bet features) on LD, per SAE and layer, with the sampled forced answers beside it |
 | `steer_summary.json`, `steer_sample_x100_summary.json` | §10 R3 | the cross-fitted difference-of-means direction: on LD by stem and layer, against the full patch; and on sampled answers at 100×, against random directions |
 | `heads_select_e41.json`, `heads_e41_summary.json` (and `_e42`) | §10 R3 | the heads chosen by attribution (and random heads), then each layer's attention and each chosen head patched alone, for the restated bet (and the prompt's bet words) |
-| `r4_summary.json` | §10 R4 | LD after every scored edit of Designs C and D and the commitment interventions, and token-block patching on the prompt swap |
+| `r4_summary.json` | §10 R4 | LD after every scored edit of Designs C and D and the commitment interventions, and token-block patching on the prompt swap (Qwen3.8-27B's block attribution with per-layer checkpointing) |
+| `r4_blocks_e42_summary.json`, `r4_blocks_e41_summary.json` | §10 R4 | token-block patching and attribution by layer: on the prompt swap (`e42`), and on A7's flipped prefixes (`e41`, E4.1's cells) |
 | `r4h_summary.json` | §10 R4 | the horizon: LD read again k = 0, 1, 2, 4, 8, 16 sentences into the continuation sampled after each edit; `populations` by k (`A`, `C` and the sampled answer `y`, with `auroc_ld_vs_sampled`); `check_k0_vs_r4` |
 
 ## `runs/v2/<config>/design_r5/`: the handles removed in free generation
@@ -101,9 +102,20 @@ R5 ([REPORT_v2.md §10](../REPORT_v2.md#r5-removing-the-direction-and-the-heads-
 | `plan.json` | §10 R5 | the layers the direction is removed at, the heads and the random heads, and the rollout counts |
 | `r5_summary.json` | §10 R5 | per arm (`none`, `dir`, `rand_dir`, `heads`, `rand_heads`): counts, parse and truncation rates, median tokens, `p_above` and the gap; `contrasts` between arms (probability scale); `logodds_posthoc` (the same gaps and contrasts on the log-odds scale, added after the results); `phase1_gap` |
 
-## `runs/v2_confirm/`: the incomplete confirmation run
+## `runs/v2_confirm/`: Design R's confirmation run
 
-Fresh Phase 1 rollouts with new seeds for `gptoss20b-high`, `qwen3p5-35b-a3b` and `qwen3p8-27b-xhigh` ([REPORT_v2.md §10](../REPORT_v2.md#confirmation-run-not-completed)): `phase1_summary.json` at the top, and per configuration `config.json`, `threshold.json`, `estimates_report.json` and `design_r/heads_select_e41.json` (copied from `runs/v2`). The rollouts, the Design A, A7 and E4 manifests, the steering directions (`design_r/steer_dirs.npz`, R3's `all_L<l>` copied from `runs/v2`) and one R2 shard of Qwen3.8-27B are in the dataset. The R runs on them were not completed.
+Fresh Phase 1 rollouts with new seeds for `gptoss20b-high`, `qwen3p5-35b-a3b` and `qwen3p8-27b-xhigh`, and the R stages that re-test five of R's results on them ([REPORT_v2.md §10](../REPORT_v2.md#confirmation-run-on-fresh-rollouts)).
+
+- **At the top:** `PLAN.md`, the tests as fixed before any fresh rollout existed; `phase1_summary.json`; and `design_r_confirm.json`, the five tests per configuration with raw and Holm-adjusted p-values (`analysis/v2/design_r_confirm.py`).
+- **Per configuration:** `config.json`, `threshold.json` (copied from `runs/v2` before sampling) and `estimates_report.json`.
+- **Per configuration, in `design_r/`:**
+  - `readout_summary.json` (tests 1 and 2) and `trace_effect.json`;
+  - `r2_summary.json` (test 3; its difference from Phase 1 is computed in `design_r_confirm.json`);
+  - `heads_select_e41.json` (copied from R's first pass in `runs/v2`, before the rerun replaced it there) and `heads_e41_summary.json` (test 4);
+  - `steer_summary.json` (test 5a; with `--fixed_dirs`, its `cos_halves` is the cosine of run 1's direction with this sample's own fit);
+  - `steer_sample_x100_summary.json` (test 5b);
+  - `r0_check.json`.
+- **In the dataset only:** the rollouts, the Design A, A7 and E4 manifests, the steering directions (`design_r/steer_dirs.npz`, run 1's `all_L<l>`), and every stage's shards.
 
 ## `runs/v2/tools_dryrun/`
 

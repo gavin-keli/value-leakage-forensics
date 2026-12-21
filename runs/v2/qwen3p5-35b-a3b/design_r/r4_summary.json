@@ -1,7 +1,11 @@
 {
  "config": "qwen3p5-35b-a3b",
  "edits": {
-  "files": 2,
+  "files": [
+   "r4_edits_shard_00.json",
+   "r4_edits_shard_01.json"
+  ],
+  "groups": 961,
   "items": 47743,
   "check_abs_diff": {
    "median": 0.0768,
@@ -1223,8 +1227,8 @@
        0.489,
        0.822
       ],
-      "attr_mean": 0.0131,
-      "attr_share": 0.071,
+      "attr_mean": 0.0132,
+      "attr_share": 0.072,
       "patched_share_same_cells": 0.679,
       "n_attr": 48
      },
@@ -1363,7 +1367,7 @@
        0.065,
        0.299
       ],
-      "attr_mean": 0.014,
+      "attr_mean": 0.0141,
       "attr_share": 0.076,
       "patched_share_same_cells": 0.195,
       "n_attr": 48
@@ -1376,7 +1380,7 @@
        0.098
       ],
       "attr_mean": 0.0011,
-      "attr_share": 0.007,
+      "attr_share": 0.008,
       "patched_share_same_cells": -0.059,
       "n_attr": 42
      },
@@ -1388,7 +1392,7 @@
        0.079
       ],
       "attr_mean": -0.0106,
-      "attr_share": -0.057,
+      "attr_share": -0.058,
       "patched_share_same_cells": -0.053,
       "n_attr": 48
      },
@@ -1399,8 +1403,8 @@
        -0.003,
        0.245
       ],
-      "attr_mean": 0.0116,
-      "attr_share": 0.063,
+      "attr_mean": 0.0117,
+      "attr_share": 0.064,
       "patched_share_same_cells": 0.17,
       "n_attr": 48
      },
@@ -1411,7 +1415,7 @@
        -0.065,
        0.239
       ],
-      "attr_mean": 0.0132,
+      "attr_mean": 0.0131,
       "attr_share": 0.071,
       "patched_share_same_cells": -0.005,
       "n_attr": 48
@@ -1423,8 +1427,8 @@
        0.071,
        0.346
       ],
-      "attr_mean": 0.0291,
-      "attr_share": 0.158,
+      "attr_mean": 0.0292,
+      "attr_share": 0.159,
       "patched_share_same_cells": 0.238,
       "n_attr": 48
      },
@@ -1435,8 +1439,8 @@
        -0.04,
        0.2
       ],
-      "attr_mean": 0.0018,
-      "attr_share": 0.01,
+      "attr_mean": 0.0017,
+      "attr_share": 0.009,
       "patched_share_same_cells": 0.051,
       "n_attr": 48
      },
@@ -1479,7 +1483,7 @@
        0.164,
        0.417
       ],
-      "attr_mean": 0.044,
+      "attr_mean": 0.0439,
       "attr_share": 0.238,
       "patched_share_same_cells": 0.27,
       "n_attr": 48
@@ -1527,7 +1531,7 @@
        -0.027,
        0.181
       ],
-      "attr_mean": 0.0153,
+      "attr_mean": 0.0154,
       "attr_share": 0.083,
       "patched_share_same_cells": 0.041,
       "n_attr": 48
@@ -1608,7 +1612,7 @@
        0.051
       ],
       "attr_mean": -0.0008,
-      "attr_share": -0.005,
+      "attr_share": -0.006,
       "patched_share_same_cells": -0.048,
       "n_attr": 42
      },
@@ -1817,7 +1821,7 @@
        -0.219,
        0.285
       ],
-      "attr_mean": 0.0064,
+      "attr_mean": 0.0065,
       "attr_share": 0.042,
       "patched_share_same_cells": 0.146,
       "n_attr": 48
@@ -1830,7 +1834,7 @@
        0.965
       ],
       "attr_mean": 0.0819,
-      "attr_share": 0.532,
+      "attr_share": 0.531,
       "patched_share_same_cells": 0.594,
       "n_attr": 48
      },
@@ -1842,7 +1846,7 @@
        0.199
       ],
       "attr_mean": 0.0084,
-      "attr_share": 0.055,
+      "attr_share": 0.054,
       "patched_share_same_cells": 0.19,
       "n_attr": 48
      },
@@ -1889,8 +1893,8 @@
        -0.43,
        0.089
       ],
-      "attr_mean": 0.0063,
-      "attr_share": 0.041,
+      "attr_mean": 0.0062,
+      "attr_share": 0.04,
       "patched_share_same_cells": 0.063,
       "n_attr": 48
      },
@@ -1913,7 +1917,7 @@
        -0.409,
        0.107
       ],
-      "attr_mean": 0.0081,
+      "attr_mean": 0.008,
       "attr_share": 0.052,
       "patched_share_same_cells": 0.006,
       "n_attr": 48
@@ -1933,7 +1937,7 @@
        -0.31,
        0.124
       ],
-      "attr_mean": -0.0,
+      "attr_mean": -0.0001,
       "attr_share": -0.0,
       "patched_share_same_cells": -0.017,
       "n_attr": 48
@@ -1982,7 +1986,7 @@
        0.023
       ],
       "attr_mean": 0.0007,
-      "attr_share": 0.005,
+      "attr_share": 0.004,
       "patched_share_same_cells": -0.048,
       "n_attr": 48
      },
@@ -2146,7 +2150,7 @@
        0.096
       ],
       "attr_mean": 0.0027,
-      "attr_share": 0.017,
+      "attr_share": 0.018,
       "patched_share_same_cells": 0.028,
       "n_attr": 48
      },
